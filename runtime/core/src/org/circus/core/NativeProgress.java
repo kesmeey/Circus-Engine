@@ -20,6 +20,14 @@ public final class NativeProgress {
         boolean counter(int index){for(int n:counters)if(n==index)return true;return false;}
     }
     private static final Layout[] LAYOUTS={
+        // CDCD402890 writes6D4 bytes at470428; getter4123D0 owns these
+        // independent byte arrays. CDCD2 has a further100-byte voice tail.
+        // The startup flag100:70 and multi-valued story selector100:85 are
+        // not completion records. Both games import gallery arrays only.
+        new Layout("cdcd-3963","C.D.C.D.",1748,0x70,0,0xd4,0x2d4,0,512,1024,false,
+            new int[0],new int[0]),
+        new Layout("cdcd2-4d69","C.D.C.D.2",1848,0x70,0,0xd4,0x2d4,0,512,1024,false,
+            new int[0],new int[0]),
         new Layout("dcpc-2063","DCPC",1748,0x70,0,0xd4,0x2d4,0,512,1024,false,
             new int[]{0,1,2,3,4,5,6,7,8,9,10,11,12,26,31,32,58,59},new int[]{0,1,2,3,4,5,6,7,8,9,10,11,12,26}),
         // Original D.C.II 2006 loads the whole file into one 2260-byte table at 0x473F78 and reads
@@ -87,7 +95,7 @@ public final class NativeProgress {
     public static boolean storySlot(String id,String source,String path)throws IOException{
         layout(id);String parent=source.substring(0,source.lastIndexOf('/')+1).toLowerCase(Locale.ROOT),p=path.toLowerCase(Locale.ROOT);
         if(id.equals("dc4ph-abb6"))return p.startsWith(parent)&&p.substring(parent.length()).matches("(?:pre)?dc4phdl[0-9]+\\.dat");
-        String prefix=id.equals("dcpc-2063")?"dcpc":id.equals("dc2-3363")?"dc2":id.equals("dc2pc-5769")?"dc2pc":id.equals("dc2sc-3b69")?"dc2sc":id.equals("dc2fl-9c69")?"dc2fl":id.equals("dc2ty-5f69")?"dc2ty":id.equals("dcdx-7769")?"dcdx":id.equals("dc2dm-9d72")?"dc2dm":id.equals("dc3wy-a09f")?"dc3wy":id.equals("dc3pp-9872")?"dc3pp":"dc3dd";
+        String prefix=id.equals("cdcd-3963")?"cdcd":id.equals("cdcd2-4d69")?"cdcd2":id.equals("dcpc-2063")?"dcpc":id.equals("dc2-3363")?"dc2":id.equals("dc2pc-5769")?"dc2pc":id.equals("dc2sc-3b69")?"dc2sc":id.equals("dc2fl-9c69")?"dc2fl":id.equals("dc2ty-5f69")?"dc2ty":id.equals("dcdx-7769")?"dcdx":id.equals("dc2dm-9d72")?"dc2dm":id.equals("dc3wy-a09f")?"dc3wy":id.equals("dc3pp-9872")?"dc3pp":"dc3dd";
         return p.startsWith(parent)&&p.substring(parent.length()).matches(prefix+"[0-9]+\\.dat");
     }
     public static final class Summary {
@@ -100,10 +108,10 @@ public final class NativeProgress {
     private NativeProgress(Layout l,byte[] bytes)throws IOException{
         layout=l;profileId=l.id;completion=new int[l.completion.length];
         for(int n=0;n<completion.length;n++){int index=l.completion[n],v=bytes[l.global+index]&255;if(!l.counter(index))flag(v,100,index);completion[n]=v;}
-        music=flags(bytes,l.music,l.musicCount,l.packed,96);cg=flags(bytes,l.cg,l.cgCount,l.packed,97);
+        music=flags(bytes,l.music,l.musicCount,l.packed,96);cg=flags(bytes,l.cg,l.cgCount,l.packed,97,l.id.equals("cdcd-3963"));
         // DCDX98/PH98 use MOVZX then their native menu's >0 gate. Normalize
         // positive seen bytes; CG menus instead compare exactly==1.
-        scenes=flags(bytes,l.scenes,l.sceneCount,l.packed,98,l.id.equals("dcdx-7769")||l.id.equals("dc4ph-abb6"));
+        scenes=flags(bytes,l.scenes,l.sceneCount,l.packed,98,l.id.equals("cdcd-3963")||l.id.equals("dcdx-7769")||l.id.equals("dc4ph-abb6"));
         source=new Summary(count(completion),count(music),count(cg),count(scenes));sourceSummary=l.name+" system.dat ("+bytes.length+" bytes; "+source+")";
     }
     public static NativeProgress parse(String id,byte[] bytes)throws IOException{

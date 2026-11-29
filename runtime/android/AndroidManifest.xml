@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.circus.runtime" android:versionCode="45" android:versionName="0.14.15-dc4ph-progress-dev">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.circus.runtime" android:versionCode="46" android:versionName="0.14.16-cdcd-dev">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
   <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false" android:debuggable="true" android:supportsRtl="true">
     <provider android:name=".DocumentTreeFixtureProvider" android:authorities="org.circus.runtime.documenttree.audit" android:exported="true" android:grantUriPermissions="true" android:permission="android.permission.MANAGE_DOCUMENTS" />
@@ -43,4 +43,5 @@
   <instrumentation android:name=".Dc2Instrumentation" android:targetPackage="org.circus.runtime" android:label="Original DC2DM UI audit" />
   <instrumentation android:name=".Dc2ExtrasInstrumentation" android:targetPackage="org.circus.runtime" android:label="DC2DM original extras audit" />
   <instrumentation android:name=".PcInstrumentation" android:targetPackage="org.circus.runtime" android:label="PC1 and PC2 original startup audit" />
+  <instrumentation android:name=".CdcdStartupInstrumentation" android:targetPackage="org.circus.runtime" android:label="CDCD and CDCD2 original startup Canvas audit" />
 </manifest>

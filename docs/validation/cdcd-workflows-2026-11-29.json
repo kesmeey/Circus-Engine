@@ -1,0 +1,345 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "profile": "cdcd-3963",
+  "original_exe_executed": false,
+  "original_directory_written": false,
+  "input_provenance": {
+    "classes": "G:\\circus-runtime-work\\cdcd-20261129\\core-final-v4\\desktop-tests\\classes",
+    "frozen_inputs_manifest": "G:\\circus-runtime-work\\cdcd-20261129\\core-final-v4\\desktop-tests\\inputs-manifest.json",
+    "frozen_inputs_manifest_sha256": "8b0013d191442a5a861c754350f584bb91610e489f966c0f1a18044793b95aa1",
+    "frozen_input_count": 699,
+    "overlays": false,
+    "whole_source_live_differences_at_validation": [],
+    "core_check_stdout": "PASS 1150611 assertions; self-authored fixtures; DD choices/flow/original UI/animation/macros, WY bindings, DM memory/control and collection detection; archives, CRX/CRXD, audio, save integrity\n",
+    "scope": "All workflow/audit/production classes come from one complete core-final-v4 build, no overlays. FinalAndroid frozen-source equivalence remains the separate release receipt."
+  },
+  "focused": {
+    "registered_core_suite_pass": true,
+    "checks": 44,
+    "class": "CdcdHostTests",
+    "scope": "Run by CoreTests inside the same full compiled classes; no separate stale overlay test result."
+  },
+  "full_first_choice_routes": [
+    {
+      "branch": "dc",
+      "report": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-whole-source-v1\\full-dc\\report.json",
+      "sha256": "1cc4bf71835bfbf11173acf33a1c400b023b557b91e873de766ca20cfd80de23",
+      "checks": 2221,
+      "stable_text_waits": 2217,
+      "scripts": 19,
+      "original_choices": 0,
+      "returned_to_title": true,
+      "missing_images": [],
+      "credit_page_captures": 18
+    },
+    {
+      "branch": "dc2",
+      "report": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-whole-source-v1\\full-dc2\\report.json",
+      "sha256": "6a6ac3e9a0cda6083de3522558a2b73875206d1a2aa5e286c4ef017f91d648b8",
+      "checks": 3379,
+      "stable_text_waits": 3375,
+      "scripts": 27,
+      "original_choices": 2,
+      "returned_to_title": true,
+      "missing_images": [],
+      "credit_page_captures": 18
+    },
+    {
+      "branch": "kujira",
+      "report": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-whole-source-v1\\full-kujira\\report.json",
+      "sha256": "a13fa9512a0ae11f3f20255823c06122b454504e315da9f2eea746a93dd30063",
+      "checks": 2629,
+      "stable_text_waits": 2625,
+      "scripts": 21,
+      "original_choices": 1,
+      "returned_to_title": true,
+      "missing_images": [],
+      "credit_page_captures": 18
+    },
+    {
+      "branch": "ar",
+      "report": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-whole-source-v1\\full-ar\\report.json",
+      "sha256": "9a56d9bae2b90c1ba2aeeb644e822c1bf770eaceea2e32e57fc191619a9cf9ba",
+      "checks": 2597,
+      "stable_text_waits": 2593,
+      "scripts": 20,
+      "original_choices": 0,
+      "returned_to_title": true,
+      "missing_images": [],
+      "credit_page_captures": 18
+    },
+    {
+      "branch": "sukumizu",
+      "report": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-whole-source-v1\\full-sukumizu\\report.json",
+      "sha256": "26cc749704d314f732f16c402c32470fb6777671273372ad71f62396e3044216",
+      "checks": 3447,
+      "stable_text_waits": 3443,
+      "scripts": 33,
+      "original_choices": 2,
+      "returned_to_title": true,
+      "missing_images": [],
+      "credit_page_captures": 19
+    }
+  ],
+  "total_stable_text_waits": 14253,
+  "save_load": {
+    "pass": true,
+    "checks": 54,
+    "stable_text_waits": 40,
+    "report": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-whole-source-v1\\save-load\\report.json",
+    "sha256": "798467eb26a49d5a7ceba713bf55c80686e2296700d695b0cfc6fd0fb41e25f4",
+    "steps": [
+      "original title start",
+      "original heroine ar",
+      "40stablewaits",
+      "portable file save/restore byte-identical",
+      "coldengineposition/bodyrestore",
+      "actual original:c toolbarhide",
+      "click unhidewithoutadvancing script/PC/body",
+      "actual original:m opensADVMENU",
+      "original Save",
+      "original slot2",
+      "original iconotm",
+      "original confirmationYes",
+      "return Save→ADVMENU→right-click story",
+      "advance originalcaller",
+      "ADVMENU Load",
+      "original slot2",
+      "original confirmationYes",
+      "exact saved script/PC/fullbodyrestored"
+    ]
+  },
+  "visual_inspection": [
+    {
+      "file": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-whole-source-v1\\save-load\\story40.png",
+      "sha256": "ff53ec6d7b6e8b21281995a2613ae2b8deae4e66374d521beb4fe520356ce31f",
+      "observed": "Chinese prose and complete original messagewindow on actualbackground"
+    },
+    {
+      "file": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-whole-source-v1\\save-load\\load-restored.png",
+      "sha256": "6378ddab69faec16b101b9befcf72ea627049b78e95626ea3ed6735fe7211483",
+      "observed": "Same savedparagraph andoriginalbackground after naturalLOAD"
+    },
+    {
+      "file": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-whole-source-v1\\full-dc2\\credits-1-5.png",
+      "sha256": "e0eb8c02aded49023d182a3e5537bf7b95589d00d48f133d469952ceca34c371",
+      "observed": "Actual originalcreditpage; animatedheader rendering remainsdeclaredapproximation"
+    }
+  ],
+  "media_completion": "Simulated generation-aware callbacks; these route audits are not actual device hearing/playback proofs.",
+  "limits": [
+    "First legal option policy through five top-level story branches; optional alternate endings/choices not exhausted.",
+    "NativeWindows8004-byte storyslotconversion not implemented; runtime-owned slots and original menus validated.",
+    "Particletrajectories/ED00animatedheader/crossfade are portable visual approximations.",
+    "ExactChineseKU_002_b repair modifies runtimecopy only; original and normalized hashes documented in native contract.",
+    "One knownempty optionalSE request becomes stopped/inactive with retained diagnostic according to native failurereturn.",
+    "Whole finalAPK JVM/ART checks and source equivalence are separate parent validation receipts."
+  ],
+  "omake_music_voice_entry": {
+    "pass": true,
+    "checks": 38,
+    "report": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-whole-source-v1\\omake-eco\\report.json",
+    "sha256": "c8dc5bb84e54ba97bd99963c8fc9509f1ed061f88849915226c2b6edd90d7cda",
+    "steps": [
+      "03",
+      "omake_koe",
+      "eco_mode",
+      "sel01",
+      "play",
+      "stop",
+      "next",
+      "return"
+    ],
+    "original_omake_controls": [
+      "cg_mode",
+      "scenario_mode",
+      "eco_mode",
+      "main_back"
+    ],
+    "original_music_page": "eco_mode_p1@90c",
+    "next_original_page": "eco_mode_p2@171c",
+    "returned_to_original_omake": true,
+    "decoded_actual_bgm": {
+      "channel": 0,
+      "resource": "music\\dc2\\007",
+      "decoded_bytes": 13470588,
+      "rate": 44100
+    },
+    "service8_references": 0,
+    "service13_references": 0,
+    "native_unused_service13": "4050F0 case13→404880 case3→40E5A0; retainedexplicitunsupported but no146-MES references",
+    "all_eco_scripts_service_1c_references": 0,
+    "scope": "Same whole-source core-final-v4 classes; actual original ECO Play/Stop/Next/Return, oneBGM decode. VoiceEco permutations/mixing not exhausted.",
+    "historical_probe_correction": "One privateprobe requestedNext whileplaying; originalcontrols onlyStop/Return then, so addedtheactualStopbeforeNext. No productionchange.",
+    "classes": "G:\\circus-runtime-work\\cdcd-20261129\\core-final-v4\\desktop-tests\\classes",
+    "overlays": false
+  },
+  "historical_overlay_validation": {
+    "input_provenance": {
+      "base_classes": "G:\\circus-runtime-work\\cdcd-20261129\\probe-v3\\desktop-tests\\classes",
+      "base_frozen_manifest": "G:\\circus-runtime-work\\cdcd-20261129\\probe-v3\\desktop-tests\\inputs-manifest.json",
+      "base_manifest_sha256": "da86c862c5614fbfc85f24305ae1f3816663ed646e137254758ee4f5b906b3b4",
+      "overlay_classes": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-audit-v1\\classes",
+      "overlay_frozen_manifest_sha256": "b7811e3d95a1d15a2920a8da7144eaa05389770f54c79f59ebf9deb25be7926b",
+      "overlay_inputs": {
+        "runtime/core/src/org/circus/core/CdcdHost.java": "8069e9c0e27f713df90f182f7d27e28bcdf8ff3b29193514bd9ea6af95108705",
+        "runtime/core/src/org/circus/core/CdcdCredits.java": "07bea961a940aab13c3038a40957607bb34056b874fbb88ef11e11d0aa443972",
+        "runtime/core/src/org/circus/core/CdcdChineseScriptRepair.java": "f94ff8ebdf774ac63b5014349a5654b76ca0a0bbbc9006b37b92d73eeb754263",
+        "runtime/core/src/org/circus/core/CircusResources.java": "8c5a0f938d12ffb7124d084cda6dd2e5c3ad3eb62d81c25179348b50337ec761",
+        "runtime/core/src/org/circus/core/PcHost.java": "a764a01ff56dbea2ee0f76023ab76d8b1235a43086643b98114161196d21ab79",
+        "runtime/tests/org/circus/core/CdcdHostTests.java": "6bd9c0087cde7476918ebf73c727ea688cc165468a45267dfb021c1ea4ba3a8d",
+        "runtime/desktop/src/org/circus/core/CdcdWorkflowAudit.java": "937695300844a156490c0ef8fd08bc1730d4ec84a706315cac4fbac84d1fea1c"
+      },
+      "overlay_live_differences_at_validation": [],
+      "scope": "Five frozen production core sources plus frozen44-checktest/workflowaudit override the exact named base classes; not a claim that this is finalAPK whole-source validation."
+    },
+    "focused": {
+      "checks": 44,
+      "report": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-audit-v1\\focused.stdout",
+      "sha256": "8719354e5ddf4952458bbe7503c56ff82ba0ec21db8c853b09cc557250203c84",
+      "pass": true
+    },
+    "full_first_choice_routes": [
+      {
+        "branch": "dc",
+        "report": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-audit-v1\\full-dc-final\\report.json",
+        "sha256": "1cc4bf71835bfbf11173acf33a1c400b023b557b91e873de766ca20cfd80de23",
+        "checks": 2221,
+        "stable_text_waits": 2217,
+        "scripts": 19,
+        "original_choices": 0,
+        "returned_to_title": true,
+        "missing_images": [],
+        "credit_page_captures": 18
+      },
+      {
+        "branch": "dc2",
+        "report": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-audit-v1\\full-dc2-final\\report.json",
+        "sha256": "6a6ac3e9a0cda6083de3522558a2b73875206d1a2aa5e286c4ef017f91d648b8",
+        "checks": 3379,
+        "stable_text_waits": 3375,
+        "scripts": 27,
+        "original_choices": 2,
+        "returned_to_title": true,
+        "missing_images": [],
+        "credit_page_captures": 18
+      },
+      {
+        "branch": "kujira",
+        "report": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-audit-v1\\full-kujira-final\\report.json",
+        "sha256": "a13fa9512a0ae11f3f20255823c06122b454504e315da9f2eea746a93dd30063",
+        "checks": 2629,
+        "stable_text_waits": 2625,
+        "scripts": 21,
+        "original_choices": 1,
+        "returned_to_title": true,
+        "missing_images": [],
+        "credit_page_captures": 18
+      },
+      {
+        "branch": "ar",
+        "report": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-audit-v1\\full-ar-final\\report.json",
+        "sha256": "9a56d9bae2b90c1ba2aeeb644e822c1bf770eaceea2e32e57fc191619a9cf9ba",
+        "checks": 2597,
+        "stable_text_waits": 2593,
+        "scripts": 20,
+        "original_choices": 0,
+        "returned_to_title": true,
+        "missing_images": [],
+        "credit_page_captures": 18
+      },
+      {
+        "branch": "sukumizu",
+        "report": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-audit-v1\\full-sukumizu-final\\report.json",
+        "sha256": "26cc749704d314f732f16c402c32470fb6777671273372ad71f62396e3044216",
+        "checks": 3447,
+        "stable_text_waits": 3443,
+        "scripts": 33,
+        "original_choices": 2,
+        "returned_to_title": true,
+        "missing_images": [],
+        "credit_page_captures": 19
+      }
+    ],
+    "save_load": {
+      "pass": true,
+      "checks": 52,
+      "stable_text_waits": 40,
+      "report": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-audit-v1\\save-load-final\\report.json",
+      "sha256": "e7cc0aed058110de14dc2529bb471a05ed24470869f80650f29686ed2224a815",
+      "steps": [
+        "original title start",
+        "original heroine ar",
+        "40stablewaits",
+        "portable file save/restore byte-identical",
+        "coldengineposition/bodyrestore",
+        "original ADVMENU Save",
+        "original slot2",
+        "original iconotm",
+        "original confirmationYes",
+        "return Save→ADVMENU→right-click story",
+        "advance original caller",
+        "original ADVMENU Load",
+        "original slot2",
+        "original confirmationYes",
+        "exact saved script/PC/full body restored"
+      ]
+    },
+    "visual_inspection": [
+      {
+        "file": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-audit-v1\\save-load-final\\story40.png",
+        "sha256": "ff53ec6d7b6e8b21281995a2613ae2b8deae4e66374d521beb4fe520356ce31f",
+        "observed": "Chinese prose and complete original message window on actual background"
+      },
+      {
+        "file": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-audit-v1\\save-load-final\\load-restored.png",
+        "sha256": "6378ddab69faec16b101b9befcf72ea627049b78e95626ea3ed6735fe7211483",
+        "observed": "Same saved paragraph and original background after natural LOAD"
+      },
+      {
+        "file": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\final-audit-v1\\full-dc2-final\\credits-1-5.png",
+        "sha256": "e0eb8c02aded49023d182a3e5537bf7b95589d00d48f133d469952ceca34c371",
+        "observed": "Actual original creditpage; animated header rendering remains declaredapproximation"
+      }
+    ],
+    "status": "Superseded by below whole-source core-final-v4/no-overlay runs; retained provenance only.",
+    "omake_music_voice_entry": {
+      "pass": true,
+      "checks": 29,
+      "report": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\omake-eco-stop-next-return-v1\\report.json",
+      "sha256": "efe30fe77ad84674969637301bf41331610542e797e6e93457d0356e2a38be5e",
+      "steps": [
+        "03",
+        "omake_koe",
+        "eco_mode",
+        "sel01",
+        "play",
+        "stop",
+        "next",
+        "return"
+      ],
+      "original_omake_controls": [
+        "cg_mode",
+        "scenario_mode",
+        "eco_mode",
+        "main_back"
+      ],
+      "original_music_page": "eco_mode_p1@90c",
+      "next_original_page": "eco_mode_p2@171c",
+      "returned_to_original_omake": true,
+      "decoded_actual_bgm": {
+        "channel": 0,
+        "resource": "music\\dc2\\007",
+        "decoded_bytes": 13470588,
+        "rate": 44100
+      },
+      "service8_references": 0,
+      "service13_references": 0,
+      "native_unused_service13": "4050F0 case13→404880 case3→40E5A0; retainedexplicitunsupported but no146-MES references",
+      "all_eco_scripts_service_1c_references": 0,
+      "scope": "Original visible music/voice ECO entry, actualpointer Play/Stop/page/Return and one originalBGM decode verified. VoiceEco permutations/mixing not exhaustively checked.",
+      "historical_probe_correction": "One privateprobe requestedNext whileplaying; originalcontrols onlyStop/Return then, so addedtheactualStopbeforeNext. No productionchange."
+    }
+  }
+}

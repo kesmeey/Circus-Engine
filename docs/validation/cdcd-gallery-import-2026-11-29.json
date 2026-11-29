@@ -1,0 +1,554 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "scope": "Final frozen desktop validation of native gallery import followed by cold DesktopLegacy startup, actual original menu pointers, real CG resources and input return, actual scene prose, plus independent empty-source negative controls. Media completion is controlled. No original EXE execution or original game writes. Final Android source parity is reported separately.",
+  "checks": 164,
+  "pass": true,
+  "frozen_desktop": {
+    "classes": "G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes",
+    "input_manifest_path": "G:\\circus-runtime-work\\cdcd-20261129\\core-final-v1\\desktop-tests\\inputs-manifest.json",
+    "input_manifest_sha256": "79e67152ce7f222302a49ae4d1a6a97702061dcf660f6f141ccd9277dfaf0c98",
+    "production_source_differences_before_after": [],
+    "non_production_source_differences_before_after": [
+      "runtime/desktop/src/org/circus/core/Cdcd2SaveLoadAudit.java"
+    ],
+    "explanation": "The save/load audit class was edited by its owner after the full compile; this gallery audit and every production source match the compiled input manifest. Per-class hashes and origin are retained in each report."
+  },
+  "cases": {
+    "cdcd-viewer": {
+      "profile": "cdcd-3963",
+      "source_kind": "Authentic supplied native system.dat; not assumed fully cleared",
+      "source_sha256": "4d8792c89fa1630c8a6e3d0f904395120c3cd031bd90e5b25869118e331f3ff8",
+      "source_bytes": 1748,
+      "source_flags": "completion=0, music=0, cg=74, scenes=30, total=104",
+      "added": "completion=0, music=0, cg=74, scenes=30, total=104",
+      "checks": 32,
+      "pass": true,
+      "last": {
+        "where": "cg_DC2@1dd2",
+        "menu_wait": true,
+        "waiting": true,
+        "actions": [
+          "chara01",
+          "chara03",
+          "chara04",
+          "chara05",
+          "sel01",
+          "sel02",
+          "sel03",
+          "sel04",
+          "sel05",
+          "sel06",
+          "sel07",
+          "sel08",
+          "sel09",
+          "back",
+          "next",
+          "return"
+        ],
+        "background": "abcd\\system\\cg_mode_back",
+        "missing_images": []
+      },
+      "class_evidence": {
+        "CdcdGalleryAudit": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "6109bd671468b82c80b850a39602f9047c3d9fcac93093536a5e08de1c941b86"
+        },
+        "NativeProgress": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "c592fdf3bd06e709201e89dd9e309c8ac7a231a5a3525b87811b13fb9251043b"
+        },
+        "CdcdHost": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "d75fc4dc2d3b457d1e3f16b108274af1d586e438e235c23c834a701295a177c0"
+        },
+        "Cdcd2Host": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "1dd563ea726e3b39b85a72a23d01b11fc3a4ca0a7f28ce8dc08eb7dac42b7e25"
+        },
+        "DesktopLegacy": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "8a8470fef2e87b487c9374875d2d5b39300a6358c0391fea75d9ca5e2b4ec83f"
+        },
+        "PcHost": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "33493fbededee96eb516f1e23c8a1107d6522daa06fd2aa9b97c5280b58b8320"
+        },
+        "Profiles": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "4c80b940541838fd9ebd0f5c48847767c6ace8f3d5bad9448f20584c056e9f56"
+        }
+      },
+      "viewer_index": 98,
+      "viewer_resource": "dc2\\bg\\ev_dc2_y01a",
+      "after_return": {
+        "where": "cg_DC2@1dd2",
+        "menu_wait": true,
+        "waiting": true,
+        "actions": [
+          "chara01",
+          "chara03",
+          "chara04",
+          "chara05",
+          "sel01",
+          "sel02",
+          "sel03",
+          "sel04",
+          "sel05",
+          "sel06",
+          "sel07",
+          "sel08",
+          "sel09",
+          "back",
+          "next",
+          "return"
+        ],
+        "background": "abcd\\system\\cg_mode_back",
+        "missing_images": []
+      },
+      "private_report": {
+        "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\gallery-final-v1\\cdcd-viewer\\report.json",
+        "sha256": "24028bae1934dca5926fc5dec04e6d0c3e7f9b019845cf562c63b7d98a3383f1"
+      },
+      "private_pack": {
+        "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\gallery-final-v1\\cdcd-viewer\\gallery-original.pack",
+        "bytes": 2807925,
+        "sha256": "f0133ff18fe51e38e0e6947628a8546bfc28d39c60588510853c32e80e4bd405"
+      }
+    },
+    "cdcd2-viewer": {
+      "profile": "cdcd2-4d69",
+      "source_kind": "Explicit synthetic full CG/scene map; not a user full-CG save",
+      "source_sha256": "68b7e5a68f40cdea2a68df81343c8276eb5fc06b44d83d57b31d1b7f1cb664a5",
+      "source_bytes": 1848,
+      "source_flags": "completion=0, music=0, cg=512, scenes=1024, total=1536",
+      "added": "completion=0, music=0, cg=512, scenes=1024, total=1536",
+      "checks": 27,
+      "pass": true,
+      "last": {
+        "where": "cg_dc@1a43",
+        "menu_wait": true,
+        "waiting": true,
+        "actions": [
+          "dc2",
+          "ef",
+          "hm",
+          "other",
+          "page--",
+          "page++",
+          "return",
+          "cg0",
+          "cg3",
+          "cg5",
+          "cg10",
+          "cg13",
+          "cg16",
+          "cg19",
+          "cg21",
+          "cg23",
+          "cg26",
+          "cg28",
+          "cg31",
+          "cg33",
+          "cg35",
+          "cg36",
+          "cg39"
+        ],
+        "background": "system\\cg_back",
+        "missing_images": []
+      },
+      "class_evidence": {
+        "CdcdGalleryAudit": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "6109bd671468b82c80b850a39602f9047c3d9fcac93093536a5e08de1c941b86"
+        },
+        "NativeProgress": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "c592fdf3bd06e709201e89dd9e309c8ac7a231a5a3525b87811b13fb9251043b"
+        },
+        "CdcdHost": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "d75fc4dc2d3b457d1e3f16b108274af1d586e438e235c23c834a701295a177c0"
+        },
+        "Cdcd2Host": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "1dd563ea726e3b39b85a72a23d01b11fc3a4ca0a7f28ce8dc08eb7dac42b7e25"
+        },
+        "DesktopLegacy": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "8a8470fef2e87b487c9374875d2d5b39300a6358c0391fea75d9ca5e2b4ec83f"
+        },
+        "PcHost": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "33493fbededee96eb516f1e23c8a1107d6522daa06fd2aa9b97c5280b58b8320"
+        },
+        "Profiles": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "4c80b940541838fd9ebd0f5c48847767c6ace8f3d5bad9448f20584c056e9f56"
+        }
+      },
+      "viewer_index": 0,
+      "viewer_resource": "dc\\bg\\ev_dc01a",
+      "after_return": {
+        "where": "cg_dc@1a43",
+        "menu_wait": true,
+        "waiting": true,
+        "actions": [
+          "dc2",
+          "ef",
+          "hm",
+          "other",
+          "page--",
+          "page++",
+          "return",
+          "cg0",
+          "cg3",
+          "cg5",
+          "cg10",
+          "cg13",
+          "cg16",
+          "cg19",
+          "cg21",
+          "cg23",
+          "cg26",
+          "cg28",
+          "cg31",
+          "cg33",
+          "cg35",
+          "cg36",
+          "cg39"
+        ],
+        "background": "system\\cg_back",
+        "missing_images": []
+      },
+      "private_report": {
+        "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\gallery-final-v1\\cdcd2-viewer\\report.json",
+        "sha256": "8557fee3ac90d18d639819468cab7b18135185341ba6f93a2d04f9d0f96f6874"
+      },
+      "private_pack": {
+        "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\gallery-final-v1\\cdcd2-viewer\\gallery-original.pack",
+        "bytes": 4898222,
+        "sha256": "f478edb03d3de274d791ff3fc53757ee83add698bd730a2f0dc85f87fdb3e99a"
+      }
+    },
+    "cdcd-negative": {
+      "profile": "cdcd-3963",
+      "source_kind": "Explicit synthetic empty native gallery map; negative control",
+      "source_sha256": "fe3205a643fb15a7423b7fd4f2c771117829595753659bec2a2fbbb009ecb0fd",
+      "source_bytes": 1748,
+      "source_flags": "completion=0, music=0, cg=0, scenes=0, total=0",
+      "added": "completion=0, music=0, cg=0, scenes=0, total=0",
+      "checks": 29,
+      "pass": true,
+      "last": {
+        "where": "cg_DC2@1dd2",
+        "menu_wait": true,
+        "waiting": true,
+        "actions": [
+          "chara01",
+          "chara03",
+          "chara04",
+          "chara05",
+          "back",
+          "next",
+          "return"
+        ],
+        "background": "abcd\\system\\cg_mode_back",
+        "missing_images": []
+      },
+      "class_evidence": {
+        "CdcdGalleryAudit": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "6109bd671468b82c80b850a39602f9047c3d9fcac93093536a5e08de1c941b86"
+        },
+        "NativeProgress": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "c592fdf3bd06e709201e89dd9e309c8ac7a231a5a3525b87811b13fb9251043b"
+        },
+        "CdcdHost": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "d75fc4dc2d3b457d1e3f16b108274af1d586e438e235c23c834a701295a177c0"
+        },
+        "Cdcd2Host": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "1dd563ea726e3b39b85a72a23d01b11fc3a4ca0a7f28ce8dc08eb7dac42b7e25"
+        },
+        "DesktopLegacy": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "8a8470fef2e87b487c9374875d2d5b39300a6358c0391fea75d9ca5e2b4ec83f"
+        },
+        "PcHost": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "33493fbededee96eb516f1e23c8a1107d6522daa06fd2aa9b97c5280b58b8320"
+        },
+        "Profiles": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "4c80b940541838fd9ebd0f5c48847767c6ace8f3d5bad9448f20584c056e9f56"
+        }
+      },
+      "locked_control": {
+        "index": 98,
+        "action": "sel01",
+        "pointer": [
+          375,
+          194
+        ],
+        "after": {
+          "where": "cg_DC2@1dd2",
+          "menu_wait": true,
+          "waiting": true,
+          "actions": [
+            "chara01",
+            "chara03",
+            "chara04",
+            "chara05",
+            "back",
+            "next",
+            "return"
+          ],
+          "background": "abcd\\system\\cg_mode_back",
+          "missing_images": []
+        }
+      },
+      "private_report": {
+        "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\gallery-final-v1\\cdcd-negative\\report.json",
+        "sha256": "2aff6997048ac92b2805761911e392ef11245533181d6fd8333d9de0aca36e86"
+      },
+      "private_pack": {
+        "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\gallery-final-v1\\cdcd-negative\\gallery-original.pack",
+        "bytes": 1483236,
+        "sha256": "4a8352edb6bcb10c592322aa381efc4295be513b6a1e2b16be90651c08cee60d"
+      }
+    },
+    "cdcd2-negative": {
+      "profile": "cdcd2-4d69",
+      "source_kind": "Explicit synthetic empty native gallery map; negative control",
+      "source_sha256": "98dab977a35bca3d7d9bf351f9a2bc8696aa82a9ecaa346a7440d5f51c9987a8",
+      "source_bytes": 1848,
+      "source_flags": "completion=0, music=0, cg=0, scenes=0, total=0",
+      "added": "completion=0, music=0, cg=0, scenes=0, total=0",
+      "checks": 25,
+      "pass": true,
+      "last": {
+        "where": "cg_dc@1a43",
+        "menu_wait": true,
+        "waiting": true,
+        "actions": [
+          "dc2",
+          "ef",
+          "hm",
+          "other",
+          "page--",
+          "page++",
+          "return"
+        ],
+        "background": "system\\cg_back",
+        "missing_images": []
+      },
+      "class_evidence": {
+        "CdcdGalleryAudit": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "6109bd671468b82c80b850a39602f9047c3d9fcac93093536a5e08de1c941b86"
+        },
+        "NativeProgress": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "c592fdf3bd06e709201e89dd9e309c8ac7a231a5a3525b87811b13fb9251043b"
+        },
+        "CdcdHost": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "d75fc4dc2d3b457d1e3f16b108274af1d586e438e235c23c834a701295a177c0"
+        },
+        "Cdcd2Host": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "1dd563ea726e3b39b85a72a23d01b11fc3a4ca0a7f28ce8dc08eb7dac42b7e25"
+        },
+        "DesktopLegacy": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "8a8470fef2e87b487c9374875d2d5b39300a6358c0391fea75d9ca5e2b4ec83f"
+        },
+        "PcHost": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "33493fbededee96eb516f1e23c8a1107d6522daa06fd2aa9b97c5280b58b8320"
+        },
+        "Profiles": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "4c80b940541838fd9ebd0f5c48847767c6ace8f3d5bad9448f20584c056e9f56"
+        }
+      },
+      "locked_control": {
+        "index": 0,
+        "action": "cg0",
+        "pointer": [
+          348,
+          188
+        ],
+        "after": {
+          "where": "cg_dc@1a43",
+          "menu_wait": true,
+          "waiting": true,
+          "actions": [
+            "dc2",
+            "ef",
+            "hm",
+            "other",
+            "page--",
+            "page++",
+            "return"
+          ],
+          "background": "system\\cg_back",
+          "missing_images": []
+        }
+      },
+      "private_report": {
+        "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\gallery-final-v1\\cdcd2-negative\\report.json",
+        "sha256": "addaab36c80fe536be2766952d1a382f6ab102d732983f283dcd6ffb7fcf462d"
+      },
+      "private_pack": {
+        "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\gallery-final-v1\\cdcd2-negative\\gallery-original.pack",
+        "bytes": 2742565,
+        "sha256": "fadc9a3aaad950eaf57edbf2da9dce8dedd4625c1929b72298833fd31827c97a"
+      }
+    },
+    "cdcd2-scene-entry": {
+      "profile": "cdcd2-4d69",
+      "source_kind": "Explicit synthetic full CG/scene map; not a user full-CG save",
+      "source_sha256": "68b7e5a68f40cdea2a68df81343c8276eb5fc06b44d83d57b31d1b7f1cb664a5",
+      "source_bytes": 1848,
+      "source_flags": "completion=0, music=0, cg=512, scenes=1024, total=1536",
+      "added": "completion=0, music=0, cg=512, scenes=1024, total=1536",
+      "checks": 23,
+      "pass": true,
+      "last": {
+        "where": "dc_0626_01@a2e",
+        "menu_wait": false,
+        "waiting": true,
+        "actions": [
+          ":c",
+          ":up",
+          ":down",
+          ":o",
+          ":qsave",
+          ":rapid"
+        ],
+        "background": "dc\\bg\\hai_24_m",
+        "missing_images": []
+      },
+      "class_evidence": {
+        "CdcdGalleryAudit": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "6109bd671468b82c80b850a39602f9047c3d9fcac93093536a5e08de1c941b86"
+        },
+        "NativeProgress": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "c592fdf3bd06e709201e89dd9e309c8ac7a231a5a3525b87811b13fb9251043b"
+        },
+        "CdcdHost": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "d75fc4dc2d3b457d1e3f16b108274af1d586e438e235c23c834a701295a177c0"
+        },
+        "Cdcd2Host": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "1dd563ea726e3b39b85a72a23d01b11fc3a4ca0a7f28ce8dc08eb7dac42b7e25"
+        },
+        "DesktopLegacy": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "8a8470fef2e87b487c9374875d2d5b39300a6358c0391fea75d9ca5e2b4ec83f"
+        },
+        "PcHost": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "33493fbededee96eb516f1e23c8a1107d6522daa06fd2aa9b97c5280b58b8320"
+        },
+        "Profiles": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "4c80b940541838fd9ebd0f5c48847767c6ace8f3d5bad9448f20584c056e9f56"
+        }
+      },
+      "scene_body_sha256": "2ed1198b112f7c7876d9a03de96f403bfc465b3811e5024fc269f732fe114abe",
+      "scene_body_length": 42,
+      "private_report": {
+        "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\gallery-final-v1\\cdcd2-scene-entry\\report.json",
+        "sha256": "6c4e934e841a27685836ca8ef079323427b9f82255683b3e3229f41ba7c46b80"
+      },
+      "private_pack": {
+        "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\gallery-final-v1\\cdcd2-scene-entry\\gallery-original.pack",
+        "bytes": 5800765,
+        "sha256": "634ca3b5eec2b784a3ad3aa5e7a9e4184d9a0f021fd1cba7cafe11636a283b94"
+      }
+    },
+    "cdcd-scene-entry": {
+      "profile": "cdcd-3963",
+      "source_kind": "Authentic supplied native system.dat; not assumed fully cleared",
+      "source_sha256": "4d8792c89fa1630c8a6e3d0f904395120c3cd031bd90e5b25869118e331f3ff8",
+      "source_bytes": 1748,
+      "source_flags": "completion=0, music=0, cg=74, scenes=30, total=104",
+      "added": "completion=0, music=0, cg=74, scenes=30, total=104",
+      "checks": 28,
+      "pass": true,
+      "last": {
+        "where": "dc2_1221_f1@77f",
+        "menu_wait": false,
+        "waiting": true,
+        "actions": [
+          ":c",
+          ":option",
+          ":m",
+          ":rapid",
+          ":up",
+          ":down"
+        ],
+        "background": "dc2\\bg\\bg034_n_no",
+        "missing_images": []
+      },
+      "class_evidence": {
+        "CdcdGalleryAudit": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "6109bd671468b82c80b850a39602f9047c3d9fcac93093536a5e08de1c941b86"
+        },
+        "NativeProgress": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "c592fdf3bd06e709201e89dd9e309c8ac7a231a5a3525b87811b13fb9251043b"
+        },
+        "CdcdHost": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "d75fc4dc2d3b457d1e3f16b108274af1d586e438e235c23c834a701295a177c0"
+        },
+        "Cdcd2Host": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "1dd563ea726e3b39b85a72a23d01b11fc3a4ca0a7f28ce8dc08eb7dac42b7e25"
+        },
+        "DesktopLegacy": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "8a8470fef2e87b487c9374875d2d5b39300a6358c0391fea75d9ca5e2b4ec83f"
+        },
+        "PcHost": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "33493fbededee96eb516f1e23c8a1107d6522daa06fd2aa9b97c5280b58b8320"
+        },
+        "Profiles": {
+          "origin": "file:/G:/circus-runtime-work/cdcd-20261129/core-final-v1/desktop-tests/classes/",
+          "class_sha256": "4c80b940541838fd9ebd0f5c48847767c6ace8f3d5bad9448f20584c056e9f56"
+        }
+      },
+      "scene_body_sha256": "d352881bbbe6f09c657b718f729a1449fefd053942422b575d531f366690aa6c",
+      "scene_body_length": 8,
+      "private_report": {
+        "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\gallery-final-v1\\cdcd-scene-entry\\report.json",
+        "sha256": "0e698fd2215ec99fe4da6c19cb7b204b82f2e8fe8670525cfca77423ead6bddc"
+      },
+      "private_pack": {
+        "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\gallery-final-v1\\cdcd-scene-entry\\gallery-original.pack",
+        "bytes": 2783403,
+        "sha256": "4bc3c0ea5f81f724d531378ebc470f570489130c4a090e8205bd99b1bb766bf1"
+      }
+    }
+  },
+  "source_preservation": {
+    "original_cdcd_system_sha256_after_tests": "4d8792c89fa1630c8a6e3d0f904395120c3cd031bd90e5b25869118e331f3ff8",
+    "unchanged": true
+  },
+  "not_claimed": [
+    "The authentic CDCD sample is not a full-CG save: it contains74CG and30scene flags.",
+    "The CDCD2 full and both empty maps are synthetic approved-gallery-only inputs.",
+    "This does not test original Windows story-slot conversion, every gallery variant or audible device playback."
+  ]
+}

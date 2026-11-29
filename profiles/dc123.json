@@ -1122,6 +1122,81 @@
       "title": "D.C.4 Plus Harmony",
       "evidence": "native_static_178ee9a5e34356b1",
       "execution_supported": false
+    },
+    {
+      "id": "cdcd-3963",
+      "alias": "cdcd",
+      "layout": "offset1",
+      "version": 14691,
+      "ranges": [
+        [
+          "u8x2",
+          0,
+          43
+        ],
+        [
+          "string",
+          44,
+          72
+        ],
+        [
+          "encoded_string",
+          73,
+          76
+        ],
+        [
+          "u16x4",
+          77,
+          255
+        ]
+      ],
+      "string_key": 32,
+      "plain_text_opcodes": [],
+      "title": "C.D.C.D. ～シーディーシーディー～",
+      "evidence": "CDCD.EXE SHA256 8dcbefea218e48c47593b5565909b94b1403b9ecccfccee6755a9bca605ac209. Native413080 signed fetch/string split2C/49/4D; encoded bytes+32 without dollar postmap. Loader412140 exact63,39; 146 actual MES flush. REA ev_88e6bfb5de64fed29c4f5a3dee034b4ef2ff91d1e54926583c7202e5e0629f66.",
+      "execution_supported": true,
+      "portable_runtime_supported": true
+    },
+    {
+      "id": "cdcd2-4d69",
+      "alias": "cdcd2",
+      "layout": "offset1",
+      "version": 19817,
+      "ranges": [
+        [
+          "u8x2",
+          0,
+          40
+        ],
+        [
+          "u8str",
+          41,
+          46
+        ],
+        [
+          "string",
+          47,
+          73
+        ],
+        [
+          "encoded_string",
+          74,
+          77
+        ],
+        [
+          "u16x4",
+          78,
+          255
+        ]
+      ],
+      "string_key": 32,
+      "plain_text_opcodes": [
+        69
+      ],
+      "title": "C.D.C.D.2 ～シーディーシーディー2～",
+      "evidence": "Native CDCD2.exe ed08704e...d3e1 loader41A180 fetch41C0DB dispatch41C1A0 table41EF90; independently reviewed exact PE",
+      "execution_supported": true,
+      "portable_runtime_supported": true
     }
   ]
 }

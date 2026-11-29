@@ -1,0 +1,307 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "game": "CDCD",
+  "profile": "cdcd-3963",
+  "native_executed": false,
+  "pe_sha256": "8dcbefea218e48c47593b5565909b94b1403b9ecccfccee6755a9bca605ac209",
+  "rea_evidence": "ev_88e6bfb5de64fed29c4f5a3dee034b4ef2ff91d1e54926583c7202e5e0629f66",
+  "static_functions": 451,
+  "external_functions": 140,
+  "native": {
+    "loader": "412140",
+    "dispatch": "413080",
+    "dispatch_table": "416378",
+    "signed_fetch": "4130CA MOVSX",
+    "thresholds": [
+      "2C/string",
+      "49/encoded",
+      "4D/words"
+    ],
+    "encoded_key": 32,
+    "dollar_postmap": false,
+    "header_stride": 4,
+    "version_bytes": 2,
+    "stamp": "63 39",
+    "extension_owners": [
+      "4F",
+      "52",
+      "54",
+      "56"
+    ],
+    "string_payload_owners": [
+      "24",
+      "4E",
+      "50",
+      "5C"
+    ],
+    "optional_pair_filename": "32/33 read following45 for second actor;45 itself default return",
+    "variable_getter": "4123D0",
+    "variable_setter": "4125D0",
+    "ordinary_banks": "byte clamp0..255",
+    "special_banks": {
+      "100": 100,
+      "97": 512,
+      "98": 1024,
+      "90": 1024
+    },
+    "query_99_251": "Cached scene-read byte returned by41BD30 (name lookup then4706FC[index]), stored9B3E18 on loader1/3; mode2 preserves. NOT the scenario catalog index.",
+    "system": "4050F0;default genuinely returns",
+    "save_page": "404E70: eight active rows, stride8;page0 slots1,0,2..7;save/load both selsave",
+    "motions": [
+      "417670 actor step8/16/32/64",
+      "417260 background step2/4/8/16"
+    ],
+    "credits": "4053B0 arrays430108/15C/204/1B0/25C;405540 script3:50..68 seconds;18pages except variant2 19",
+    "scene_marking": "41BCB0 marks both persistent98 and transient90 on transfer35 before new target cache;4Bbody does not mark either. 90 extent9B37D8..9B3BD7 is1024 before next title buffer9B3BD8.",
+    "particle_textures": {
+      "1": "abcd/system/SACRA01",
+      "3": "abcd/system/YUKI01",
+      "4": "abcd/system/SACRA02",
+      "5": "abcd/system/SAKU_YUKI01",
+      "6": "abcd/system/SAKU_YUKI02",
+      "7": "abcd/system/BUBBLE2",
+      "8": "abcd/system/newsnow"
+    },
+    "system_actual_mes_references": [
+      {
+        "script": "ar_007_a1.mes",
+        "offset": "0x2d8c",
+        "args": [
+          10,
+          4
+        ]
+      },
+      {
+        "script": "ar_007_a1.mes",
+        "offset": "0x2d92",
+        "args": [
+          11,
+          4
+        ]
+      },
+      {
+        "script": "dc2_ep_a1.mes",
+        "offset": "0x2424",
+        "args": [
+          10,
+          1
+        ]
+      },
+      {
+        "script": "dc2_ep_a1.mes",
+        "offset": "0x242a",
+        "args": [
+          11,
+          1
+        ]
+      },
+      {
+        "script": "dc_1224_04.mes",
+        "offset": "0x1bae",
+        "args": [
+          10,
+          0
+        ]
+      },
+      {
+        "script": "dc_1224_04.mes",
+        "offset": "0x1bb4",
+        "args": [
+          11,
+          0
+        ]
+      },
+      {
+        "script": "ed.mes",
+        "offset": "0xcb",
+        "args": [
+          10,
+          0
+        ]
+      },
+      {
+        "script": "ed.mes",
+        "offset": "0xd1",
+        "args": [
+          11,
+          0
+        ]
+      },
+      {
+        "script": "KU_005_a.mes",
+        "offset": "0x3322",
+        "args": [
+          10,
+          3
+        ]
+      },
+      {
+        "script": "KU_005_a.mes",
+        "offset": "0x3328",
+        "args": [
+          11,
+          3
+        ]
+      },
+      {
+        "script": "load.mes",
+        "offset": "0x342",
+        "args": [
+          6,
+          1
+        ]
+      },
+      {
+        "script": "load.mes",
+        "offset": "0x3b6",
+        "args": [
+          5,
+          0
+        ]
+      },
+      {
+        "script": "load.mes",
+        "offset": "0x479",
+        "args": [
+          12,
+          0
+        ]
+      },
+      {
+        "script": "save.mes",
+        "offset": "0x346",
+        "args": [
+          6,
+          0
+        ]
+      },
+      {
+        "script": "sk2_0907_07.mes",
+        "offset": "0x1f61",
+        "args": [
+          10,
+          2
+        ]
+      },
+      {
+        "script": "sk2_0907_07.mes",
+        "offset": "0x1f67",
+        "args": [
+          11,
+          2
+        ]
+      }
+    ],
+    "service8_and13_actual_references": 0,
+    "visible_extra_entries": {
+      "title_main@0x4b6": "cg_mode→cg_DC",
+      "title_main@0x501": "scenario_mode→scenario_DC",
+      "title_main@0xBF9": "eco_mode→eco_mode_p1 (ordinary06music/34voice/47endedlabel, no1Cservice)",
+      "eco_scripts": [
+        "eco_mode_p1.mes",
+        "eco_mode_p2.mes",
+        "eco_mode_p3.mes",
+        "eco_mode_p4.mes",
+        "eco_mode_p5.mes",
+        "eco_mode_p6.mes",
+        "eco_mode_p7.mes",
+        "eco_mode_p8.mes",
+        "eco_mode_p9.mes",
+        "eco_mode_p10.mes",
+        "eco_staff.mes"
+      ],
+      "eco_1c_count": 0
+    },
+    "original_toolbar_actions": {
+      "dispatcher": "41A000",
+      "clear": {
+        "action": ":c",
+        "comparison": "41A5ED cmpal,63",
+        "call": "41A5F1→419F70",
+        "effect": "419F70 sets hiddenflagB91D84=1, presentationB91DC0=0, clearsB91EB4 and redraws800x600; hide current messagewindow without story advance"
+      },
+      "menu": {
+        "action": ":m",
+        "comparison": "41A6B6 cmpal,6D",
+        "call": "41A6DF push94AC14;41A6E4→412C30(systemcall)",
+        "effect": "Stopvoice, preserve caller0x7D1dwords whenoutercontext, openADVMENU; samepathasright/Escape",
+        "names_binding": "NAMES system_scripts[4]=ADVMENU; cache94AA14+4*128=94AC14"
+      },
+      "confirmation_boundary": "41A000 firstbranch handlesB91DE4!=0 orwait43 separately via:y/:n; standalone:c hidealias appliesstorytoolbaronly. Frontend ui.waiting confirmations mustkeepactivateMenu/internalcheckboxroute rather than passaliasthrough DesktopLegacy.action."
+    }
+  },
+  "native_progress": {
+    "size": 1748,
+    "read": "402890",
+    "write": "4027E0",
+    "base": "470428",
+    "globals_offset": 112,
+    "cg_offset": 212,
+    "cg_count": 512,
+    "scene_offset": 724,
+    "scene_count": 1024,
+    "music_bank": false,
+    "completion_allowlist": [],
+    "completion_evidence": [
+      {
+        "script": "start.mes",
+        "offset": 3532,
+        "args": [
+          100,
+          70,
+          1,
+          0
+        ]
+      }
+    ],
+    "excluded_global_85": "Literal0..5 selected title branch, not boolean completion",
+    "global_70": "START@0xDCC unconditionally sets startup flag70=1; excluded from import because it is not a route completion flag.",
+    "flag_truth": "Native unsigned byte, all actualCG394 andscene114 gates use >0; normalize any nonzero byte in both banks."
+  },
+  "corpus": {
+    "scripts": 146,
+    "bytes": 1615779,
+    "records": 136994,
+    "all_flush": true,
+    "speaker_records": 8247,
+    "body_records": 16057,
+    "script_stamps": [
+      14691
+    ]
+  },
+  "limitations": [
+    "Shared portable drawing is not original GPU bit equality.",
+    "ED00 header animation/crossfade reduced to original header plus original pages; original per-page duration retained.",
+    "Slot route-summary preflight uses runtime snapshot restore rather than reads of Windows8004-byte slots.",
+    "Original Windows story-slot conversion is not implemented.",
+    "Rare native services8/13 fail explicitly; observed actualservice5 is native default.",
+    "The original patched DSound DLL is not loaded. GBK script captions/body are decoded directly.",
+    "Particletextureidentity/densityareversionbound; portable particle trajectories/rendering approximate410350/410690 kernels."
+  ],
+  "storage": {
+    "final_export": "G:\\circus-runtime-work\\cdcd-20261129\\native1\\export",
+    "rea_minimal_staging": "D:\\gal\\circus-runtime\\build\\rea-temp\\cdcd-native-export",
+    "staging_reason": "REA native path guard rejects G root (Win32 87); engine output staged in existing D temp then copied G; no guard bypass."
+  },
+  "compatibility_repairs": {
+    "empty_optional_se": {
+      "path": "AdvData/SE/abcd/003.PCM",
+      "size": 0,
+      "native": "41D6B0 stops oldeffect;41CC70 calls41DE40;short<12byteheaderreturnsfailure then callerreturns withoutbuffer",
+      "runtime": "Only this exactpath+actualzero-size CDCD1 channel1request becomesstopped/inactive, failedSoundRequest/count retained; no manufacturedPCM or globally ignored audio errors"
+    },
+    "localized_text": {
+      "script": "KU_002_b.mes",
+      "original_sha256": "43d10bef7661bc42666b273cea3f3799b6e476497f58326fb84b55cc9899e764",
+      "normalized_sha256": "4031f2feeb0154dddc874850f201377d2567ef557053b53ca2fc40553a528de3",
+      "body_opcode_offset": "0xAE2",
+      "nul_offsets": [
+        "0xAE8",
+        "0xAEC"
+      ],
+      "guard": "WholeoriginalSHA+targetname+expected4B/terminator/07context; runtimecloneNUL→encoded04($); unchangedlengthandalloffsets. OnlyexactnormalizedSHA/bodyliteral/PC restoresdecoded$ tospace. Otherliteral$ unchanged.",
+      "reason": "Translation encoded ASCIIspaces asNUL inside encodedbody, causing accidental41/46instructions and missingRElabel. Originalfiles untouched."
+    }
+  }
+}

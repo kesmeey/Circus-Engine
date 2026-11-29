@@ -31,6 +31,8 @@ final class NativeSaveImport {
             String scope=data.profileId.equals("dc2sc-3b69")?"\n\nSC 当前仅合并 CG 和场景已读标记，不导入通关状态。":
                 data.profileId.equals("dc2ty-5f69")?"\n\nTo You 当前仅合并 CG 和场景已读标记，不导入通关状态、原版剧情存档或逐行已读文本。":
                 data.profileId.equals("dcdx-7769")?"\n\nDCDX 当前仅合并 CG 和场景已读标记，不导入通关状态、原版剧情存档或逐行已读文本。":
+                data.profileId.equals("cdcd-3963")?"\n\nC.D.C.D. 当前仅合并 CG 和场景已读标记；保留本机设置和现有剧情槽位。":
+                data.profileId.equals("cdcd2-4d69")?"\n\nC.D.C.D.2 当前仅合并 CG 和场景已读标记；保留本机设置和现有剧情槽位。":
                 data.profileId.equals("dc4ph-abb6")?"\n\nD.C.4 PH 合并已解锁的 CG、场景、音乐及已确认的通关标记；不导入姓名、设置、原版剧情槽位或逐行已读文本。":"";
             String slots="同目录检测到 "+storySlots+" 个原版剧情存档槽位；此版本仅导入系统解锁进度，不转换剧情槽位或已读文本记录。";
             return "来源："+sourcePath+"\n版本："+data.profileId+"\n\n"+counts(additions)+"\n（统计内部标记，不等于路线或图片数量）\n\n"+action+scope+"\n\n"+slots;
@@ -48,7 +50,7 @@ final class NativeSaveImport {
     private static Request inspect(Context context,GameLibrary.Entry entry,boolean folderSearch)throws IOException{
         if(!entry.configured)throw new IOException("请先保存此游戏的配置，再导入原版进度");
         if(UnityCircusResources.ID.equals(entry.profile))throw new IOException("DC3R Unity 请使用游戏卡片的“导入原版存档”入口。");
-        if(!NativeProgress.supports(entry.profile))throw new IOException("原版进度导入支持 DCPC、DC2（2006）、DC2PC、DC2SC、DC2FL、DCDX、DC2TY、DC2DM、DC3DD、DC3WY、DC3PP、DC4PH 的已验证版本；此游戏版本尚未适配");
+        if(!NativeProgress.supports(entry.profile))throw new IOException("原版进度导入支持 DCPC、DC2（2006）、DC2PC、DC2SC、DC2FL、DCDX、DC2TY、DC2DM、DC3DD、DC3WY、DC3PP、DC4PH、CDCD、CDCD2 的已验证版本；此游戏版本尚未适配");
         GameResources files=new GameResources(new DocumentTree(context.getContentResolver(),Uri.parse(entry.tree),folderSearch),entry.executable);
         Profile profile=GameVersion.detect(files).profile();if(!profile.id.equals(entry.profile))throw new IOException("游戏目录版本已改变，请重新配置游戏");
         TextCodec codec=GameText.select(files,profile,entry.encoding,entry.configuration);

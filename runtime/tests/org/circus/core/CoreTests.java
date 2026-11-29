@@ -392,6 +392,7 @@ public final class CoreTests {
         assertions+=Dc4GeometryTests.run()+Dc4SystemCommandsTests.run()+Dc4NativeStateTests.run()+Dc4SceneTests.run()+Dc4CreditsTests.run()+Dc4ParticlesTests.run()+Dc4BindingTests.run()+Dc4UiMoveTests.run()+Dc4BlurTests.run()+Dc4CameraTests.run()+Dc4BacklogTests.run()+Dc4AnimationTests.run()+Dc4NoticeTests.run()+Dc4SwayTransitionTests.run()+Dc4RubyTests.run()+Dc4ChoiceTests.run()+Dc4ControlsTests.run();
         assertions+=Dc4AudioStatusTests.run();
         assertions+=Dc4ProgressTests.run();
+        assertions+=CdcdHostTests.run()+Cdcd2Tests.run()+Cdcd2MusicTests.run()+CdcdProgressTests.run()+CdcdTextTests.run();
         assertions+=ResourceSelectionTest.run();
         assertions+=DdGalleryTests.run();
         assertions+=CircusScrVmTests.run();

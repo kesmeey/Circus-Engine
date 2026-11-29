@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "version_name": "0.14.16-cdcd-dev",
+  "version_code": 46,
+  "apk": {
+    "path": "G:\\circus-runtime-work\\cdcd-20261129\\distribution\\circus-runtime-0.14.16-cdcd-dev-android.apk",
+    "bytes": 12846952,
+    "sha256": "b159a6e93d527cd3853685ffdf684724fa265548de86a552b53f7f6960efb049",
+    "certificate_sha256": "eac9f2b2ac9d83250e1427a580a02d8d3d4f270d51b96ecf3865f86656c7097f",
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "private_game_packs_or_native_saves_included": false
+  },
+  "frozen_source": {
+    "directory": "G:\\circus-runtime-work\\cdcd-20261129\\android-final-v4",
+    "input_count": 859,
+    "input_manifest_sha256": "5cf4d943c571f5c72fa1ef72c63174c18ec6f093c7ab686d741d40bb4c11e234",
+    "captured_utc": "2026-11-29T16:01:00.331098+00:00",
+    "mirror_changes": [],
+    "source_changes_during_build": [],
+    "live_source_differences_at_delivery": [],
+    "live_rechecked_utc": "2026-11-29T16:13:58.361252+00:00"
+  },
+  "validation": {
+    "jvm_assertions": 1150611,
+    "art_assertions": 1150611,
+    "android_canvas_contracts": 8,
+    "transition_mask_pixel_comparisons": 484,
+    "cdcd_new_case_checks": 924,
+    "cases": {
+      "cdcd": {
+        "profile": "cdcd-3963",
+        "platform_charset_canonical_name": "GBK",
+        "lines": 60,
+        "checks": 426,
+        "original_menu_actions": [
+          "03",
+          "start",
+          "ar"
+        ],
+        "cold_restore_pc_body_pixels_and_37ms_continuation": true,
+        "progress_import": {
+          "source_kind": "Synthetic full native gallery map through real read-only ContentResolver/PFD; not a user full-CG save",
+          "bytes": 1748,
+          "cg": 512,
+          "scenes": 1024,
+          "completion_fields": 0,
+          "backup_verified": true,
+          "story_slot_bytes_preserved": true,
+          "idempotent": true
+        },
+        "import_preservation_checks": "Backup is byte-identical; local globals70/85 and a pre-existing slot-path sentinel remain unchanged; repeated import is idempotent; truncated files rejected. The sentinel is not evidence of Windows story-slot conversion.",
+        "private_inputs": {
+          "range_pack": {
+            "name": "cdcd-original.pack",
+            "path": "G:\\circus-runtime-work\\cdcd-20261129\\final-startup-v5\\cdcd\\original.pack",
+            "sha256": "624ba2d48e550f8e7f164e05a5293d2083f8babd75cdebe3a2c71c1234044e99"
+          },
+          "expectation": {
+            "name": "cdcd-expectation.json",
+            "path": "G:\\circus-runtime-work\\cdcd-20261129\\final-startup-v5\\cdcd\\report.json",
+            "sha256": "ef9499bf868a149af9038b71d75203611bfc0f461e684bbb0cb20d00f7cbb824"
+          }
+        },
+        "private_report": {
+          "path": "G:\\circus-runtime-work\\cdcd-20261129\\android-final-v4\\platform-validation\\cdcd\\instrumentation-report.json",
+          "sha256": "0647f2620b6745d7b1332e3051581da44d00e599f1fb45362c469655413a1bae"
+        }
+      },
+      "cdcd2": {
+        "profile": "cdcd2-4d69",
+        "platform_charset_canonical_name": "Shift_JIS",
+        "lines": 60,
+        "checks": 498,
+        "original_menu_actions": [
+          "win",
+          "omake",
+          "music",
+          "@cdcd2music:0",
+          "@cdcd2music:11",
+          "@cdcd2music:12",
+          "@cdcd2music:12",
+          "@cdcd2music:13",
+          "return",
+          "start",
+          "dc2",
+          "go_dc2"
+        ],
+        "cold_restore_pc_body_pixels_and_37ms_continuation": true,
+        "progress_import": {
+          "source_kind": "Synthetic full native gallery map through real read-only ContentResolver/PFD; not a user full-CG save",
+          "bytes": 1848,
+          "cg": 512,
+          "scenes": 1024,
+          "completion_fields": 0,
+          "backup_verified": true,
+          "story_slot_bytes_preserved": true,
+          "idempotent": true
+        },
+        "import_preservation_checks": "Backup is byte-identical; local globals70/85 and a pre-existing slot-path sentinel remain unchanged; repeated import is idempotent; truncated files rejected. The sentinel is not evidence of Windows story-slot conversion.",
+        "private_inputs": {
+          "range_pack": {
+            "name": "cdcd2-original.pack",
+            "path": "G:\\circus-runtime-work\\cdcd-20261129\\final-startup-v5\\cdcd2\\original.pack",
+            "sha256": "42ddf88b5adf4784285a2cdd65ad6c3252fdae507f98dc8d34b6435c6968d0f6"
+          },
+          "expectation": {
+            "name": "cdcd2-expectation.json",
+            "path": "G:\\circus-runtime-work\\cdcd-20261129\\final-startup-v5\\cdcd2\\report.json",
+            "sha256": "5c18a1032a90fa25ba8c0832da99ad4f336df8336f6820e6024ec5bc1fad9977"
+          }
+        },
+        "private_report": {
+          "path": "G:\\circus-runtime-work\\cdcd-20261129\\android-final-v4\\platform-validation\\cdcd2\\instrumentation-report.json",
+          "sha256": "b07baf7617ec25d43a59accca3a82cfcf914a2e51187cf1a4f90732c361d8cd5"
+        }
+      }
+    }
+  },
+  "image_reviews": [
+    {
+      "path": "G:\\circus-runtime-work\\cdcd-20261129\\android-final-v4\\platform-validation\\cdcd\\captures\\menu-1.png",
+      "sha256": "5ce1b74e40bde9f2c9d9a7cc1b756dd627995b33e0685e95c576ee35cd4f45f4",
+      "viewed": true
+    },
+    {
+      "path": "G:\\circus-runtime-work\\cdcd-20261129\\android-final-v4\\platform-validation\\cdcd\\captures\\body-60.png",
+      "sha256": "9659bbbb3f8130a5ebd198bc7c53b29b47136a690d43fd5e50f658859870c44c",
+      "viewed": true
+    },
+    {
+      "path": "G:\\circus-runtime-work\\cdcd-20261129\\android-final-v4\\platform-validation\\cdcd2\\captures\\menu-3.png",
+      "sha256": "95f456c48f972e03093150c5073aff6ec22f6a73cdb5cb4e5c51731900663e85",
+      "viewed": true
+    },
+    {
+      "path": "G:\\circus-runtime-work\\cdcd-20261129\\android-final-v4\\platform-validation\\cdcd2\\captures\\body-60.png",
+      "sha256": "be84d79d3bec8f45d276d89ab241d35bf1496af5f37ed228ab2704d83dc75648",
+      "viewed": true
+    }
+  ],
+  "test_alias_correction": {
+    "superseded_build": "android-final-v3",
+    "failure_log": {
+      "path": "G:\\circus-runtime-work\\cdcd-20261129\\android-final-v3\\platform-validation\\core-art.log",
+      "sha256": "b21d0e3b90846e400b014ec397f8c8f4f6608b79799e3f5795469e8437956c36"
+    },
+    "cause": "The JVM reports windows-31j as its canonical charset name, while Android reports Shift_JIS for the same accepted windows-31j alias. Literal test-name comparisons failed although actual Japanese byte decoding was correct.",
+    "diagnostic_log": {
+      "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\charset-diagnostic\\run.log",
+      "sha256": "2e53fc3e80e5ae4713294dd7c3333d05a19a0e20a5b84cb5802c596e0823578c"
+    },
+    "changed_inputs": [
+      "runtime/tests/org/circus/core/CdcdTextTests.java",
+      "runtime/android/src/org/circus/runtime/CdcdStartupInstrumentation.java"
+    ],
+    "fix": "Compare normalized Charset identity with Charset.equals(Charset.forName(expected)); production GameText/TextCodec logic is unchanged. Full Core ART was rerun and passed; no subset replaced it."
+  },
+  "scope_limits": [
+    "Original Windows EXEs were read as data and never launched; phone was not operated.",
+    "Original menu pointerDown/pointerUp and mapped Android Canvas were exercised directly; this probe does not launch RuntimeActivity or validate SAF, Activity lifecycle, actual OS touch events or audible playback.",
+    "Media completion in the story driver is controlled. Audio containers/PCM are decoded, not claimed heard on a device.",
+    "Full native import inputs are explicitly synthetic maps; actual desktop original-gallery and source-save tests are recorded separately.",
+    "Original Windows story-slot conversion and exhaustive routes/effects are not claimed."
+  ]
+}

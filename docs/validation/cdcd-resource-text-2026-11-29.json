@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "scope": "Read-only supplied CDCD and CDCD2 resources and text corpus; no game assets copied to repository, no original EXE launched; existing production resource codecs reused, no native pixel/audio equivalence claimed.",
+  "resources": {
+    "cdcd": {
+      "names_tables": {
+        "system_scripts": 6,
+        "music": 249,
+        "sound": 248,
+        "images": 197,
+        "scenario_scripts": 115
+      },
+      "images": 1485,
+      "pixels": 665178858,
+      "voice_index_entries": 4942,
+      "voice_sample_count": 26,
+      "audio_samples": 287,
+      "audio_export_bytes": 2221559352,
+      "errors": [
+        {
+          "kind": "audio",
+          "path": "advdata/se/abcd/003.pcm",
+          "error": "java.io.IOException: Invalid XPCM resource size"
+        }
+      ],
+      "pass": false,
+      "private_report": {
+        "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\resources-cdcd\\report.json",
+        "sha256": "d80d9c1148100ca36d2936525934f0ea762c7acbaa2837dce0ccc63dcf0f4a90"
+      }
+    },
+    "cdcd2": {
+      "names_tables": {
+        "system_scripts": 6,
+        "music": 86,
+        "sound": 142,
+        "images": 308,
+        "scenario_scripts": 129
+      },
+      "images": 1277,
+      "pixels": 1139441400,
+      "voice_index_entries": 5242,
+      "voice_sample_count": 28,
+      "audio_samples": 208,
+      "audio_export_bytes": 1540716036,
+      "errors": [],
+      "pass": true,
+      "private_report": {
+        "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\resources-cdcd2\\report.json",
+        "sha256": "c57e5aaa142f1dd1241093ecbf44af1a1ef4207c40d1fba2a4cda88f19494ede"
+      }
+    }
+  },
+  "text_corpus": {
+    "CDCD": {
+      "body_opcode": "0x4b",
+      "speaker_opcode": "0x4a",
+      "records": {
+        "speaker": 8247,
+        "body": 16057
+      },
+      "stats": {
+        "gbk_chars": 332780,
+        "gbk_kana": 781,
+        "gbk_halfwidth": 0,
+        "cp932_chars": 315806,
+        "cp932_kana": 0,
+        "cp932_halfwidth": 281063
+      },
+      "strict_decode_failures": {
+        "gbk": 0,
+        "cp932": 8133
+      },
+      "parse_errors": []
+    },
+    "CDCD2": {
+      "body_opcode": "0x4c",
+      "speaker_opcode": "0x4b",
+      "records": {
+        "body": 19685,
+        "speaker": 8504
+      },
+      "stats": {
+        "gbk_chars": 537237,
+        "gbk_kana": 0,
+        "gbk_halfwidth": 0,
+        "cp932_chars": 537237,
+        "cp932_kana": 318269,
+        "cp932_halfwidth": 0
+      },
+      "strict_decode_failures": {
+        "gbk": 0,
+        "cp932": 0
+      },
+      "parse_errors": []
+    }
+  },
+  "text_policy": {
+    "cdcd-3963": "Automatic GBK only for exact reviewed ar_001_a1.mes fingerprint; raw UI captions also GBK. Native EXE strings/resource paths retain their separately reviewed encoding.",
+    "cdcd2-4d69": "Supplied prose is Japanese CP932 despite Chinese parent folder name. It stays on the Japanese default."
+  },
+  "known_source_issue": {
+    "path": "CDCD/AdvData/se/abcd/003.pcm",
+    "bytes": 0,
+    "classification": "Pre-existing empty asset; retained as explicit source error rather than reporting all assets valid."
+  },
+  "codec_source_identity": {
+    "runtime/core/src/org/circus/core/Archive.java": {
+      "sha256": "afc1f41ffd933564087376b3d978becf32fff4dc8b67ec285683eedb0a514883",
+      "same_as_resource_classes_source": true
+    },
+    "runtime/core/src/org/circus/core/Binary.java": {
+      "sha256": "9e1a0e3670917d95315ef0f9e46d88e87f1a2e720657a89e7fedd6963ed4b1e2",
+      "same_as_resource_classes_source": true
+    },
+    "runtime/core/src/org/circus/core/Crx.java": {
+      "sha256": "1742c341a63e4b9946496c5badf4d73abf37f182240da346c1e636b7c503fcd6",
+      "same_as_resource_classes_source": true
+    },
+    "runtime/core/src/org/circus/core/Xpcm.java": {
+      "sha256": "d1bb613ed1ee7561c3418b7c6abae62354ba46c05dd537806a1f79d519b15b7e",
+      "same_as_resource_classes_source": true
+    },
+    "runtime/core/src/org/circus/core/XpcmTransform.java": {
+      "sha256": "758c6b3b99f0fc046b6acb7125ee8caf53073c7b70f107a75e4bc9b15fae0918",
+      "same_as_resource_classes_source": true
+    },
+    "runtime/core/src/org/circus/core/NamesCatalog.java": {
+      "sha256": "49dad496f0f2acb1cce82de055fa8e470ec029ce86ba4f3edd2d37e8840c0631",
+      "same_as_resource_classes_source": true
+    },
+    "runtime/tests/org/circus/core/LocalGameStorage.java": {
+      "sha256": "7c87a196802597c1be6a2941e31b7a14462c9f0810b23d2bb06d75cec648ad92",
+      "same_as_resource_classes_source": true
+    },
+    "runtime/core/src/org/circus/core/GameResources.java": {
+      "sha256": "d36536646d28db0b2e97277ab30a36a32e8a0e5c63271cf6b34679daa3c99cee",
+      "same_as_resource_classes_source": true
+    }
+  },
+  "private_evidence": {
+    "inventory": {
+      "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\inventory.json",
+      "sha256": "13f8a0d73e4de034a6aeaf2fcb2ff4be99c2700e57ec744c97368ebb0d0cb58e"
+    },
+    "text_corpus": {
+      "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\text-corpus-private.json",
+      "sha256": "77e0c6a21da1534878cd3f615b73ee9bde943888fc318aefefce4242d52188fe"
+    },
+    "caption_corpus": {
+      "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\cdcd-caption-private.json",
+      "sha256": "f7e44778578e3fd5525876993e6a0ea52b0d3895d929a174dd892115f7263d3a"
+    },
+    "probe_source": {
+      "path": "G:\\circus-runtime-work\\cdcd-20261129\\platform\\CdcdResourceProbe.java",
+      "sha256": "00b4834c81c3c382e2b110f27ae308e426ee7792a85ae1bcee7f158e05922d25"
+    }
+  }
+}

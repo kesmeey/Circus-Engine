@@ -1,0 +1,437 @@
+{
+  "schema": "circus-runtime-cdcd-source-validation-1",
+  "date": "2026-11-29",
+  "completed_local_date": "2026-11-30",
+  "version": "0.14.16-cdcd-dev",
+  "base_commit": "3eb2ad4",
+  "scope": "Independent CDCD/CDCD2 engine contracts and common gameplay/menu/progress adapters; controlled original-data desktop workflows plus same-source Android Canvas/ART and real selected-file ContentResolver import.",
+  "original_executable_executed": false,
+  "original_game_or_native_save_written": false,
+  "game_assets_or_native_full_save_in_APK_or_Git": false,
+  "build_storage": "G:/circus-runtime-work/cdcd-20261129, approved by user; F volume absent",
+  "source_hashes": {
+    "profiles/dc123.json": "d44822bf6c0faa37b7586b4b3c7c243913c63a33f4616e5267d052da4b80136a",
+    "profiles/mes-semantics.json": "23efd187509dfbd3f7e0eca2687eff6265b2cbfb9acb4b4a96e3c76643577719",
+    "runtime/android/AndroidManifest.xml": "39799febb458756a82dcbb1a03f03f9728417ded3fa34faac0aa06b05b1a7a17",
+    "runtime/android/src/org/circus/runtime/CdcdStartupInstrumentation.java": "22160fb79b50e5b8db51d5c47f94169c09ba8e05773953f63b08893c4b1c2935",
+    "runtime/android/src/org/circus/runtime/NativeSaveImport.java": "0089c460f0b4ee660ad957024831b419c91d6c95db3f34a7a27216e002e4577a",
+    "runtime/core/src/org/circus/core/Cdcd2Credits.java": "3f994fbb5e69937d067459fa77e9922b078d60d5b99cbfb54f901e50b8d55fc1",
+    "runtime/core/src/org/circus/core/Cdcd2Host.java": "8365d6484a7d679158055ad01095bcdab2207f4d10bd767be9262dfa71b891bb",
+    "runtime/core/src/org/circus/core/Cdcd2Music.java": "8dedfcdc651125258eaf07548cfb2e13470d62f4df122d8b2bb28747a1a41888",
+    "runtime/core/src/org/circus/core/Cdcd2Pan.java": "50c30c2d19b79448a08c88e2d21d8b5c120b6812f529a1fabc6848539567653f",
+    "runtime/core/src/org/circus/core/Cdcd2Title.java": "43c4bdbe6de33a98aaad6d3e7f4e5de5a4591c58f7a6ea069554ba3156c6d20c",
+    "runtime/core/src/org/circus/core/CdcdChineseScriptRepair.java": "f94ff8ebdf774ac63b5014349a5654b76ca0a0bbbc9006b37b92d73eeb754263",
+    "runtime/core/src/org/circus/core/CdcdCredits.java": "07bea961a940aab13c3038a40957607bb34056b874fbb88ef11e11d0aa443972",
+    "runtime/core/src/org/circus/core/CdcdHost.java": "8069e9c0e27f713df90f182f7d27e28bcdf8ff3b29193514bd9ea6af95108705",
+    "runtime/core/src/org/circus/core/CircusResources.java": "8c5a0f938d12ffb7124d084cda6dd2e5c3ad3eb62d81c25179348b50337ec761",
+    "runtime/core/src/org/circus/core/Dc2Host.java": "f9c4b2c84f50609756722c789c4fb5348feeb6d838df7bae1e7d0fec07601a7c",
+    "runtime/core/src/org/circus/core/GameText.java": "a497cb7099bcac96d82345e06e623ad412d0c175d4836099c9d7503ddf81a772",
+    "runtime/core/src/org/circus/core/MesFormats.java": "1938a4af7a8aaa0f880b5734924ffe53df353490f99ac0155b37fa949b27e8e0",
+    "runtime/core/src/org/circus/core/NativeProgress.java": "9cffd8b6fcb8dfdd6cfa4f62fb3f179c4b53c4d47b7f7e050a4785a9cb27d739",
+    "runtime/core/src/org/circus/core/PcHost.java": "a764a01ff56dbea2ee0f76023ab76d8b1235a43086643b98114161196d21ab79",
+    "runtime/core/src/org/circus/core/Profiles.java": "85d1d5f1bff860d07df77e35c49207c62d12218266c8f95e8e8ab03c2f6dbf9c",
+    "runtime/desktop/src/org/circus/core/Cdcd2SaveLoadAudit.java": "453e981d2fd642bc524700956041491e2d9b6176afcebbf53107dd6db1c2d847",
+    "runtime/desktop/src/org/circus/core/CdcdDesktopAudit.java": "83d2c93c16f6f3c26f39313a583dbc6fad14f80083a281994ae60a1b419fc0cf",
+    "runtime/desktop/src/org/circus/core/CdcdGalleryAudit.java": "5a7fb4329b66a62f949bfdda708c2210ec3679374786effc6d1cc96a46221b4f",
+    "runtime/desktop/src/org/circus/core/CdcdWorkflowAudit.java": "5e193e4c098601e4a54b990b9a5edd9d474c5de377225c763119478a031d4ecd",
+    "runtime/desktop/src/org/circus/core/DesktopLegacy.java": "74aef0c147f3a5f25606f736a324131c24c9c7e78063356e6af2378e6c7bbe13",
+    "runtime/tests/org/circus/core/Cdcd2MusicTests.java": "019680a1f0e59b420d647defc9def309250b6db763f3289042404bb635550ef8",
+    "runtime/tests/org/circus/core/Cdcd2Tests.java": "8e725da64a4ca52a91f7a90041ffbf2c0c2224cc7babee1e0adb9afc3fd08669",
+    "runtime/tests/org/circus/core/CdcdHostTests.java": "6bd9c0087cde7476918ebf73c727ea688cc165468a45267dfb021c1ea4ba3a8d",
+    "runtime/tests/org/circus/core/CdcdProgressTests.java": "5b9c43decd2f55abeabb216d5c44352cbfce7c96cd912c55e0e1a789ddbe21bd",
+    "runtime/tests/org/circus/core/CdcdTextTests.java": "0cbc5363f90386d498f6eb5813e02ff7ae51566ddda41f9bc89b31478373effc"
+  },
+  "frozen_inputs": {
+    "path": "G:\\circus-runtime-work\\cdcd-20261129\\android-final-v4\\input-manifest.json",
+    "sha256": "5cf4d943c571f5c72fa1ef72c63174c18ec6f093c7ab686d741d40bb4c11e234",
+    "count": 859,
+    "live_source_differences": [],
+    "mirror_source_differences": [],
+    "changes_during_build": []
+  },
+  "verification": {
+    "jvm_core_assertions": 1150611,
+    "art_core_assertions": 1150611,
+    "python_tests": {
+      "tests": 91,
+      "pass": true,
+      "log_sha256": "e815387b0589db8b410f18b896e4a4434f2049e70e27d47c9d77660df6f57873"
+    },
+    "desktop_frozen_input_manifest": {
+      "path": "G:\\circus-runtime-work\\cdcd-20261129\\core-final-v4\\desktop-tests\\inputs-manifest.json",
+      "sha256": "8b0013d191442a5a861c754350f584bb91610e489f966c0f1a18044793b95aa1"
+    },
+    "startup": {
+      "cdcd": {
+        "desktop": {
+          "pass": true,
+          "lines": 60,
+          "checks": 81,
+          "original_menu_actions": [
+            {
+              "where": "START@fac",
+              "action": "03",
+              "pointer": [
+                670,
+                198
+              ],
+              "available": [
+                "03",
+                "02"
+              ]
+            },
+            {
+              "where": "title_main@701",
+              "action": "start",
+              "pointer": [
+                396,
+                319
+              ],
+              "available": [
+                "start",
+                "load",
+                "omake_koe",
+                "config",
+                "game_end"
+              ]
+            },
+            {
+              "where": "heroine_sel@1b8",
+              "action": "ar",
+              "pointer": [
+                178,
+                474
+              ],
+              "available": [
+                "dc",
+                "dc2",
+                "kujira",
+                "ar",
+                "sukumizu"
+              ]
+            }
+          ],
+          "cold_restore": true,
+          "missing_images": [],
+          "report_path": "G:\\circus-runtime-work\\cdcd-20261129\\final-startup-v5\\cdcd\\report.json",
+          "report_sha256": "ef9499bf868a149af9038b71d75203611bfc0f461e684bbb0cb20d00f7cbb824"
+        },
+        "Android": {
+          "pass": true,
+          "lines": 60,
+          "checks": 426,
+          "cold_restore": true,
+          "progress_import": {
+            "source_kind": "Synthetic full native gallery map through real read-only ContentResolver/PFD; not a user full-CG save",
+            "bytes": 1748,
+            "cg": 512,
+            "scenes": 1024,
+            "completion_fields": 0,
+            "backup_verified": true,
+            "story_slot_bytes_preserved": true,
+            "idempotent": true
+          },
+          "report_path": "G:\\circus-runtime-work\\cdcd-20261129\\android-final-v4\\platform-validation\\cdcd\\instrumentation-report.json",
+          "report_sha256": "0647f2620b6745d7b1332e3051581da44d00e599f1fb45362c469655413a1bae"
+        }
+      },
+      "cdcd2": {
+        "desktop": {
+          "pass": true,
+          "lines": 60,
+          "checks": 117,
+          "original_menu_actions": [
+            {
+              "where": "START@1880",
+              "action": "win",
+              "pointer": [
+                692,
+                160
+              ],
+              "available": [
+                "full",
+                "win"
+              ]
+            },
+            {
+              "where": "main@1155",
+              "action": "omake",
+              "pointer": [
+                400,
+                332
+              ],
+              "available": [
+                "start",
+                "load",
+                "omake",
+                "config",
+                "@cdcd2title:exit"
+              ]
+            },
+            {
+              "where": "omake@518",
+              "action": "music",
+              "pointer": [
+                653,
+                382
+              ],
+              "available": [
+                "cg_mode",
+                "scenario_mode",
+                "music",
+                "return"
+              ]
+            },
+            {
+              "where": "music@9",
+              "action": "@cdcd2music:0",
+              "pointer": [
+                400,
+                184
+              ],
+              "available": [
+                "@cdcd2music:0",
+                "@cdcd2music:1",
+                "@cdcd2music:2",
+                "@cdcd2music:3",
+                "@cdcd2music:4",
+                "@cdcd2music:5",
+                "@cdcd2music:6",
+                "@cdcd2music:7",
+                "@cdcd2music:8",
+                "@cdcd2music:9",
+                "@cdcd2music:10",
+                "@cdcd2music:11",
+                "@cdcd2music:12",
+                "@cdcd2music:13"
+              ]
+            },
+            {
+              "where": "music@9",
+              "action": "@cdcd2music:11",
+              "pointer": [
+                656,
+                485
+              ],
+              "available": [
+                "@cdcd2music:0",
+                "@cdcd2music:1",
+                "@cdcd2music:2",
+                "@cdcd2music:3",
+                "@cdcd2music:4",
+                "@cdcd2music:5",
+                "@cdcd2music:6",
+                "@cdcd2music:7",
+                "@cdcd2music:8",
+                "@cdcd2music:9",
+                "@cdcd2music:10",
+                "@cdcd2music:11",
+                "@cdcd2music:12",
+                "@cdcd2music:13"
+              ]
+            },
+            {
+              "where": "music@9",
+              "action": "@cdcd2music:12",
+              "pointer": [
+                404,
+                544
+              ],
+              "available": [
+                "@cdcd2music:0",
+                "@cdcd2music:1",
+                "@cdcd2music:2",
+                "@cdcd2music:3",
+                "@cdcd2music:4",
+                "@cdcd2music:5",
+                "@cdcd2music:6",
+                "@cdcd2music:7",
+                "@cdcd2music:8",
+                "@cdcd2music:9",
+                "@cdcd2music:10",
+                "@cdcd2music:11",
+                "@cdcd2music:12",
+                "@cdcd2music:13"
+              ]
+            },
+            {
+              "where": "music@9",
+              "action": "@cdcd2music:12",
+              "pointer": [
+                404,
+                544
+              ],
+              "available": [
+                "@cdcd2music:0",
+                "@cdcd2music:1",
+                "@cdcd2music:2",
+                "@cdcd2music:3",
+                "@cdcd2music:4",
+                "@cdcd2music:5",
+                "@cdcd2music:6",
+                "@cdcd2music:7",
+                "@cdcd2music:8",
+                "@cdcd2music:9",
+                "@cdcd2music:10",
+                "@cdcd2music:11",
+                "@cdcd2music:12",
+                "@cdcd2music:13"
+              ]
+            },
+            {
+              "where": "music@9",
+              "action": "@cdcd2music:13",
+              "pointer": [
+                668,
+                548
+              ],
+              "available": [
+                "@cdcd2music:0",
+                "@cdcd2music:1",
+                "@cdcd2music:2",
+                "@cdcd2music:3",
+                "@cdcd2music:4",
+                "@cdcd2music:5",
+                "@cdcd2music:6",
+                "@cdcd2music:7",
+                "@cdcd2music:8",
+                "@cdcd2music:9",
+                "@cdcd2music:10",
+                "@cdcd2music:11",
+                "@cdcd2music:12",
+                "@cdcd2music:13"
+              ]
+            },
+            {
+              "where": "omake@518",
+              "action": "return",
+              "pointer": [
+                280,
+                476
+              ],
+              "available": [
+                "cg_mode",
+                "scenario_mode",
+                "music",
+                "return"
+              ]
+            },
+            {
+              "where": "main@1155",
+              "action": "start",
+              "pointer": [
+                400,
+                232
+              ],
+              "available": [
+                "start",
+                "load",
+                "omake",
+                "config",
+                "@cdcd2title:exit"
+              ]
+            },
+            {
+              "where": "scenario_mode@30b",
+              "action": "dc2",
+              "pointer": [
+                464,
+                389
+              ],
+              "available": [
+                "dc",
+                "hm",
+                "dc2",
+                "ef"
+              ]
+            },
+            {
+              "where": "scenario_mode@f72",
+              "action": "go_dc2",
+              "pointer": [
+                356,
+                324
+              ],
+              "available": [
+                "go_dc2",
+                "menu"
+              ]
+            }
+          ],
+          "cold_restore": true,
+          "missing_images": [],
+          "report_path": "G:\\circus-runtime-work\\cdcd-20261129\\final-startup-v5\\cdcd2\\report.json",
+          "report_sha256": "5c18a1032a90fa25ba8c0832da99ad4f336df8336f6820e6024ec5bc1fad9977"
+        },
+        "Android": {
+          "pass": true,
+          "lines": 60,
+          "checks": 498,
+          "cold_restore": true,
+          "progress_import": {
+            "source_kind": "Synthetic full native gallery map through real read-only ContentResolver/PFD; not a user full-CG save",
+            "bytes": 1848,
+            "cg": 512,
+            "scenes": 1024,
+            "completion_fields": 0,
+            "backup_verified": true,
+            "story_slot_bytes_preserved": true,
+            "idempotent": true
+          },
+          "report_path": "G:\\circus-runtime-work\\cdcd-20261129\\android-final-v4\\platform-validation\\cdcd2\\instrumentation-report.json",
+          "report_sha256": "b07baf7617ec25d43a59accca3a82cfcf914a2e51187cf1a4f90732c361d8cd5"
+        }
+      }
+    }
+  },
+  "APK": {
+    "path": "G:\\circus-runtime-work\\cdcd-20261129\\distribution\\circus-runtime-0.14.16-cdcd-dev-android.apk",
+    "bytes": 12846952,
+    "sha256": "b159a6e93d527cd3853685ffdf684724fa265548de86a552b53f7f6960efb049"
+  },
+  "development_certificate_sha256": "eac9f2b2ac9d83250e1427a580a02d8d3d4f270d51b96ecf3865f86656c7097f",
+  "historical_test_failure": {
+    "build": "android-final-v3",
+    "cause": "AOSP canonical windows-31j charset name is Shift_JIS; three synthetic tests and startup comparison used JDK spelling instead of Charset.equals.",
+    "production_codec_changed": false,
+    "correction": "Compare normalized Charset objects; full ART and original-data startup rerun on final-v4."
+  },
+  "native_progress": {
+    "CDCD": {
+      "bytes": 1748,
+      "cg": 512,
+      "scenes": 1024,
+      "source_gate": "unsigned nonzero, normalized to 1",
+      "actual_source": {
+        "cg": 74,
+        "scenes": 30,
+        "is_all_CG": false
+      }
+    },
+    "CDCD2": {
+      "bytes": 1848,
+      "cg": 512,
+      "scenes": 1024,
+      "source_gate": "strict 0/1; native ==1",
+      "full_fixture": "Synthetic approved gallery arrays; no authentic system.dat supplied"
+    },
+    "unrelated_global_settings_names_and_plot_slots_preserved": true
+  },
+  "supporting_receipts": [
+    "cdcd-native-contract-2026-11-29.json",
+    "cdcd2-native-contract-2026-11-29.json",
+    "cdcd-workflows-2026-11-29.json",
+    "cdcd2-workflows-2026-11-29.json",
+    "cdcd-gallery-import-2026-11-29.json",
+    "cdcd-resource-text-2026-11-29.json",
+    "android-cdcd-0.14.16.json"
+  ],
+  "limits": [
+    "First-choice major-route coverage is not exhaustive route combination coverage.",
+    "Original movie/audio completion and time progression are controlled in audits; no claim of real audible output or original Windows execution.",
+    "Android probes exercise shipping shared backend/Canvas/import; phone touch, SAF tree selection, RuntimeActivity lifecycle remain manual-test scope.",
+    "Credits crossfades, particles, timer coalescing and platform font raster are declared portable approximations.",
+    "CDCD2 guest credits17/18, dictionary interactions, fifth actor and rare special modals remain explicit unsupported paths.",
+    "No original Windows story-slot conversion; SAVE/LOAD operate runtime-owned portable snapshots."
+  ]
+}

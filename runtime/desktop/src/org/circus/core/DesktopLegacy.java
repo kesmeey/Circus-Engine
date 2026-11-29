@@ -52,6 +52,7 @@ public final class DesktopLegacy extends DesktopEngine {
     private String pendingSystemAction;
     private int pendingSystemEvent;
     private final Dc2NativeData nativeData;
+    private final Map<Integer,int[]> cdcd2SlotMetadata=new HashMap<>();
     public DesktopLegacy(CircusResources data,TextCodec codec,boolean audit)throws Exception {
         super(data,codec,audit,data.profileId.equals("dcdx-7769")?1024:PcHost.supports(data.profile)?800:1024,data.profileId.equals("dcdx-7769")?576:PcHost.supports(data.profile)?600:576);
         nativeFiles=data.profileId.equals("dcpc-2063")?new DesktopNativeFiles(saveDirectory):null;
@@ -59,6 +60,7 @@ public final class DesktopLegacy extends DesktopEngine {
         session=new Dc2Session(data,codec,h->{
             if(audit&&PcHost.supports(data.profile)&&!data.profileId.equals("dcpc-2063")&&System.getProperty("dc.auditHour")!=null)((PcHost)h).dc2LocalHour=()->Integer.parseInt(System.getProperty("dc.auditHour"));
             if(nativeFiles!=null)((PcHost)h).bindNativeSettingsIo(nativeFiles,"system.dat");
+            if(h instanceof Cdcd2Host)((Cdcd2Host)h).saveFields=this::cdcd2SaveFields;
             if(!audit&&Files.exists(progress))try(DataInputStream in=new DataInputStream(Files.newInputStream(progress))){h.loadPersistent(in);}
             // Native bank100 persists immediately. Its newest raw file takes
             // precedence over an older portable account saved at another time.
@@ -121,6 +123,8 @@ public final class DesktopLegacy extends DesktopEngine {
     public void scroll(int units)throws IOException{if(pc1()!=null&&pc1().returning())return;if(host().history.active&&!(host() instanceof PcHost)){host().history.scroll(units);host().historyButtons();return;}if(host() instanceof PcHost){PcHost h=(PcHost)host();if(h.gridWaiting&&h.list.active())h.listOffset(h.list.clamp(h.listOffset()+units*h.list.columns,h.grid.size()));}}
     public void click(int x,int y,boolean right)throws Exception {
         Dc2Host h=host();
+        if(h instanceof CdcdHost&&((CdcdHost)h).cdcdCredits.active){((CdcdHost)h).cdcdCredits.skip();return;}
+        if(h instanceof Cdcd2Host&&((Cdcd2Host)h).music.active){Cdcd2Host c=(Cdcd2Host)h;if(c.music.click(c,x,y,right)){c.beforeTransfer(1,"omake");vm().enterSystem("omake");}return;}
         if(h instanceof FlHost&&((FlHost)h).flCredits.active){((FlHost)h).endingInput(right?2:1);return;}
         if(h instanceof FlHost&&((FlHost)h).flComposition.active)return;
         if(h instanceof DcdxHost&&((DcdxHost)h).dcdxBanner.active)return;
@@ -171,6 +175,12 @@ public final class DesktopLegacy extends DesktopEngine {
         if(pc1()!=null&&pc1().returning())return;
         String key=a.toLowerCase(Locale.ROOT);
         if(pc1()!=null){if(key.equals(":u"))key=":up";else if(key.equals(":d"))key=":down";}
+        if(host() instanceof CdcdHost){if(key.equals(":c"))key=":clear";else if(key.equals(":m"))key=":menu";}
+        if(host() instanceof Cdcd2Host){
+            // CDCD2 4234B0 uses abbreviated original toolbar actions.
+            if(key.equals(":c"))key=":clear";else if(key.equals(":o"))key=":option";else if(key.equals(":m"))key=":menu";
+            else if(key.equals(":s")||key.equals(":l")){requestSystem(key.equals(":s")?"SAVE":"LOAD");return;}
+        }
         if(key.equals(":close")||key.equals(":clear")||key.equals(":change")){hidden=true;return;}
         if(host() instanceof PcHost&&(key.equals(":up")||key.equals(":backlog"))){requestSystem("@history");return;}
         if(host() instanceof PcHost&&key.equals(":down")){if(pc1()!=null){if(pc1().historyNext())return;if(pc1().waitKind()==9)return;}vm().signalHost(ticket(),MesVm.HostSignal.ADVANCE);return;}
@@ -234,7 +244,7 @@ public final class DesktopLegacy extends DesktopEngine {
         return false;
     }
     public void hover(int x,int y)throws IOException{if(pc1()!=null&&pc1().returning())return;if(host() instanceof TyHost&&((TyHost)host()).tySelector.active){((TyHost)host()).nativeSelectorPointer(x,y);hovered=-1;int item=((TyHost)host()).tySelector.hit(x,y);for(int n=0;n<host().ui.buttons.size();n++)if(host().ui.buttons.get(n).binding==item)hovered=n;return;}int old=hovered;hovered=-1;java.util.List<Dc2Ui.Button> bs=buttons();if(host() instanceof DcdxHost&&((DcdxHost)host()).dcdxMenu.active){int item=((DcdxHost)host()).dcdxMenu.hit(x,y);for(int n=0;n<bs.size();n++)if(bs.get(n).binding==item)hovered=n;}else for(int n=0;n<bs.size();n++){Dc2Ui.Button b=bs.get(n);if(x>=b.left&&x<b.right&&y>=b.top&&y<b.bottom)hovered=n;}if(host().ui.waiting)host().hoverMenu(hovered<host().ui.buttons.size()?hovered:-1);else if(old!=hovered&&hovered>=0){if(host() instanceof PcHost)((PcHost)host()).hoverButton(bs.get(hovered));else if(bs.get(hovered).hoverSound!=255)host().play(1,resources.named("sound",bs.get(hovered).hoverSound),false);}if(pc1()!=null)host().ui.hovered=hovered;if(host() instanceof PcHost){Pc2Map m=((PcHost)host()).map;if(m.active&&m.selected<0){m.hovered=-1;for(int n=0;n<m.regions().length;n++){int[] r=m.regions()[n];if(x>=r[0]&&x<r[2]&&y>=r[1]&&y<r[3])m.hovered=n;}}}}
-    public java.util.List<Control> controls(){if(pc1()!=null&&pc1().returning())return Collections.emptyList();java.util.List<Control> out=new ArrayList<>();for(Dc2Ui.Button b:buttons())if(!b.action.isEmpty())out.add(new Control(b.action,b.left,b.top,b.right+(host() instanceof TyHost&&((TyHost)host()).tySelector.active?1:0),b.bottom+(host() instanceof TyHost&&((TyHost)host()).tySelector.active?1:0)));if(host() instanceof PcHost&&((PcHost)host()).nameInput.active){PcNameInput name=((PcHost)host()).nameInput;if(name.confirming)return out;for(int n=0;n<8;n++){int x=336+(n/4)*192+(n%4)*32;out.add(new Control("@name:field:"+n,x,40,x+32,72));}java.util.List<String> rows=name.visibleRows();for(int r=0;r<rows.size();r++)for(int c=0;c<Math.min(17,rows.get(r).length());c++){int x=280+c*24,y=96+r*24+(r>=4?8:0);if(rows.get(r).charAt(c)!='　')out.add(new Control("@name:char:"+(r*17+c),x,y,x+24,y+24));}}return out;}
+    public java.util.List<Control> controls(){if(host() instanceof Cdcd2Host&&((Cdcd2Host)host()).music.active)return cdcd2MusicControls();if(pc1()!=null&&pc1().returning())return Collections.emptyList();java.util.List<Control> out=new ArrayList<>();for(Dc2Ui.Button b:buttons())if(!b.action.isEmpty())out.add(new Control(b.action,b.left,b.top,b.right+(host() instanceof TyHost&&((TyHost)host()).tySelector.active?1:0),b.bottom+(host() instanceof TyHost&&((TyHost)host()).tySelector.active?1:0)));if(host() instanceof PcHost&&((PcHost)host()).nameInput.active){PcNameInput name=((PcHost)host()).nameInput;if(name.confirming)return out;for(int n=0;n<8;n++){int x=336+(n/4)*192+(n%4)*32;out.add(new Control("@name:field:"+n,x,40,x+32,72));}java.util.List<String> rows=name.visibleRows();for(int r=0;r<rows.size();r++)for(int c=0;c<Math.min(17,rows.get(r).length());c++){int x=280+c*24,y=96+r*24+(r>=4?8:0);if(rows.get(r).charAt(c)!='　')out.add(new Control("@name:char:"+(r*17+c),x,y,x+24,y+24));}}return out;}
     private int textSpeed()throws IOException{return host().read(99,host() instanceof PcHost?13:auto?27:26);}
     private long textDuration()throws IOException{return TextPlayback.duration(resources.profile.id,textSpeed(),body().codePointCount(0,body().length()));}
     private long autoDelay()throws IOException{if(host() instanceof PcHost){int bytes=body().getBytes(codec.charset).length;return bytes*(host().read(99,13)==3?200L/3:100L);}return Math.max(100,20-host().read(99,29))*100L;}
@@ -243,7 +253,7 @@ public final class DesktopLegacy extends DesktopEngine {
     public void playbackMillis(long value){textTicket=ticket();textClock=value;}
     public String body(){return host().body;}
     public boolean textWaiting(){return host().textWaiting||host().presentationWaiting;}
-    public boolean menuWaiting(){return host().ui.waiting;}
+    public boolean menuWaiting(){return host().ui.waiting||host() instanceof Cdcd2Host&&((Cdcd2Host)host()).music.active;}
     public boolean actorVisible(){for(int n=2;n<=9;n++)if(!host().scene.shown.slots[n].isEmpty())return true;return false;}
     public boolean exitRequested(){return host().exitRequested;}
     public long ticket(){return host().waitTicket();}
@@ -259,6 +269,11 @@ public final class DesktopLegacy extends DesktopEngine {
     public byte[] snapshot()throws IOException{return pc1()!=null||originalDc2()?session.snapshot():session.storySnapshot();}
     public void restore(byte[] bytes)throws IOException{cancelPointer();session.restore(bytes);host().ui.pressed=-1;savedAutoGeneration=host().autosaveGeneration;textTicket=-1;hidden=toolbar=auto=rapid=false;pendingSystemAction=null;scanSaves();}
     private Path slot(int n)throws IOException{if(n<0||n>255)throw new IOException("Invalid save slot "+n);return saveDirectory.resolve("slot-"+n+".sav");}
+    private int[] cdcd2SaveFields(int n)throws IOException{
+        int[] fields=cdcd2SlotMetadata.get(n);
+        if(fields==null){DesktopSave saved=DesktopSave.decode(Files.readAllBytes(slot(n)));Dc2Session selected=new Dc2Session(resources,codec);selected.restore(saved.state);fields=new int[]{selected.vm.variables.read(0,7),selected.vm.variables.read(0,6)};cdcd2SlotMetadata.put(n,fields);}
+        return fields.clone();
+    }
     private void writeSlot(int n)throws IOException{
         if(originalDc2()){
             session.requireDc2SaveCaller();if(host().saveRequest!=n)throw new IOException("DC2 slot does not match its pending native selection");
@@ -290,7 +305,7 @@ public final class DesktopLegacy extends DesktopEngine {
         try{Calendar date=new GregorianCalendar();date.clear();date.setLenient(false);date.set(2000+nativeSlot.ordinary(9,25),nativeSlot.ordinary(9,21)-1,nativeSlot.ordinary(9,22),nativeSlot.ordinary(9,23),nativeSlot.ordinary(9,24));converted.created=date.getTimeInMillis();}catch(IllegalArgumentException absentDate){converted.created=System.currentTimeMillis();}
         writeNewSave(path,converted);scanSaves();return path;
     }
-    private void scanSaves()throws IOException{host().availableSaves.clear();host().saveLabels.clear();thumbnails.clear();for(int n=0;n<256;n++)if(Files.exists(slot(n))){host().availableSaves.add(n);host().saveLabels.put(n,new java.text.SimpleDateFormat("MM/dd HH:mm").format(new Date(Files.getLastModifiedTime(slot(n)).toMillis())));scanThumbnail(n,slot(n));}}
+    private void scanSaves()throws IOException{cdcd2SlotMetadata.clear();host().availableSaves.clear();host().saveLabels.clear();thumbnails.clear();for(int n=0;n<256;n++)if(Files.exists(slot(n))){host().availableSaves.add(n);host().saveLabels.put(n,new java.text.SimpleDateFormat("MM/dd HH:mm").format(new Date(Files.getLastModifiedTime(slot(n)).toMillis())));scanThumbnail(n,slot(n));}}
     public String saveCaption(){return host().checkpointLabel.isEmpty()?(body().isEmpty()?lastLine:body()):codec.apply(host().checkpointLabel);}
     public BufferedImage preview()throws IOException{BufferedImage image=new BufferedImage(width,height,BufferedImage.TYPE_INT_RGB);Graphics2D g=image.createGraphics();try{if(host().systemScene==null&&host().scene.nativeMotion!=null)g.drawImage(motion(host().scene.nativeMotion),0,0,null);else scene(g,host().systemScene!=null?host().systemScene:host().scene.shown);}finally{g.dispose();}return image;}
     public void persist()throws IOException{if(audit)return;ByteArrayOutputStream b=new ByteArrayOutputStream();host().savePersistent(new DataOutputStream(b));atomic(saveDirectory.resolve("progress.dat"),b.toByteArray());}
@@ -363,7 +378,7 @@ public final class DesktopLegacy extends DesktopEngine {
             try{cg.setColor(Color.BLACK);cg.fillRect(0,0,width,height);at(cg,f.slots[1],x,y);for(Dc2Ui.Quad q:f.quads)quad(cg,q,f.slots,false);nativeParticles(composed,1);actors(cg,f,false);nativeParticles(composed,0);}finally{cg.dispose();}
             g.drawImage(composed,0,0,null);return;
         }
-        boolean directBackground=original||resources.profileId.equals("dc2ty-5f69");
+        boolean directBackground=original||resources.profileId.equals("dc2ty-5f69")||resources.profileId.equals("cdcd2-4d69");
         g.setColor(Color.BLACK);g.fillRect(0,0,width,height);background(g,f.slots[1],directBackground?x:-x,directBackground?y:-y);
         boolean pc2=host() instanceof PcHost&&((PcHost)host()).second;
         actors(g,f,pc2);drawEffects(g);for(Dc2Ui.Quad q:f.quads)quad(g,q,f.slots,false);
@@ -377,7 +392,7 @@ public final class DesktopLegacy extends DesktopEngine {
         if(flCaptureHideActors)return;
         // PC2 41A950 visits actor slots 0..3, so a later close-up covers earlier actors.
         for(int order=0;order<4;order++){int n=pc2?order:3-order;int[] a=f.actors[n];for(int slot:new int[]{n+2,n+6}){String name=slot==n+6?resources.characterOverlay(f.slots[n+2],f.slots[slot]):f.slots[slot];Picture p=picture(name);if(p==null)continue;
-            if(pc2){PcActorLayout r=resources.profileId.equals("dc2sc-3b69")?PcActorLayout.spring(a,p.raw.width,p.raw.height):PcActorLayout.dc2pc(a,p.raw.width,p.raw.height);g.drawImage(p.image,r.x,r.y,r.x+r.width,r.y+r.height,0,0,p.raw.width,p.raw.height,null);}
+            if(pc2){PcActorLayout r=resources.profileId.equals("dc2sc-3b69")||resources.profileId.equals("cdcd2-4d69")?PcActorLayout.spring(a,p.raw.width,p.raw.height):PcActorLayout.dc2pc(a,p.raw.width,p.raw.height);g.drawImage(p.image,r.x,r.y,r.x+r.width,r.y+r.height,0,0,p.raw.width,p.raw.height,null);}
             else{AffineTransform tr=g.getTransform();g.translate(a[0]+a[3],a[1]+a[4]);g.scale(a[2]/100.0,a[2]/100.0);g.drawImage(p.image,p.raw.x-a[3],p.raw.y-a[4],null);g.setTransform(tr);}
         }}
     }
@@ -515,6 +530,8 @@ public final class DesktopLegacy extends DesktopEngine {
             if(h instanceof PcHost&&(((PcHost)h).dc2Map.active||mapBackdrop)){drawDc2Map(g,(PcHost)h);if(((PcHost)h).dc2Map.active)return result;}
             else{if(h instanceof PcHost&&((PcHost)h).frozenOriginalBatch()!=null){g.drawImage(captures.resolve(((PcHost)h).frozenOriginalBatch()),0,0,null);return result;}if(h instanceof PcHost&&((PcHost)h).map.active){drawMap(g,(PcHost)h);return result;}if(h.scene.nativeMotion!=null){g.drawImage(motion(h.scene.nativeMotion),0,0,null);if(originalDc2()&&!h.scene.nativeMotion.prepareOnly)return result;}else scene(g,h.scene.shown);if(h instanceof PcHost&&((PcHost)h).sceneCommandDeferred())return result;drawTransition(g);}
             if(h instanceof DcdxHost&&((DcdxHost)h).menuVisible()){drawDcdxMenu(result,((DcdxHost)h).dcdxMenu);return result;}else dcdxMenuImages.clear();
+            if(h instanceof CdcdHost&&((CdcdHost)h).cdcdCredits.active){CdcdCredits c=((CdcdHost)h).cdcdCredits;at(g,c.header(),0,0);at(g,c.image(),0,192);return result;}
+            if(h instanceof Cdcd2Host&&((Cdcd2Host)h).music.active){drawCdcd2Music(g,((Cdcd2Host)h).music);return result;}
             if(h instanceof PcHost&&((PcHost)h).pcCredits.active){PcCredits c=((PcHost)h).pcCredits;int first=(int)c.scroll()/c.stripHeight();g.setColor(Color.BLACK);g.fillRect(0,0,width,height);for(int n=first;n<=Math.min(c.lastStrip(),first+1);n++)at(g,c.image(n),0,(int)(n*c.stripHeight()-c.scroll()));return result;}if(h.credits.active()){drawCredits(g);return result;}
             if(!mapBackdrop&&!h.body.isEmpty()&&!hidden&&(flCaptureMask<0||(flCaptureMask&16)!=0&&flCaptureMessageText)){
                 boolean nativePc1=h instanceof PcHost&&((PcHost)h).pc1!=null;
@@ -772,6 +789,7 @@ public final class DesktopLegacy extends DesktopEngine {
             if(sceneList){String date=PcHost.sceneListDate(name);pcSceneText(g,codec.apply(q.text),q.width/14,x,q.y,b.right-b.left-x);pcSceneText(g,date,date.getBytes(Binary.SJIS).length,x,6,b.right-b.left-x);}else text(g,codec.apply(q.text),x,q.y,q.height,q.flags,b.right-b.left-x);g.setClip(clip);
         }g.setTransform(old);}return;}
         Picture p=picture(h.scene.slots[10]);if(p==null)return;
+        if(h instanceof Cdcd2Host){drawCdcd2SaveGrid(g,h,p);return;}
         for(int n=0;n<h.grid.size();n++){Dc2Ui.Button b=h.grid.get(n);int slot=h.gridSlot(n),sx=hovered==h.ui.buttons.size()+n?288:0;
             int sy=h.second?(slot==0?0:slot==1?(h.saveGrid?72:216):144):(h.saveGrid?0:72);
             if(!h.second&&slot<2)sx=0;
@@ -781,10 +799,43 @@ public final class DesktopLegacy extends DesktopEngine {
             if(meta!=null&&!meta.caption.isEmpty()){Shape clip=g.getClip();g.clipRect(b.left+64,b.top,224,42);roomText(g,meta.caption,b.left+(h.second?72:64),b.top+(h.second?10:6),216,18,0xffffffff);g.setClip(clip);}
         }
     }
+    /** CDCD2 4070D0 uses a three-column, 64px atlas, unlike later PC2 saves. */
+    private void drawCdcd2SaveGrid(Graphics2D g,PcHost h,Picture atlas)throws IOException{
+        for(int n=0;n<h.grid.size();n++){
+            Dc2Ui.Button b=h.grid.get(n);int slot=h.gridSlot(n),index=h.ui.buttons.size()+n;
+            int sx=slot==1?0:slot==2?576:288,sy=index==pressedButton?128:index==hovered?64:0;
+            Shape clip=g.getClip();g.clipRect(b.left,b.top,288,64);
+            g.drawImage(atlas.image,b.left,b.top,b.left+288,b.top+64,sx,sy,sx+288,sy+64,null);
+            DesktopSave meta=metadata(slot(slot));
+            if(meta!=null){
+                if(cdcd2SaveFields(slot)[0]==1)g.drawImage(atlas.image,b.left,b.top,b.left+288,b.top+64,48,504,336,568,null);
+                if(slot>2&&meta.icon>=0){g.drawImage(atlas.image,b.left,b.top+4,b.left+64,b.top+60,meta.icon*64,192,meta.icon*64+64,248,null);}
+                g.setClip(clip);g.clipRect(b.left+63,b.top+9,225,23);
+                roomText(g,meta.caption,b.left+63,b.top+9,225,12,color(0));roomText(g,meta.caption,b.left+64,b.top+10,224,12,color(7));
+                g.setClip(clip);g.clipRect(b.left+71,b.top+39,217,25);
+                String date=new java.text.SimpleDateFormat("yy/MM/dd HH:mm").format(new Date(meta.created));
+                roomText(g,date,b.left+71,b.top+39,217,20,color(0));roomText(g,date,b.left+72,b.top+40,216,20,color(7));
+            }
+            g.setClip(clip);
+        }
+    }
     /** 407DD6..40814E uses palette 7 for an eight-neighbour outline and palette 14 for the text. */
     private void pcSceneText(Graphics2D g,String value,int rawLength,int x,int y,int width)throws IOException{int size=host().variables.read(3,30)!=0?(rawLength>20?14:16):host().variables.read(3,31)!=0?16:28;for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++)if(dx!=0||dy!=0)roomText(g,value,x+dx,y+dy,width,size,color(7));roomText(g,value,x,y,width,size,color(14));}
     private void chip(Graphics2D g,int slot,int sx,int sy,int w,int h,int x,int y)throws IOException{Picture p=picture(host().scene.slots[slot]);if(p!=null)g.drawImage(p.image,x,y,x+w,y+h,sx,sy,sx+w,sy+h,null);}
     private void roomText(Graphics2D g,String value,int x,int y,int w,int size,int color){g.setFont(new Font("Microsoft YaHei",Font.PLAIN,size));g.setColor(new Color(color,true));int at=x,base=y+size;for(char ch:value.toCharArray()){int cw=g.getFontMetrics().charWidth(ch);if(ch=='\n'||at+cw>x+w){at=x;base+=size+4;if(ch=='\n')continue;}g.drawString(String.valueOf(ch),at,base);at+=cw;}}
+    private java.util.List<Control> cdcd2MusicControls(){java.util.List<Control> out=new ArrayList<>();Cdcd2Music m=((Cdcd2Host)host()).music;for(int n=0;n<14;n++){int[] r=m.rectangle(n);out.add(new Control("@cdcd2music:"+n,r[0],r[1],r[2],r[3]));}return out;}
+    private void musicChip(Graphics2D g,Picture p,int sx,int sy,int w,int h,int x,int y){if(p!=null)g.drawImage(p.image,x,y,x+w,y+h,sx,sy,sx+w,sy+h,null);}
+    /** Original4085D0/408F10 atlas cells and coordinates; platform font glyphs. */
+    private void drawCdcd2Music(Graphics2D g,Cdcd2Music m)throws IOException{
+        at(g,"system\\music_back",0,0);Picture p=picture("system\\music_chip");
+        //40D060 arguments are the bitmap's destination origin under a clip,
+        // not source coordinates: source = clip origin - bitmap origin.
+        musicChip(g,p,0,m.playing?160:96,152,64,328,512);
+        musicChip(g,p,0,224,168,40,584,528);musicChip(g,p,456,0,32,40,640,169);musicChip(g,p,456,40,32,40,640,465);
+        musicChip(g,p,456,80,16,16,648,209+256*m.top/(Cdcd2Music.COUNT-10));
+        Shape prior=g.getClip();g.clipRect(200,108,520,36);roomText(g,m.titles[m.selected],200,108,800,28,color(0));g.setClip(prior);
+        for(int row=0;row<10;row++){int y=168+34*row,index=m.top+row;musicChip(g,p,0,index==m.selected?64:0,456,32,172,y);prior=g.getClip();g.clipRect(172,y,456,32);roomText(g,m.titles[index],188,y+8,800,20,color(0));g.setClip(prior);}
+    }
     private void drawHistory(Graphics2D g)throws IOException{
         Dc2History h=host().history;for(int row=0;row<4&&row+h.cursor<h.entries.size();row++){int index=row+h.cursor,y=25+row*133;Dc2History.Entry e=h.entries.get(index);chip(g,10,228,0,680,124,200,y-4);Shape clip=g.getClip();g.clipRect(200,y-4,680,124);
             Integer face=nativeData==null?null:nativeData.faces.get(e.speaker);if(face!=null)chip(g,10,face==24?864:168+(face%6)*116,face==24?480:132+(face/6)*116,116,116,240,y);else roomText(g,e.speaker,212,y+12,135,20,0xff9a386d);

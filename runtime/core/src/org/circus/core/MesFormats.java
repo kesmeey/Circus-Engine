@@ -35,6 +35,8 @@ new Format("dc2-3363",13155,4),
 new Format("dc2-3363",6755,4),
 new Format("dc2-3363",12643,4),
 new Format("dc4ph-abb6",43958,6),
+new Format("cdcd-3963",14691,4),
+new Format("cdcd2-4d69",19817,4),
 };
 private MesFormats(){}
 }

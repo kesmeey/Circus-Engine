@@ -122,6 +122,7 @@ public class CircusResources {
     }
     public MesVm.Library scripts()throws IOException{
         MesVm.Library original=files.scripts("AdvData/MES",profile);
+        if(profile.id.equals("cdcd-3963"))return name->{String path="AdvData/MES/"+extension(Binary.safePath(name),".mes");byte[] raw=files.read(path,64*1024*1024);return new MesScript(name,CdcdChineseScriptRepair.normalize(name,raw),profile);};
         return name->{String patch=loosePatch(extension(Binary.safePath(name),".mes"));return patch==null?original.script(name):new MesScript(name,files.read(patch,64*1024*1024),profile);};
     }
 }

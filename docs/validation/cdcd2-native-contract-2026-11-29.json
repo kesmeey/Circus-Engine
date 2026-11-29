@@ -1,0 +1,249 @@
+{
+  "profile": "cdcd2-4d69",
+  "source_executable": {
+    "name": "CDCD2.exe",
+    "bytes": 569344,
+    "sha256": "ed08704ee1aa6324bcdba8543e5636680cd3d272492be3e418be981fbe7bd3e1",
+    "executed": false
+  },
+  "native_evidence": {
+    "tool": "REA CLI with Ghidra12.1.4",
+    "evidence_id": "ev_78fa5799ea26a086078f531e0952468315ede7049a92768e674784cb0a7b9c6f",
+    "functions_written": 639,
+    "external": 150,
+    "failures": 0,
+    "output": "G:/circus-runtime-work/cdcd-20261129/native2/decompile-final-v1",
+    "temporary_exception": "REA Windows native path admission rejects G path attributes (Win3287) and output writes. Only native ephemeral Ghidra export/temp used D:/gal/circus-runtime/build/rea-temp/cdcd2-20261129; final complete export copied toG. Original EXE remained read-only."
+  },
+  "framing": {
+    "loader": "0x41a180",
+    "dispatcher": "0x41c090",
+    "fetch": "0x41c0db",
+    "dispatch_table": "0x41ef90",
+    "signed_fetch": true,
+    "version": "69 4D",
+    "header_stride": 4,
+    "header": "u32 count then count*u32 offsets; two-byte version",
+    "thresholds": [
+      41,
+      47,
+      74,
+      78
+    ],
+    "encoded_add": 32,
+    "extension_owners": [
+      80,
+      83,
+      85,
+      87
+    ],
+    "raw_string_owners": [
+      79,
+      81,
+      88,
+      96,
+      72,
+      26
+    ],
+    "corpus_scripts": 205,
+    "corpus_bytes": 2549268,
+    "physical_parse_failures": 0
+  },
+  "variables": {
+    "getter": "0x41a430",
+    "setter": "0x41a690",
+    "ordinary": "10 banks *100 unsignedbytes,clamp0..255; noPC2wide200bankviews",
+    "bank_lengths": {
+      "100": 100,
+      "97": 512,
+      "98": 1024,
+      "95": 100,
+      "90": 1024
+    },
+    "seen_script_query": "99:251 is cached oldbank98 value from4253A0, not catalogindex; inspected directly."
+  },
+  "native_progress": {
+    "writer": "0x404cc0",
+    "base": "0x48a888",
+    "size": 1848,
+    "offsets": {
+      "100": "0x70",
+      "97": "0xd4",
+      "98": "0x2d4",
+      "95": "0x6d4"
+    },
+    "import_scope": "CG512 andscene1024 only; preferences/voice/name/otherglobals preserved",
+    "actual_CG_gates": {
+      "count": 308,
+      "expression": "97:index==1"
+    },
+    "actual_scene_gates": {
+      "count": 129,
+      "expression": "98:index==1"
+    },
+    "getter_unsigned": true,
+    "source_binary_validation": "strict0/1 bothCG andscene",
+    "native_story_filename": "cdcd2%02d.dat",
+    "native_story_loader": "0x424f10",
+    "native_story_extent": 10564,
+    "native_story_conversion_implemented": false
+  },
+  "actors": {
+    "stage": "64writesBA6C/70/74, load41BBF0 commits liveBA60/64/68",
+    "restore": "-- restores savedstageXYZ only; currentpivot retained",
+    "movement": "420730 moves liveXY8/16/32/64 byspeed eachcoalesced10ms poll, nextpoll afterarrival releaseswait",
+    "FF_scale": "65selector255 uses words0and1; distinctfromPC2words0and2",
+    "fifth_descriptor": "not exposed byfour-actor portable renderer; current205scriptcorpus usesselectors0..3",
+    "drawing": "41A9D0: zoom100 draws liveXYdirectly, noPC2largebitmap-anchor correction; non100 usespivot-(pivot*zoom/100). Portable selection usesSC/spring formula."
+  },
+  "title": {
+    "initializer": "0x409490",
+    "input": "0x409fe0",
+    "click": "0x409dc0",
+    "backgrounds": "system/title_back00..03",
+    "atlas": "system/title_chip andsystem/yn_chip",
+    "native_menu_labels": [
+      "start",
+      "load",
+      "omake",
+      "config",
+      "yes_end"
+    ],
+    "exit_confirmation": true,
+    "background_cycle_millis": 1000,
+    "source_x": [
+      0,
+      112,
+      208,
+      320,
+      432
+    ]
+  },
+  "music": {
+    "initializer": "0x408530",
+    "input": "0x408f10",
+    "click": "0x408d70",
+    "track_id_table": "0x43d58c",
+    "title_table": "0x43d684",
+    "title_stride": 260,
+    "count": 62,
+    "resources": [
+      "system/music_back",
+      "system/music_chip"
+    ],
+    "exit": "loadOMAKE mode1",
+    "table_ownership": "Read exact user PE asdata; no game music titles embedded in APK orGit"
+  },
+  "ending": {
+    "prepare": "0x407c90",
+    "poll": "0x407e20",
+    "service10": "prepare per0:7gamevariant andnative clock",
+    "service11": "runactual endingpage sequence",
+    "images": {
+      "dc": "system/dc_end01..11",
+      "dc2": "bg/black then system/d2_end01..12",
+      "hm": "system/hm_end01..11",
+      "ef": "system/ef_end01..11"
+    },
+    "speed_float_bits": [
+      "0x38911603",
+      "0x38bd5383",
+      "0x38c03d2b",
+      "0x38dff7ba"
+    ],
+    "D2_black_lead_ms": 5200,
+    "completion": "100:5=1 onlyoncompletion",
+    "presentation_limit": "Original16poll alphablend approximated bydirect actualpagecommit."
+  },
+  "background_pan": {
+    "initializer": "0x419af0",
+    "poll": "0x419b50",
+    "timer": "40C1D0 SetTimer40ms",
+    "effect6": "Async background currentXY approaches separately staged62mode2target; lowstrength step orhighbit step1/divider",
+    "background_origin": "Native424410 usesdirect screenXY, no signinversion",
+    "portable_limit": "nativecomposition-block flags approximated by portable transition-active; coalesced40ms timer"
+  },
+  "system_service16": {
+    "source": "407700case16 copies selectedsave97F5DC/E0 intoordinary0:7/0:6",
+    "field_ownership": "0:7 savedgame selector and0:6 saved ordinarycontext are independent of the avatar chosen in SAVE. Avatar buttons icon1..5 write9:20=0..4, preserved separately asDesktopSave.icon.",
+    "portable_adapter": "Runtime-owned saved snapshot read withindependentDc2Session.restore; callbackreturns snapshot0:7 and0:6. It doesnot derive context fromavatar metadata andnever fallsback tocurrentstory."
+  },
+  "known_limits": [
+    "Native dictionary opcode48 conditional rawtext query and voice-linked dictionary interactions not implemented.",
+    "Nativeguest credits services17/18 andrare specialmodals are explicitly rejected, not silentnoops.",
+    "Fifth actor descriptor and native67/68special motion remain unimplemented.",
+    "OriginalGPU alpha/timer/CRT/input memory exactness not claimed.",
+    "OriginalWindows storyslotconversion not included."
+  ],
+  "runtime_validation": "Recorded separately withactual source and artifact receipts; this document establishesstaticnativecontract, not originalEXE execution.",
+  "native_save_grid": {
+    "drawer": "0x4070d0",
+    "caller": "0x407610",
+    "atlas": "system/save_chip insharedtextureslot10",
+    "actual_sample_atlas": {
+      "width": 960,
+      "height": 352,
+      "bpp": 32
+    },
+    "cell": {
+      "width": 288,
+      "height": 64,
+      "source_x": {
+        "slot1_quick": 0,
+        "slot2_latest": 576,
+        "ordinary": 288
+      },
+      "source_y": {
+        "normal": 0,
+        "hover": 64,
+        "pressed": 128
+      }
+    },
+    "avatar": {
+      "ordinary_slots_only": true,
+      "native_ordinary_field": "9:20",
+      "source_x": "avatar*64",
+      "source_y": 192,
+      "width": 64,
+      "height": 56,
+      "destination": [
+        "cell.x",
+        "cell.y+4"
+      ]
+    },
+    "captions": {
+      "nonempty_slots_only": true,
+      "x": 64,
+      "y": 10,
+      "font": 12,
+      "clip": [
+        63,
+        9,
+        288,
+        32
+      ]
+    },
+    "date": {
+      "format": "yy/MM/dd HH:mm",
+      "x": 72,
+      "y": 40,
+      "font": 20,
+      "clip": [
+        71,
+        39,
+        288,
+        64
+      ]
+    },
+    "game1_native_overlay": {
+      "source": [
+        48,
+        504,
+        288,
+        64
+      ],
+      "sample_caveat": "This reviewed nativeblit lies below the actual352px sampleatlas and isclipped without output. PortableGDI/Canvas boundedsource handling likewise retains thebasecell."
+    },
+    "empty_slots": "Drawonly originalbasecell, with no generated caption/date/avatar."
+  }
+}

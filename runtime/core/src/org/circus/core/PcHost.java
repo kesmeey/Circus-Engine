@@ -198,16 +198,17 @@ public class PcHost extends Dc2Host implements MesVm.ScriptSystemHost,MesVm.Nati
     /** 4189D0 / 422DA0: older engines browse one message in the original message window. */
     public void openHistory()throws IOException{if(pc1!=null){pc1.historyPrevious();return;}history.active=true;history.selected=Math.max(0,history.entries.size()-2);ui.waiting=true;ui.buttons.clear();ui.buttons.addAll(Dc2Ui.copyButtons(ui.buttonTemplates.get(messageMode()==0?1:4)));showHistory();nextTicket();}
     private void showHistory(){if(history.entries.isEmpty())return;Dc2History.Entry e=history.entries.get(history.selected);speaker=e.speaker;body=e.body;}
-    public static boolean supports(Profile p){return p.id.equals("dc2pc-5769")||p.id.equals("dcpc-2063")||p.id.equals("dc2-3363")||p.id.equals("dc2sc-3b69")||p.id.equals("dc2fl-9c69")||p.id.equals("dcdx-7769")||p.id.equals("dc2ty-5f69");}
+    public static boolean supports(Profile p){return p.id.equals("cdcd-3963")||p.id.equals("cdcd2-4d69")||p.id.equals("dc2pc-5769")||p.id.equals("dcpc-2063")||p.id.equals("dc2-3363")||p.id.equals("dc2sc-3b69")||p.id.equals("dc2fl-9c69")||p.id.equals("dcdx-7769")||p.id.equals("dc2ty-5f69");}
     public PcHost(CircusResources r,TextCodec c){this(r,c,(int)(System.nanoTime()/1000000L));}
     /** Portable monotonic startup tick; explicit injection enables native seed-matched replays. */
     public PcHost(CircusResources r,TextCodec c,int startupTick){this(r,c,startupTick,false);}
     /**Explicit native process entry: frame PE/BSS and verified43E100=1 before WinMain.*/
     public static PcHost pc1BeforeWinMain(CircusResources r,TextCodec c)throws IOException{if(r==null||!r.profile.id.equals("dcpc-2063"))throw new IOException("PC1 native WinMain requires current verified PC1 profile");return new PcHost(r,c,1,true);}
     private PcHost(CircusResources r,TextCodec c,int startupTick,boolean beforeWinMain){
-        super(r,c);spring=r.profile.id.equals("dc2sc-3b69");fall=r.profile.id.equals("dc2fl-9c69");dreamXmas=r.profile.id.equals("dcdx-7769");toYou=r.profile.id.equals("dc2ty-5f69");second=r.profile.id.equals("dc2pc-5769")||spring||fall||dreamXmas||toYou;original=r.profile.id.equals("dc2-3363");
-        globals=new byte[100];cg=new byte[second?(spring?1024:fall||dreamXmas?640:toYou?512:1500):1600];seen=new byte[second?(spring||fall||dreamXmas||toYou?1024:1500):1600];voiceEnabled=new byte[second?(spring?80:fall?152:dreamXmas?256:100):128];scratch=new byte[second?(spring||fall||dreamXmas||toYou?1024:1500):100];
-        rawNativeSession=beforeWinMain;pc1Settings=!second&&!original?Pc1NativeSettings.initialZeroImage():null;pc1=!second&&!original?new Pc1Runtime(this,beforeWinMain):null;
+        super(r,c);boolean cdcd=r.profile.id.equals("cdcd-3963"),cdcd2=r.profile.id.equals("cdcd2-4d69"),nativePc1=r.profile.id.equals("dcpc-2063");spring=r.profile.id.equals("dc2sc-3b69");fall=r.profile.id.equals("dc2fl-9c69");dreamXmas=r.profile.id.equals("dcdx-7769");toYou=r.profile.id.equals("dc2ty-5f69");second=r.profile.id.equals("dc2pc-5769")||spring||fall||dreamXmas||toYou||cdcd2;original=r.profile.id.equals("dc2-3363");
+        globals=new byte[100];cg=new byte[cdcd||cdcd2?512:second?(spring?1024:fall||dreamXmas?640:toYou?512:1500):1600];seen=new byte[cdcd||cdcd2?1024:second?(spring||fall||dreamXmas||toYou?1024:1500):1600];voiceEnabled=new byte[second?(spring?80:fall?152:dreamXmas?256:100):128];scratch=new byte[cdcd?1024:second?(spring||fall||dreamXmas||toYou||cdcd2?1024:1500):100];
+        // A portable legacy host does not acquire PC1's native-address owners.
+        rawNativeSession=beforeWinMain;pc1Settings=nativePc1?Pc1NativeSettings.initialZeroImage():null;pc1=nativePc1?new Pc1Runtime(this,beforeWinMain):null;
         if(pc1!=null){ui.quadLimit=60;randomState=startupTick;}
         if(original){randomState=startupTick;scene.nativeParticles=new Dc2Particles(this::nextRandom);ui.quadLimit=60;int[] defaults={1,1,25,25,29,1,8,1,0,1,1,8,1,1};for(int n=0;n<defaults.length;n++)registers.put(5+n,defaults[n]);registers.put(20,1);}
         if(second){int[] defaults={1,1,25,25,29,1,8,1,0,1,1,8,spring?1:0,1};for(int n=0;n<defaults.length;n++)registers.put(5+n,defaults[n]);registers.put(20,1);}
@@ -811,15 +812,16 @@ public class PcHost extends Dc2Host implements MesVm.ScriptSystemHost,MesVm.Nati
         int size=in.readInt();if(size<Pc1NativeSettings.SIZE||size>16*1024*1024)throw new IOException("PC1 portable native settings backing length");byte[] bytes=new byte[size];in.readFully(bytes);return Pc1NativeSettings.parse(bytes);
     }
     private byte[][] pcBanks(){return new byte[][]{globals,cg,seen,voiceEnabled,scratch};}
+    private boolean sizedPcBanks(){return second||resources.profile.id.equals("cdcd-3963");}
     private void savePc(DataOutput o)throws IOException{
         if(pc1!=null){o.writeInt(0x50435034);saveNativeSettingsImage(o);o.writeInt(pc1BgmMode);o.writeInt(spriteFlags);o.writeInt(randomState);return;}
-        o.writeInt(second?0x50435033:0x50435032);if(second){for(byte[] bytes:pcBanks()){o.writeInt(bytes.length);o.write(bytes);}for(byte[] bytes:legacyPcTails){o.writeInt(bytes.length);o.write(bytes);}}else{o.write(globals);o.write(cg);o.write(seen);o.write(voiceEnabled);o.write(scratch);}o.writeInt(spriteFlags);o.writeInt(randomState);o.writeUTF(familyName);o.writeUTF(givenName);
+        o.writeInt(sizedPcBanks()?0x50435033:0x50435032);if(sizedPcBanks()){for(byte[] bytes:pcBanks()){o.writeInt(bytes.length);o.write(bytes);}for(byte[] bytes:legacyPcTails){o.writeInt(bytes.length);o.write(bytes);}}else{o.write(globals);o.write(cg);o.write(seen);o.write(voiceEnabled);o.write(scratch);}o.writeInt(spriteFlags);o.writeInt(randomState);o.writeUTF(familyName);o.writeUTF(givenName);
     }
     private void loadPc(DataInput i)throws IOException{
         int format=i.readInt();
         if(pc1!=null){if(format!=0x50435034)throw new IOException("PC1 pre-PCP4 state has no lossless native system.dat owner");Pc1NativeSettings next=readNativeSettingsImage(i);int mode=i.readInt(),sprites=i.readInt(),random=i.readInt();pc1Settings=next;pc1SettingsInitialized=true;pc1BgmMode=mode;spriteFlags=sprites;randomState=random;clearNativeSettingsRegisterMirrors();refreshNativeNameCache();return;}
         if(format!=0x50435031&&format!=0x50435032&&format!=0x50435033)throw new IOException("PC state format");
-        if(format==0x50435033){if(!second)throw new IOException("PCP3 requires its reviewed PC2/SC/FL family");for(byte[] bytes:pcBanks()){int length=i.readInt();if(length!=bytes.length)throw new IOException("Native PC byte-bank layout mismatch");i.readFully(bytes);}for(int n=0;n<legacyPcTails.length;n++){int length=i.readInt();if(length<0||length>1600)throw new IOException("Legacy PC byte-bank tail limit");legacyPcTails[n]=new byte[length];i.readFully(legacyPcTails[n]);}}
+        if(format==0x50435033){if(!sizedPcBanks())throw new IOException("PCP3 requires a reviewed sized byte-bank family");for(byte[] bytes:pcBanks()){int length=i.readInt();if(length!=bytes.length)throw new IOException("Native PC byte-bank layout mismatch");i.readFully(bytes);}for(int n=0;n<legacyPcTails.length;n++){int length=i.readInt();if(length<0||length>1600)throw new IOException("Legacy PC byte-bank tail limit");legacyPcTails[n]=new byte[length];i.readFully(legacyPcTails[n]);}}
         else{int[] oldLengths={100,1600,1600,128,100};byte[][] banks=pcBanks();for(int n=0;n<banks.length;n++){byte[] old=new byte[oldLengths[n]];i.readFully(old);Arrays.fill(banks[n],(byte)0);System.arraycopy(old,0,banks[n],0,Math.min(old.length,banks[n].length));legacyPcTails[n]=old.length>banks[n].length?Arrays.copyOfRange(old,banks[n].length,old.length):new byte[0];}}
         spriteFlags=i.readInt();randomState=i.readInt();if(format>=0x50435032){familyName=i.readUTF();givenName=i.readUTF();if(familyName.length()>4||givenName.length()>4)throw new IOException("Saved player name too long");}
     }

@@ -1,17 +1,17 @@
 # Circus Engine
 
-用**原版脚本和原版素材**驱动 D.C.（ダ・カーポ）系列 1／2／3 及已核验 D.C.4 Plus Harmony 的兼容运行时。
+用**原版脚本和原版素材**驱动 D.C.（ダ・カーポ）系列 1／2／3、已核验 D.C.4 Plus Harmony 及 C.D.C.D. 两作 的兼容运行时。
 选择游戏目录，按已实现的版本规则执行原版启动、标题、正文和系统脚本；
 不运行原 Windows EXE，不附带任何游戏数据。
 
 仓库：[kesmeey/Circus-Engine](https://github.com/kesmeey/Circus-Engine)。
 项目目录与命令行工具仍沿用 `circus-runtime`／`dc_runtime` 命名。
 
-Android 当前版本为 **0.14.15-dc4ph-progress-dev**：补上 D.C.4 PH 原版 `system.dat` 的全 CG 进度导入，合并 CG、场景、音乐及13项经确认的通关标记，保留手机设置和剧情槽，见[使用与范围](docs/DC4PH_PROGRESS.md)。此前0.14.14新增的独立 ABB6 绑定、1280×720场景、原标题/剧情/UI/动画与便携存读档继续保留，详见 [D.C.4 PH 说明](docs/DC4PH.md)。此前 [TY 音乐与回放文字修复](docs/validation/ty-music-display-source-2026-11-09.json)、[SC 显示修复](docs/validation/sc-display-source-2026-11-09.json)保留，旧固定包不覆盖。安装包不含游戏素材。
+Android 当前版本为 **0.14.16-cdcd-dev**：新增 C.D.C.D. 与 C.D.C.D.2 的独立脚本绑定、原菜单/正文/角色/音乐与片尾服务，以及各自的 `system.dat` CG/场景进度导入，见 [兼容说明](docs/CDCD.md)。D.C.4 PH 的原版进度导入和此前各作修复继续保留。安装包不含游戏素材。
 
 当前目标已调整为约80%的主要功能与大多数常见游戏流程，允许延期少量难处理的版本和边缘行为；这是工程范围，尚不是完成率声明。见[当前交付目标](docs/ENGINE_SCOPE.md)。
 
-本批 Android 安装包为 `circus-runtime-0.14.15-dc4ph-progress-dev-android.apk`，沿用开发签名，可覆盖安装。当前本机构建输出移到 F 盘，见 [外置构建目录](docs/BUILD_STORAGE.md)。D.C.4 PH 的这份日文数据使用自动或日文编码；已验证的 TY／SC 汉化副本继续使用自动识别或 GBK，字符替换保持自动。
+本批 Android 安装包为 `circus-runtime-0.14.16-cdcd-dev-android.apk`，沿用开发签名，可覆盖安装。当前本机构建输出位于 G 盘（原 F 盘工作卷当前的盘符），见 [外置构建目录](docs/BUILD_STORAGE.md)。D.C.4 PH 的这份日文数据使用自动或日文编码；已验证的 TY／SC 汉化副本继续使用自动识别或 GBK，字符替换保持自动。
 
 此前分发的 Android 开发包 **0.13.15** 修复 W.Y. 夏露露剧情中的重复目录分隔符报错，同时覆盖 P.P. 的同类图片引用。旧安装包：`build/distribution/circus-runtime-0.13.15-android-dev.apk`，见 [修复说明](docs/ANDROID_01315.md)。保留 [0.13.14 的 W.Y.／P.P. 原版系统进度导入](docs/ANDROID_01314.md)和 [0.13.13 的手机启动与中文补丁兼容](docs/ANDROID_01313.md)。
 
@@ -23,11 +23,13 @@ Android 当前版本为 **0.14.15-dc4ph-progress-dev**：补上 D.C.4 PH 原版 
 这会暴露此前被跳过的模块；当前重写源码不能沿用旧开发包对该作的可玩承诺。
 以下其他作品的进度保留为此前验证范围，不能据此宣称本轮已忠实复刻整个引擎。
 
-有独立版本绑定、由原版脚本驱动的一共13个入口（包含暂不推进的Unity版）。Windows与Android共用核心；
+有独立版本绑定、由原版脚本驱动的一共15个入口（包含暂不推进的Unity版）。Windows与Android共用核心；
 下表保留历史验证范围，本轮的实际验证与未实现边界以重写状态为准。
 
 | 作品 | 数据格式 | 目前能跑到哪 |
 |---|---|---|
+| C.D.C.D. | `cdcd-3963` | 独立原菜单、GBK 汉化、剧情/角色/便携存读档与原系统鉴赏进度导入；范围见[本作说明](docs/CDCD.md) |
+| C.D.C.D.2 | `cdcd2-4d69` | 独立内置标题/音乐菜单、CP932 正文、角色/背景移动、片尾与原系统鉴赏进度导入；范围见[本作说明](docs/CDCD.md) |
 | D.C. 〜ダ・カーポ〜 P.C. | `dcpc-2063` | 独立便携自动槽与原版存读菜单；两项合法选择调整后音梦10,358句经STAFF回标题；Windows槽文件互通仍未实现 |
 | D.C.II 〜ダ・カーポII〜 P.C. | `dc2pc-5769` | 启动／正文／选择／存读档／到片尾 |
 | D.C.II 〜ダ・カーポII〜（2006 原版） | `dc2-3363` | 首次剧情、角色移动、闹钟存读与片尾已补齐；实际杏/七夏路线经片尾回标题；桌面支持普通ADV原Windows槽转换，少数特殊合成与全部路线尚未穷举 |

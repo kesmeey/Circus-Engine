@@ -4,10 +4,10 @@
 `--build-root`，也可统一设置 `CIRCUS_BUILD_ROOT`。显式参数优先；两者都未设置时
 继续使用仓库的 `build`。已有工具链、SDK、原游戏和旧验证记录无需迁移。
 
-例如，在 PowerShell 中将本轮产物放到 F 盘：
+例如，在 PowerShell 中将本轮产物放到已确认可用的 G 盘：
 
 ```powershell
-$env:CIRCUS_BUILD_ROOT = 'F:\circus-runtime-work\dc4ph-20261111'
+$env:CIRCUS_BUILD_ROOT = 'G:\circus-runtime-work\cdcd-20261129'
 $env:PYTHONDONTWRITEBYTECODE = '1'
 $jdk = 'D:\gal\circus-runtime\build\toolchain\jdk-21.0.9+10'
 D:\ANACONDA\python.exe -B -X utf8 tools\check_native_core.py --java-home $jdk
@@ -41,3 +41,6 @@ D:\ANACONDA\python.exe -B -X utf8 tools\freeze_android_validation.py `
 可用 `--temp-root` 明确选择最小的可用临时目录，最终报告仍指定到 F 盘。
 
 这些选项不会移动或删除旧的 `build`。需要保留的旧安装包与验证记录继续保持原路径。
+# 2026-11-29 工作卷盘符
+
+本次环境未挂载 F 盘，历史 `circus-runtime-work` 工作卷现在位于 G 盘。经用户确认，本次 C.D.C.D. 两作新增输出放在 `G:\circus-runtime-work\cdcd-20261129`；直接复用 G 盘已有 Android SDK 和模拟器数据。历史收据中的 F 盘路径保持其原始记录，不批量重写，也不迁移或删除旧构建。

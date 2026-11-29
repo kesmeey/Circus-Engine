@@ -7,7 +7,7 @@
 例如，在 PowerShell 中将本轮产物放到已确认可用的 G 盘：
 
 ```powershell
-$env:CIRCUS_BUILD_ROOT = 'G:\circus-runtime-work\cdcd-20261129'
+$env:CIRCUS_BUILD_ROOT = 'G:\circus-runtime-work\ph-cn-20261129'
 $env:PYTHONDONTWRITEBYTECODE = '1'
 $jdk = 'D:\gal\circus-runtime\build\toolchain\jdk-21.0.9+10'
 D:\ANACONDA\python.exe -B -X utf8 tools\check_native_core.py --java-home $jdk
@@ -23,8 +23,8 @@ Android 发布时优先使用冻结镜像，避免生成器修改正在编辑的
 
 ```powershell
 D:\ANACONDA\python.exe -B -X utf8 tools\freeze_android_validation.py `
-  --output 'F:\circus-runtime-work\dc4ph-20261111\android-final-v1' `
-  --sdk 'F:\ethornell-android\sdk' --java-home $jdk
+  --output 'G:\circus-runtime-work\ph-cn-20261129\android-final-v1' `
+  --sdk 'G:\ethornell-android\sdk' --java-home $jdk
 ```
 
 冻结目录必须是所选构建根的新子目录，已有镜像拒绝覆盖。镜像中的构建根显式设为
@@ -44,3 +44,5 @@ D:\ANACONDA\python.exe -B -X utf8 tools\freeze_android_validation.py `
 # 2026-11-29 工作卷盘符
 
 本次环境未挂载 F 盘，历史 `circus-runtime-work` 工作卷现在位于 G 盘。经用户确认，本次 C.D.C.D. 两作新增输出放在 `G:\circus-runtime-work\cdcd-20261129`；直接复用 G 盘已有 Android SDK 和模拟器数据。历史收据中的 F 盘路径保持其原始记录，不批量重写，也不迁移或删除旧构建。
+
+后续 PH 汉化版的新增分析、编译、模拟器验证输入与分发包放在 `G:\circus-runtime-work\ph-cn-20261129`。

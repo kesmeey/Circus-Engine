@@ -1,0 +1,252 @@
+{
+  "schema": "circus-runtime-ph-cn-source-validation-1",
+  "date": "2026-11-30",
+  "version": "0.14.17-ph-cn-dev",
+  "base_commit": "fb6266e",
+  "scope": "Reviewed PH Chinese localization on existing dc4ph-abb6 engine; user-font cmap alias recovery, original menus/story/save-load and original system progress import, plus CDCD/CDCD2 regression.",
+  "build_storage": "G:\\circus-runtime-work\\ph-cn-20261129",
+  "original_exe_or_locale_tool_executed": false,
+  "original_game_or_save_written": false,
+  "phone_touched": false,
+  "game_font_mapping_table_or_native_save_packaged": false,
+  "sample": {
+    "path": "D:/gal/D.C.4 Plus Harmony/D.C.4 Plus Harmony/DC4PHDL",
+    "profile": "dc4ph-abb6",
+    "engine_executables": [
+      "DC4PHDL.exe",
+      "DC4PHDL_crack.exe"
+    ],
+    "engine_bytes_each": 995328,
+    "engine_sha256_each": "178ee9a5e34356b11942213e2e32a34afe4933c90d563bf5a3d6402250f54ab7",
+    "MES_files": 536,
+    "body_records": 60494,
+    "speaker_records": 34887,
+    "framing_errors": 0,
+    "strict_CP932_errors": 0,
+    "strict_GBK_errors": 222,
+    "inventory": {
+      "path": "G:\\circus-runtime-work\\ph-cn-20261129\\inventory-text.json",
+      "sha256": "e5ffc7b037b505006224eb5f3c88375e3c82b2e38b8606fff7f1a56964652237"
+    }
+  },
+  "text": {
+    "raw_encoding": "CP932/windows-31j",
+    "automatic_mapping": "Exact profile, anchor MES and font SHA guards; user-provided lanlan.ttf Windows Unicode format4 cmap, same-GID dual-Unicode aliases with one strict-JIS source and one non-JIS target.",
+    "pairs": 2999,
+    "fingerprint": "b293c82a9b1c507f99ec11d07ff99c3f631c86f8d30ad77f1b02d405b2978b5e",
+    "repertoire_BMP_count": 7070,
+    "repertoire_bitset_sha256": "81e65282d6149d734be808f820e8b4697b64bf5e3052dbfc5bb9e62bf2072624",
+    "font": {
+      "size": 9764476,
+      "sha256": "b0b9da0ea65937f801880819198ff62f6af1dffe04851416999fb37a91b8a171"
+    },
+    "main_MES": {
+      "size": 5963,
+      "sha256": "8ec3b4694719fba16a8bf08a43e5aede24a0e041cd788db911ddad554f054e51"
+    },
+    "explicit_none_or_JSON_precedence": {
+      "automatic": {
+        "fingerprint": "b293c82a9b1c507f99ec11d07ff99c3f631c86f8d30ad77f1b02d405b2978b5e",
+        "font_reads": 1
+      },
+      "manual_CP932": {
+        "fingerprint": "b293c82a9b1c507f99ec11d07ff99c3f631c86f8d30ad77f1b02d405b2978b5e",
+        "font_reads": 1
+      },
+      "disabled": {
+        "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "font_reads": 0
+      },
+      "explicit_original_JSON": {
+        "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "font_reads": 0,
+        "original_config_sha256": "f9ede5d1798694a25eb536ed73f98144cf4f5881c9351bdf52f89c8d0b5d39d4"
+      },
+      "explicit_authored_JSON": {
+        "fingerprint": "c0894e082b02090df97391060faa914cf0d461514c62f3b6f9b997632fd0a9bf",
+        "font_reads": 0,
+        "fictional_pair": "甲→乙",
+        "input": "甲齣",
+        "output": "乙齣"
+      },
+      "automatic_with_enabled_authored_default_JSON": {
+        "fingerprint": "c0894e082b02090df97391060faa914cf0d461514c62f3b6f9b997632fd0a9bf",
+        "font_reads": 0
+      }
+    },
+    "resource_names_mapped": false,
+    "font_style": "Platform font; original font glyphs are not embedded or installed.",
+    "font_proof": "ph-cn-font-2026-11-30.json"
+  },
+  "source_hashes": {
+    "runtime/core/src/org/circus/core/GameText.java": "f1ea2365793011294c2ecb25e120a6d0855c6e961eb330db4e9dda77ed20a134",
+    "runtime/core/src/org/circus/core/PhChineseText.java": "3af6a193ac99058d932cecfa403088a3a84c17c17e874eb952852274ad1d01f0",
+    "runtime/tests/org/circus/core/PhChineseTextTests.java": "b4f299aa8e1533be52134941cf30d8630a66118c6f2592ca3bf6cd809acc506a",
+    "runtime/tests/org/circus/core/CoreTests.java": "abf542b58c745eff6fa83b5a2b7aac2758f21665dde6461f3200545ff391c1d0",
+    "runtime/desktop/src/org/circus/core/Dc4DesktopAudit.java": "6b73495151a5d82d93b5071141cd207bdc1fb923539395ffbbf8c6f62b710aed",
+    "runtime/android/src/org/circus/runtime/PhChineseStartupInstrumentation.java": "65525554e769b96f9ad5e84d839c65a6510373ed37bed74cae8e9b57f72c66b2",
+    "runtime/android/AndroidManifest.xml": "14f32b436d65b5259977aee25312fbf86af7f0b87a08bc60e09413e1b587ba13"
+  },
+  "frozen_inputs": {
+    "path": "G:\\circus-runtime-work\\ph-cn-20261129\\android-final-v1\\input-manifest.json",
+    "sha256": "04df1902d4340f1c155b6c31bbeb57d2f6bf6ecb064177eba32a675688675a89",
+    "count": 862,
+    "desktop_inputs": {
+      "path": "G:\\circus-runtime-work\\ph-cn-20261129\\core-final-v1\\desktop-tests\\inputs-manifest.json",
+      "sha256": "b56181785443495694c9ad4d694dbcd23dec94f03ab9b527a0b235610bb39309"
+    },
+    "desktop_count": 701,
+    "live_source_differences": [],
+    "mirror_source_differences": [],
+    "changes_during_build": [],
+    "all_shared_desktop_and_APK_input_hashes_equal": true
+  },
+  "verification": {
+    "JVM_core_assertions": 1150630,
+    "ART_core_assertions": 1150630,
+    "whole_source_JVM_core_log": {
+      "path": "G:\\circus-runtime-work\\ph-cn-20261129\\core-final-v1.log",
+      "sha256": "d0962705f9d030d0780bd69681440d8fa78364a1201a59f7c1b4c85e275abf1c"
+    },
+    "JVM_original_workflow": {
+      "checks": 396,
+      "stable_story_waits": 74,
+      "original_pointer_menu_actions": 7,
+      "original_Save_Load_roundtrip": true,
+      "new_engine_cold_exact_pixels": true,
+      "independent_oracle": "Strict raw CP932 plus separate ruby-base/name handling, then font map verified independently by cmap/Python/JVM/ART fingerprint.",
+      "evidence": {
+        "path": "G:\\circus-runtime-work\\ph-cn-20261129\\mapped-final-v2\\story\\expectation.json",
+        "sha256": "59f2a18703a11062e3c9a304e9c8eabd22cc69251b099c0eac520d91bcc9222d"
+      }
+    },
+    "JVM_selection_precedence": {
+      "checks": 10,
+      "evidence": {
+        "path": "G:\\circus-runtime-work\\ph-cn-20261129\\mapped-final-v1\\selection-precedence-review.json",
+        "sha256": "c89e314e027d6ffef83c7342a696c6336d6649f2598e7887dc3d671db256bc2e"
+      }
+    },
+    "JVM_full_first_route": {
+      "pass": true,
+      "stable_dialogue_waits": 11529,
+      "scripts": 115,
+      "choices": 9,
+      "ending_scripts": [
+        "ED_HIY"
+      ],
+      "post_ending_last_script": "DC4_HIY20190518C",
+      "returned_to_title": true,
+      "original_choice_overrides": {},
+      "choice_loop_escapes": []
+    },
+    "route_proof": "ph-cn-route-2026-11-30.json",
+    "JVM_real_partial_progress_CG": {
+      "pass": true,
+      "profile": "dc4ph-abb6",
+      "codec_fingerprint": "b293c82a9b1c507f99ec11d07ff99c3f631c86f8d30ad77f1b02d405b2978b5e",
+      "actual_native_sha256": "d2c167152a091a33de3b2b5df74482f9ec5cfeff6768d0f1533533f21d671306",
+      "synthetic_full_source": false,
+      "source_CG": 4,
+      "source_scenes": 1,
+      "source_music": 5,
+      "source_completion": 0,
+      "path": [
+        "extra",
+        "cgmode",
+        "nin",
+        "cg227"
+      ],
+      "viewer_resource": "bg\\dc4_ev_nin02a",
+      "mapped": true
+    },
+    "superseded_android_fixture_failure": {
+      "report": {
+        "path": "G:\\circus-runtime-work\\ph-cn-20261129\\android-final-v1\\platform-validation\\ph-cn-auto\\instrumentation-report.json",
+        "sha256": "5848314f83c6e0c15ac3450e24e7aa204875ca386a8d9a994b9ecd3a5b152c63"
+      },
+      "pass": false,
+      "checks_before_failure": 16,
+      "reason": "The initial private exact-range fixture did not record original titleback02.CRX image bytes; the real game file exists. Final fixture records required original title resources. No runtime, APK or original game bytes changed to address this fixture gap."
+    },
+    "android": {
+      "device": "emulator-5586",
+      "scope": "Production engine on ART/Android Canvas, shared original pointer controls and actual ContentResolver/selected-file import. Does not claim Launcher picker, RuntimeActivity touch, audible output or a physical-phone playthrough.",
+      "PH_checks": 461,
+      "PH_stable_story_waits": 74,
+      "PH_original_pointer_menu_actions": 11,
+      "PH_fingerprint": "b293c82a9b1c507f99ec11d07ff99c3f631c86f8d30ad77f1b02d405b2978b5e",
+      "PH_backgrounds": [
+        "BG\\BG010A",
+        "BG\\BG013AC",
+        "BG\\DC4_EV_COM01H",
+        "BG\\DC4_EV_NIN02A",
+        "BG\\DC4_EV_NIN02C",
+        "BG\\DC4_EV_NIN02D",
+        "BG\\WHITE",
+        "SYSTEM\\TITLEBACK02",
+        "bg\\dc4_ev_nin02a"
+      ],
+      "PH_audio_containers": 29,
+      "PH_failures": [],
+      "CDCD_regression_checks": 426,
+      "CDCD2_regression_checks": 498,
+      "CDCD_stable_story_waits_each": 60,
+      "report": {
+        "path": "G:\\circus-runtime-work\\ph-cn-20261129\\android-final-v1\\platform-validation\\result.json",
+        "sha256": "fb92879d974446d2d851e19b36b278f9c56f5fddd7c33adf7146caeeff436d62"
+      },
+      "ART_core_log": {
+        "path": "G:\\circus-runtime-work\\ph-cn-20261129\\android-final-v1\\platform-validation\\core-art.log",
+        "sha256": "ec99541b7d963c771b0e4681b176a0dfaa22ce9e89f2205bee70f40dab3b5db2"
+      },
+      "final_original_range_inputs": {
+        "path": "G:\\circus-runtime-work\\ph-cn-20261129\\mapped-final-v2\\platform-input-manifest.json",
+        "sha256": "48da0b629ffa32af44de5455cf9711fb346ac40f6d0323ac869958353d0f9d89"
+      },
+      "delivery_source_check": {
+        "path": "G:\\circus-runtime-work\\ph-cn-20261129\\android-final-v1\\platform-validation\\delivery-source-check.json",
+        "sha256": "a11d302e4f37b095aa34e2c6c3f9f6e24a49d45d566dc6818768bad6289059d8"
+      }
+    },
+    "time_and_media_completion_controlled": true
+  },
+  "native_progress": {
+    "bytes": 21368,
+    "sha256": "d2c167152a091a33de3b2b5df74482f9ec5cfeff6768d0f1533533f21d671306",
+    "actual_source": {
+      "CG": 4,
+      "scenes": 1,
+      "music": 5,
+      "completion": 0
+    },
+    "actual_full_CG_save": false,
+    "actual_original_CG227_opened": true,
+    "synthetic_full_transactions_separately_labeled": true,
+    "native_Windows_story_slots_imported": false
+  },
+  "APK": {
+    "path": "G:\\circus-runtime-work\\ph-cn-20261129\\distribution\\circus-runtime-0.14.17-ph-cn-dev-android.apk",
+    "bytes": 12867432,
+    "sha256": "2381803ffd8c487df79faa2925cb9cb003767e0f91f137f46aa69de6e8ea30ce",
+    "version_code": 47,
+    "version_name": "0.14.17-ph-cn-dev",
+    "certificate_SHA256": "eac9f2b2ac9d83250e1427a580a02d8d3d4f270d51b96ecf3865f86656c7097f",
+    "ABIs": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ]
+  },
+  "limitations": [
+    "Exact reviewed localization only; unknown font or anchor identities do not receive this map.",
+    "First-choice HIY route was replayed; other Chinese branches were not fully replayed.",
+    "Route wait counts are observed stable waits, not every body record or a completion percentage.",
+    "Previously documented PH演出 approximations, editable native rename form and Windows story-slot boundaries remain in DC4PH.md."
+  ],
+  "related_public_evidence": {
+    "ph-cn-font-2026-11-30.json": "d2ff55e1f1529e09c8cff76e5b5f63f7cae2c548f39d272de0db3ef554adae0d",
+    "ph-cn-route-2026-11-30.json": "683fdf78dd40e9cd36160956c9a8212fc0d4ef3d8c8d9ac55df1f8311ba49195",
+    "android-ph-cn-0.14.17.json": "0ab7cf569a4164af320f06774e6b08617c832d3ae831b72e550607cfd74719f3"
+  }
+}

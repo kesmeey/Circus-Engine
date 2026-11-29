@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "profile": "dc4ph-abb6",
+  "scope": "One complete first-choice PH Chinese main route through ending and poststory, using final whole-source desktop classes.",
+  "source": {
+    "classes": "G:/circus-runtime-work/ph-cn-20261129/core-final-v1/desktop-tests/classes",
+    "overlays": false,
+    "frozen_source_id": "855f5768bef3ce81097ce2ec964195784aa0c0be302c0e420d27c6b5cef5b828",
+    "frozen_inputs": 701,
+    "frozen_manifest_sha256": "b56181785443495694c9ad4d694dbcd23dec94f03ab9b527a0b235610bb39309",
+    "live_source_differences_at_validation": [],
+    "core_assertions_passed": 1150630
+  },
+  "input_identity": {
+    "Advdata/MES/dc4_kyo20190204a1.mes": {
+      "size": 5963,
+      "sha256": "8ec3b4694719fba16a8bf08a43e5aede24a0e041cd788db911ddad554f054e51"
+    },
+    "lanlan.ttf": {
+      "size": 9764476,
+      "sha256": "b0b9da0ea65937f801880819198ff62f6af1dffe04851416999fb37a91b8a171"
+    },
+    "DC4PHDL.exe": {
+      "size": 995328,
+      "sha256": "178ee9a5e34356b11942213e2e32a34afe4933c90d563bf5a3d6402250f54ab7"
+    }
+  },
+  "workflow": {
+    "entry_action": "sce_start",
+    "choice_policy": "First legal original option",
+    "forced_variables": false,
+    "choice_overrides": {},
+    "choice_loop_escapes": [],
+    "stable_dialogue_waits": 11529,
+    "scripts": 115,
+    "choices": 9,
+    "ending_script": "ED_HIY",
+    "poststory_last_script": "DC4_HIY20190518C",
+    "returned_to_original_title": true,
+    "pass": true,
+    "elapsed_seconds": 202.754
+  },
+  "text_selection_context": {
+    "prose_charset": "CP932/windows31j",
+    "automatic_font_map_fingerprint": "b293c82a9b1c507f99ec11d07ff99c3f631c86f8d30ad77f1b02d405b2978b5e",
+    "scope": "Uses final GameText/PhChineseText classes. Per-configuration text selection is independently validated; this generic long-route probe does not log every body hash or codec fingerprint."
+  },
+  "evidence": {
+    "audit_result_sha256": "37e3d8a890446f1cfb3f6d73414932b3d5de5517ede9aa8010d5e28341441920",
+    "runner_receipt_sha256": "6f3f83bf58ac8c4acaafe70a663e7e540aabdc730c26489595beec84d76fdb30",
+    "stdout_sha256": "51b0d101af3010c6092a2e5075e5d57752455cfb13733ad4fb78d6c53a836328",
+    "whole_source_summary_sha256": "e893ea1e7531f78d36d9e94364613618a37dca7791f012c7c20b7343b1f72390",
+    "whole_source_summary": "G:/circus-runtime-work/ph-cn-20261129/full-route/final-first-v1/whole-source-summary.json",
+    "historical_overlay_diagnostic": "Superseded by this no-overlay whole-source run; not used as final evidence."
+  },
+  "original_input_hashes_unchanged": true,
+  "original_game_directory_written": false,
+  "original_executable_launched": false,
+  "save_and_cache": "Isolated G-drive outputs outside original game directory",
+  "media_completion_simulated": true,
+  "boundaries": [
+    "One HIY first-choice main route, not all routes or alternate choices.",
+    "Stable dialogue waits are observed runtime waits, not complete MES body-record coverage.",
+    "Time and generation-aware media completion callbacks are simulated; this does not prove actual listening or a physical-device full playthrough.",
+    "This flow audit does not independently validate every rendered frame, missing-image set, or every localized body hash.",
+    "Final APK source equivalence and Android Activity/SAF/media checks belong to separate release receipts.",
+    "No original script body, font, full character table or game resource is included."
+  ]
+}

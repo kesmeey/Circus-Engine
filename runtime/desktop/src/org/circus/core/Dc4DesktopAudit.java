@@ -37,7 +37,7 @@ public final class Dc4DesktopAudit {
         for(MesScript.Record r:source.records())if(r.offset<e.vm().offset()&&source.profile.operation(r.opcode).equals("text.body"))last=r;
         check(last!=null,"Stable text wait has an original native body source");byte[] raw=source.nativeText(last);String original=TextCodec.cp932(raw);
         List<Object> spans=new ArrayList<>();String flattened=rubyBase(original,spans);boolean plain=flattened.indexOf('@')<0;
-        if(plain){String expected=flattened.replace("&f",e.host.dialogue.familyName).replace("&n",e.host.dialogue.givenName);check(e.body().equals(expected),"Independent CP932/ruby base body matches production text");}
+        if(plain){String expected=e.codec.apply(flattened.replace("&f",e.host.dialogue.familyName).replace("&n",e.host.dialogue.givenName));check(e.body().equals(expected),"Independent CP932/ruby base body matches production text");}
         check(e.body().indexOf('\ufffd')<0,"PH displayed body has no Unicode replacement errors");
         return Json.obj("script",source.name,"source_sha256",source.sha256,"source_file_pc",last.offset,"native_bytes",raw.length,"plain_CP932_oracle_checked",plain,"ruby_spans",spans,"displayed_body_sha256",hash(e.body()));
     }

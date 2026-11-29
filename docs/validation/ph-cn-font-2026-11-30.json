@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "scope": "Known PH Chinese edition: font-cmap derivation and independent prototype portability; final production JVM core validation recorded separately below.",
+  "edition_guard": {
+    "profile": "dc4ph-abb6",
+    "mes_path": "AdvData/MES/dc4_kyo20190204a1.mes",
+    "mes_sha256": "8ec3b4694719fba16a8bf08a43e5aede24a0e041cd788db911ddad554f054e51",
+    "font_path": "lanlan.ttf",
+    "font_bytes": 9764476,
+    "font_sha256": "b0b9da0ea65937f801880819198ff62f6af1dffe04851416999fb37a91b8a171"
+  },
+  "font_evidence": {
+    "glyphs": 28563,
+    "unicode_cmap_entries": 28524,
+    "selected_cmap": {
+      "platform": 3,
+      "encoding": 1,
+      "format": 4
+    },
+    "other_cmaps": [
+      {
+        "platform": 0,
+        "encoding": 3,
+        "format": 4,
+        "entries": 28524,
+        "identical_to_selected": true
+      },
+      {
+        "platform": 1,
+        "encoding": 0,
+        "format": 0,
+        "entries": 116,
+        "selected": false
+      }
+    ],
+    "same_gid_groups": 2999,
+    "unicode_endpoints_per_group": 2,
+    "unique_strict_jis_source_groups": 2999,
+    "targets_not_cp932_encodable": 2953,
+    "targets_cp932_extensions_but_not_strict_jis": 46,
+    "post_format": 3,
+    "glyph_names_used_as_semantic_evidence": false,
+    "ocr_or_contextual_spelling_guesses": false,
+    "different_gid_geometry_duplicate_groups": 11,
+    "different_gid_duplicates_added_to_map": false
+  },
+  "derived_map": {
+    "pairs": 2999,
+    "fingerprint_sha256": "b293c82a9b1c507f99ec11d07ff99c3f631c86f8d30ad77f1b02d405b2978b5e",
+    "wire": "Sorted source/target Unicode codepoint pairs, each big-endian 32-bit integer; matches CP932 TextCodec fingerprint.",
+    "font_or_full_character_table_embedded_in_runtime": false,
+    "ambiguous_groups": "Skipped; known-font count 2999 and exact derived fingerprint remain mandatory."
+  },
+  "prototype_reference_validation": {
+    "python_fonttools_version": "4.55.3",
+    "jvm_actual_font_pairs": 2999,
+    "android_art_actual_font_pairs": 2999,
+    "all_mapping_pairs_equal_python": true,
+    "bmp_codepoints_compared": 65536,
+    "strict_jis_roundtrip_repertoire_count": 7070,
+    "strict_jis_bmp_bitset_sha256": "81e65282d6149d734be808f820e8b4697b64bf5e3052dbfc5bb9e62bf2072624",
+    "python_jvm_art_full_bmp_equal": true,
+    "native_Shift_JIS_alias_repertoire_difference_observed": true,
+    "portable_classifier": "Windows31j strict roundtrip with standard JIS byte-range filtering and six historical Unicode assignment corrections; avoids platform Shift_JIS alias canEncode.",
+    "jvm_self_authored_checks": 19,
+    "jvm_actual_font_identity_checks": 3,
+    "art_self_authored_checks": 19,
+    "art_actual_font_identity_checks": 3,
+    "art_scope": "Standalone private D8 dex/app_process on emulator-5586; no org.circus package or Activity operation. This is not final APK lifecycle validation.",
+    "draft_source_sha256": {
+      "PhFontMapDraft.java": "b3ad44a313c0cf969c24b2ae52c9ab18ecff7eb036defafa86c7ba8b17b92db8",
+      "PhFontMapDraftTests.java": "24b80bdf9ce8928c737ffb3a0af2bed861d364013792ae8af50c1f19e23df01c"
+    },
+    "private_dex_sha256": "a9204203fcfc4832e843f1e0d0bfa50235a654f459a10be9d60b05b39cd28825",
+    "art_repertoire_log_sha256": "d768d7601ecd6855e7693411ed7e50258abed004fd3bbe70675fb366c29add1f",
+    "art_mapping_log_sha256": "7571b0586c80a80057ba145960e2608ee6985be77c8a827881cc591ea968bfc6",
+    "art_fixture_log_sha256": "3296ec014156a4219b10897ab8ca3e40613bf7dd731ebb6fd9198189a3886cca",
+    "private_receipt_sha256": "75cd835240f5aea2f718747ebaabb71f28e72990070fb2e51038522397d99356"
+  },
+  "production": {
+    "helper": {
+      "path": "runtime/core/src/org/circus/core/PhChineseText.java",
+      "sha256_raw": "3af6a193ac99058d932cecfa403088a3a84c17c17e874eb952852274ad1d01f0",
+      "sha256_git_lf": "dec5d313028640d07bf3d54fc733dfa0c32cd77b7b084d6b6c0df4cb4f625464"
+    },
+    "tests": {
+      "path": "runtime/tests/org/circus/core/PhChineseTextTests.java",
+      "sha256_raw": "b4f299aa8e1533be52134941cf30d8630a66118c6f2592ca3bf6cd809acc506a",
+      "sha256_git_lf": "f43b6472101345f912ac76a1cdb44f1c0ce8380899410a88e6a4230913fe5146"
+    },
+    "self_authored_fixture_checks": 19,
+    "read_limits_bytes": {
+      "mes": 2097152,
+      "font": 16777216
+    },
+    "core_assertions_passed": 1150630,
+    "whole_core_frozen_source_id": "855f5768bef3ce81097ce2ec964195784aa0c0be302c0e420d27c6b5cef5b828",
+    "whole_core_frozen_input_count": 701,
+    "whole_core_manifest_sha256": "b56181785443495694c9ad4d694dbcd23dec94f03ab9b527a0b235610bb39309",
+    "whole_core_stdout_sha256": "d0962705f9d030d0780bd69681440d8fa78364a1201a59f7c1b4c85e275abf1c",
+    "actual_TextCodec_fingerprint": "b293c82a9b1c507f99ec11d07ff99c3f631c86f8d30ad77f1b02d405b2978b5e"
+  },
+  "boundaries": [
+    "Applies only after exact profile, localized MES and complete font identity checks.",
+    "CP932 prose decoding remains; substitutions never apply to resource filenames.",
+    "Only same-GID Unicode aliases are used; post format 3 glyph names and separate-GID outline matches do not invent mappings.",
+    "Prototype Python/JVM/ART tests do not claim final APK Activity/SAF/audio behavior; release validation is separate.",
+    "No font, original script body, full mapping table or game resource is included in this receipt."
+  ],
+  "original_game_files_written": false,
+  "original_executable_launched": false
+}

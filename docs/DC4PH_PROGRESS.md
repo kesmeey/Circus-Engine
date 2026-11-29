@@ -17,6 +17,8 @@ Android **0.14.15-dc4ph-progress-dev** 支持导入 D.C.4 Plus Harmony ABB6 的�
 
 本地提供的 `Advdata/SAVEDATA/system.dat`（SHA-256 `47101ee4b3f47474ac3dc22716812ad6bbc4ff145b2eb4c2efdcf1dd5291a2ea`）没有 CG 和场景解锁记录，只有1项音乐标记，**它本身不是全 CG 档**。实际导入数量取决于所选源文件；空进度源不会产生全解锁效果。
 
+2026-11-30 新增汉化目录中的同名文件 SHA-256 为 `d2c167152a091a33de3b2b5df74482f9ec5cfeff6768d0f1533533f21d671306`，含4项CG、1项场景、5项音乐、零通关标记，也不是全CG档。它使用相同导入布局；0.14.17 的汉化字体适配不改变存档字段。两份样本身份与验证范围分别记录，见[汉化版说明](DC4PH.md)。
+
 验证使用上述原样本，以及只在 F 盘私有副本中设置已确认进度字段的合成全解锁样本。后者通过原菜单打开 CG、查看原图、翻页、场景回想和音乐模式；不能把该合成样本称为用户提供的真实全 CG 档。原Windows EXE未运行，原游戏和存档未修改，私有游戏数据不进入仓库或 APK。
 
 本轮 JVM 与 Android ART 核心回归各通过1,150,211项检查；安卓真实 Content URI 导入与原CG查看通过52项检查。桌面正对照验证导入后可打开CG/翻页/场景及音乐菜单；空进度负对照不暴露CG0，点击相同位置也不会进入原图。实际范围见[同源交付验证](validation/dc4ph-progress-source-2026-11-11.json)及[APK与安卓验证](validation/android-dc4ph-progress-0.14.15.json)。

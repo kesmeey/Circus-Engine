@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "version_name": "0.14.17-ph-cn-dev",
+  "version_code": 47,
+  "apk": {
+    "path": "G:\\circus-runtime-work\\ph-cn-20261129\\distribution\\circus-runtime-0.14.17-ph-cn-dev-android.apk",
+    "bytes": 12867432,
+    "sha256": "2381803ffd8c487df79faa2925cb9cb003767e0f91f137f46aa69de6e8ea30ce",
+    "certificate_sha256": "eac9f2b2ac9d83250e1427a580a02d8d3d4f270d51b96ecf3865f86656c7097f",
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "original_game_packs_or_native_system_saves_included": false
+  },
+  "frozen_source": {
+    "directory": "G:\\circus-runtime-work\\ph-cn-20261129\\android-final-v1",
+    "input_count": 862,
+    "input_manifest_sha256": "04df1902d4340f1c155b6c31bbeb57d2f6bf6ecb064177eba32a675688675a89",
+    "captured_utc": "2026-11-29T16:24:58.757686+00:00",
+    "mirror_differences_at_delivery": [],
+    "live_differences_at_delivery": [],
+    "source_changes_during_build": [],
+    "delivery_source_checked_utc": "2026-11-29T16:55:25.140220+00:00"
+  },
+  "validation": {
+    "jvm_assertions": 1150630,
+    "art_assertions": 1150630,
+    "android_canvas_contracts": 8,
+    "transition_mask_pixel_comparisons": 484,
+    "job_checks_total": 1385,
+    "jobs": {
+      "ph-cn-auto-v2": {
+        "profile": "dc4ph-abb6",
+        "checks": 461,
+        "pass": true,
+        "body_waits": 74,
+        "canonical_platform_charset": "Shift_JIS",
+        "private_inputs": {
+          "range_pack": {
+            "name": "ph-cn-auto-v2-range_pack.pack",
+            "path": "G:\\circus-runtime-work\\ph-cn-20261129\\mapped-final-v2\\platform-inputs\\ph-cn-workflow.pack",
+            "sha256": "b018bd6c80dbef8044acfd2eb07760cfbdf1134eb6205e2e30f9f0ef74afbae9"
+          },
+          "expectation": {
+            "name": "ph-cn-auto-v2-expectation.json",
+            "path": "G:\\circus-runtime-work\\ph-cn-20261129\\mapped-final-v2\\platform-inputs\\ph-cn-workflow-expectation.json",
+            "sha256": "59f2a18703a11062e3c9a304e9c8eabd22cc69251b099c0eac520d91bcc9222d"
+          },
+          "gallery_pack": {
+            "name": "ph-cn-auto-v2-gallery_pack.pack",
+            "path": "G:\\circus-runtime-work\\ph-cn-20261129\\mapped-final-v2\\platform-inputs\\ph-cn-gallery.pack",
+            "sha256": "5a307099be74dfdf311127a1f0c8fa9343b50ad3f74fc679d04f612c50d909f5"
+          },
+          "native_system": {
+            "name": "ph-cn-auto-v2-native_system.dat",
+            "path": "G:\\circus-runtime-work\\ph-cn-20261129\\mapped-final-v2\\platform-inputs\\ph-cn-actual-system.dat",
+            "sha256": "d2c167152a091a33de3b2b5df74482f9ec5cfeff6768d0f1533533f21d671306"
+          }
+        },
+        "private_report": {
+          "path": "G:\\circus-runtime-work\\ph-cn-20261129\\android-final-v1\\platform-validation\\ph-cn-auto-v2\\instrumentation-report.json",
+          "sha256": "291de190be646357d56309cada10bcea4454e2fb4340a0892abb5403b9fa32e3"
+        },
+        "codec_fingerprint": "b293c82a9b1c507f99ec11d07ff99c3f631c86f8d30ad77f1b02d405b2978b5e",
+        "unmapped_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "original_save_load": true,
+        "cold_new_engine_restore": true,
+        "actual_progress_import": {
+          "source_sha256": "d2c167152a091a33de3b2b5df74482f9ec5cfeff6768d0f1533533f21d671306",
+          "source_bytes": 21368,
+          "source_music": 5,
+          "source_CG": 4,
+          "source_scenes": 1,
+          "source_completion": 0,
+          "synthetic_full_source": false,
+          "content_uri_source": true,
+          "added": 9,
+          "idempotent": true,
+          "cold_persisted": true,
+          "viewer_resource": "bg\\dc4_ev_nin02a",
+          "picker_UI_tested": false
+        },
+        "synthetic_full_progress": {
+          "synthetic_source": true,
+          "source_sha256": "50b71df6b42a077df9f4f89d711dbd6a301449b7d3078bceffa152ff1bfd0f4e",
+          "music": 400,
+          "CG": 1200,
+          "scenes": 650,
+          "completion": 13,
+          "cold_persisted": true
+        },
+        "font_configuration": "Automatic font mapping and manual CP932 fingerprints agree; @none retains identity and is intentionally distinct. Four independently checked aliases recover correctly.",
+        "alias_table_entries": 2999,
+        "glyph_alias_vectors": "齣麭鞦渮 -> 沉碰渲吖",
+        "native_story_slot_conversion_tested": false
+      },
+      "cdcd": {
+        "profile": "cdcd-3963",
+        "checks": 426,
+        "pass": true,
+        "body_waits": 60,
+        "canonical_platform_charset": "GBK",
+        "private_inputs": {
+          "range_pack": {
+            "name": "cdcd-range_pack.pack",
+            "path": "G:\\circus-runtime-work\\cdcd-20261129\\final-startup-v5\\cdcd\\original.pack",
+            "sha256": "624ba2d48e550f8e7f164e05a5293d2083f8babd75cdebe3a2c71c1234044e99"
+          },
+          "expectation": {
+            "name": "cdcd-expectation.json",
+            "path": "G:\\circus-runtime-work\\cdcd-20261129\\final-startup-v5\\cdcd\\report.json",
+            "sha256": "ef9499bf868a149af9038b71d75203611bfc0f461e684bbb0cb20d00f7cbb824"
+          }
+        },
+        "private_report": {
+          "path": "G:\\circus-runtime-work\\ph-cn-20261129\\android-final-v1\\platform-validation\\cdcd\\instrumentation-report.json",
+          "sha256": "5bc26c0784ff92f180aa3e25b1c67037eaa681b4a9b2950bca8629d0e7f5bb76"
+        },
+        "cold_restore": true,
+        "original_menu_actions": [
+          "03",
+          "start",
+          "ar"
+        ],
+        "progress_import": {
+          "source_kind": "Synthetic full native gallery map through real read-only ContentResolver/PFD; not a user full-CG save",
+          "bytes": 1748,
+          "cg": 512,
+          "scenes": 1024,
+          "completion_fields": 0,
+          "backup_verified": true,
+          "story_slot_bytes_preserved": true,
+          "idempotent": true
+        }
+      },
+      "cdcd2": {
+        "profile": "cdcd2-4d69",
+        "checks": 498,
+        "pass": true,
+        "body_waits": 60,
+        "canonical_platform_charset": "Shift_JIS",
+        "private_inputs": {
+          "range_pack": {
+            "name": "cdcd2-range_pack.pack",
+            "path": "G:\\circus-runtime-work\\cdcd-20261129\\final-startup-v5\\cdcd2\\original.pack",
+            "sha256": "42ddf88b5adf4784285a2cdd65ad6c3252fdae507f98dc8d34b6435c6968d0f6"
+          },
+          "expectation": {
+            "name": "cdcd2-expectation.json",
+            "path": "G:\\circus-runtime-work\\cdcd-20261129\\final-startup-v5\\cdcd2\\report.json",
+            "sha256": "5c18a1032a90fa25ba8c0832da99ad4f336df8336f6820e6024ec5bc1fad9977"
+          }
+        },
+        "private_report": {
+          "path": "G:\\circus-runtime-work\\ph-cn-20261129\\android-final-v1\\platform-validation\\cdcd2\\instrumentation-report.json",
+          "sha256": "c19d345e4d3200e9cfaa7ae6ee877bc86f79886eed9f6d186c727e984b1d0df9"
+        },
+        "cold_restore": true,
+        "original_menu_actions": [
+          "win",
+          "omake",
+          "music",
+          "@cdcd2music:0",
+          "@cdcd2music:11",
+          "@cdcd2music:12",
+          "@cdcd2music:12",
+          "@cdcd2music:13",
+          "return",
+          "start",
+          "dc2",
+          "go_dc2"
+        ],
+        "progress_import": {
+          "source_kind": "Synthetic full native gallery map through real read-only ContentResolver/PFD; not a user full-CG save",
+          "bytes": 1848,
+          "cg": 512,
+          "scenes": 1024,
+          "completion_fields": 0,
+          "backup_verified": true,
+          "story_slot_bytes_preserved": true,
+          "idempotent": true
+        }
+      }
+    }
+  },
+  "fixture_correction": {
+    "first_failed_job": "ph-cn-auto",
+    "checks_before_failure": 16,
+    "error": [
+      "title: java.io.IOException: Range size was not recorded: Advdata/GRP/SYSTEM/titleback02.CRX"
+    ],
+    "private_report": {
+      "path": "G:\\circus-runtime-work\\ph-cn-20261129\\android-final-v1\\platform-validation\\ph-cn-auto\\instrumentation-report.json",
+      "sha256": "5848314f83c6e0c15ac3450e24e7aa204875ca386a8d9a994b9ecd3a5b152c63"
+    },
+    "cause": "Exact range fixture had not rendered stable original menus and therefore lacked real titleback02 image spans. The supplied game file was present.",
+    "correction": "A new mapped-final-v2 fixture records actual original menu rendering, including the full1240437-byte titleback02.CRX; original bytes are retained, never filled with zeros.",
+    "same_apk_reused": true,
+    "production_source_changes_for_correction": false,
+    "core_and_cdcd_results_reused_without_replacing_failed_job": true,
+    "passing_replacement_job": "ph-cn-auto-v2"
+  },
+  "image_reviews": [
+    {
+      "path": "G:\\circus-runtime-work\\ph-cn-20261129\\android-final-v1\\platform-validation\\ph-cn-auto-v2\\captures\\title.png",
+      "sha256": "5cd66dce8454be747efaa9fe8a5fd2db8c81f46d891d41eaab7ff9c4817fe55c",
+      "viewed": true
+    },
+    {
+      "path": "G:\\circus-runtime-work\\ph-cn-20261129\\android-final-v1\\platform-validation\\ph-cn-auto-v2\\captures\\body-20.png",
+      "sha256": "7069256b903883ee9ea1f00677f7209067e131ab934ffcec9da1c2ac7d1a5682",
+      "viewed": true
+    },
+    {
+      "path": "G:\\circus-runtime-work\\ph-cn-20261129\\android-final-v1\\platform-validation\\ph-cn-auto-v2\\captures\\body-74.png",
+      "sha256": "dc00f28052b5a6e9fd193424a2491ce32748bb7063020a33afc7c908f8bc59ae",
+      "viewed": true
+    },
+    {
+      "path": "G:\\circus-runtime-work\\ph-cn-20261129\\android-final-v1\\platform-validation\\ph-cn-auto-v2\\captures\\native-save-load.png",
+      "sha256": "dc00f28052b5a6e9fd193424a2491ce32748bb7063020a33afc7c908f8bc59ae",
+      "viewed": true
+    }
+  ],
+  "scope_limits": [
+    "Shared engine pointerDown/pointerUp and Android Canvas were exercised with exact original read ranges. RuntimeActivity, SAF, actual OS touch events, lifecycle and audible output are not covered by this probe.",
+    "Media/time completion is controlled; audio containers and PCM transforms are read and decoded.",
+    "PH actual native system source is partial:4CG,5music,1scene,0completion. A separate explicitly synthetic full-map transaction is not represented as a user full-CG save.",
+    "Native progress uses real ContentResolver/PFD reads; picker UI and original Windows story-slot conversion are not claimed.",
+    "No phone was operated; no original Windows EXE was executed; no original game file or prior distribution was overwritten."
+  ]
+}

@@ -11,7 +11,7 @@ Android 当前源码版本为 **0.14.20-ph-playback-dev**。修复PH存读档文
 
 当前目标已调整为约80%的主要功能与大多数常见游戏流程，允许延期少量难处理的版本和边缘行为；这是工程范围，尚不是完成率声明。见[当前交付目标](docs/ENGINE_SCOPE.md)。
 
-0.14.20提供通用运行时安装包 `circus-runtime-0.14.20-ph-playback-dev-android.apk`。安装后选择原PH游戏目录，文字编码和字符替换均可设为自动。此前的[0.14.19 PH直装包](docs/PH_STANDALONE.md)与通用运行时可共存，各自使用应用内存档。当前本机构建输出位于G盘，见[外置构建目录](docs/BUILD_STORAGE.md)。
+0.14.20 的 PH 独立直装包为 `DC4PH-cn-standalone-0.14.20.apk`。打开独立应用即可进入游戏，可以覆盖 0.14.19 继续使用原存档。通用运行时也提供同版本，供选择本地游戏目录使用。两种应用的存档分别保存。构建与使用见[PH直装版](docs/PH_STANDALONE.md)及[外置构建目录](docs/BUILD_STORAGE.md)。
 
 此前分发的 Android 开发包 **0.13.15** 修复 W.Y. 夏露露剧情中的重复目录分隔符报错，同时覆盖 P.P. 的同类图片引用。旧安装包：`build/distribution/circus-runtime-0.13.15-android-dev.apk`，见 [修复说明](docs/ANDROID_01315.md)。保留 [0.13.14 的 W.Y.／P.P. 原版系统进度导入](docs/ANDROID_01314.md)和 [0.13.13 的手机启动与中文补丁兼容](docs/ANDROID_01313.md)。
 

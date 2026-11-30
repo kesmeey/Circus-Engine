@@ -1,6 +1,8 @@
 # D.C.4 Plus Harmony 汉化版 Android 直装包
 
-本次将已核验的 `DC4PHDL` 汉化数据与 Android 引擎一起打包。安装 `DC4PH-cn-standalone-0.14.19.apk` 后打开 **D.C.4 Plus Harmony** 即可进入游戏，无需添加目录、复制字体或配置编码。独立应用包名为 `org.circus.dc4ph.cn`，可与通用 CIRCUS Runtime 共存；两者的手机存档分别保存在各自应用内。新版沿用原证书，直接覆盖安装即可保留旧版存档。
+本次将已核验的 `DC4PHDL` 汉化数据与 Android 引擎一起打包。安装 `DC4PH-cn-standalone-0.14.20.apk` 后打开 **D.C.4 Plus Harmony** 即可进入游戏，无需添加目录、复制字体或配置编码。独立应用包名为 `org.circus.dc4ph.cn`，可与通用 CIRCUS Runtime 共存，两者的手机存档分别保存在各自应用内。新版沿用原证书，直接覆盖安装即可保留旧版存档。
+
+0.14.20 修复存读档页的文字位置、二乃 CG 附近的快进等待，以及菜单取回立绘图层的问题。沿用 0.14.19 的已制备游戏资源与 EXE 图标。独立包已在 Android 模拟器通过启动和存读档检查，安装前后核对了七份已有存档和进度文件。见[独立包验证](validation/android-ph-standalone-0.14.20.json)和[播放验证](validation/android-ph-playback-0.14.20.json)。
 
 0.14.19修复正文镜头缩放和背景位移带入设置界面造成的错位。进入菜单后使用独立的原点坐标，返回时恢复原剧情镜头。减少图片副本和反复解码，并缓存场景过渡中已冻结的旧画面；图片缓存仍有固定内存上限。启动图标静态提取自本版本EXE的256×256原图，游戏界面与字体没有重新转换。性能检查使用Android模拟器上的同源资源，范围和交付信息见[本版验证](validation/android-ph-settings-0.14.19.json)。
 

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "runtime_version": "0.14.20-ph-playback-dev",
+  "version_code": 50,
+  "package": "org.circus.runtime",
+  "runtime_apk_bytes": 12892008,
+  "runtime_apk_sha256": "d98b1dfc44842a01684530119111a9266482a3cebe582970f2a4c816df619f79",
+  "game_data_in_runtime_apk": false,
+  "verified_android_device": "emulator-5586",
+  "original_exe_executed": false,
+  "whole_source_JVM_assertions": 1150682,
+  "installed_runtime_ART_assertions": 1150682,
+  "baseline": {
+    "version": "0.14.19-ph-settings-dev",
+    "prologue_script": "DC4_SEN20181213D",
+    "screenshot_original_background": "BG/DC4_EV_NIN01A",
+    "camera_wait_PC": "0x1fa1",
+    "remaining_ms_when_wait_begins": 48992,
+    "subsequent_input_wait_PC": "0x2799",
+    "method": "Desktop replay with the original rapid control and no injected advance after prologue startup"
+  },
+  "installed_android_playback": {
+    "checks": 21,
+    "scope": "Installed runtime Activity and Stage with an isolated audit bootstrap. Reads the already installed local resource container directly. Startup to first dialogue and menu settling use a controlled clock. The rapid action and the full measured interval through the CG use real Stage touch and vsync with no injected advance or media completion.",
+    "reached_after_CG_and_input_wait": "DC4_SEN20181213D@0x35fc",
+    "observed_original_CG": true,
+    "observed_cast_states": 46,
+    "story_voice_started_during_rapid": false,
+    "elapsed_ms_from_first_dialogue": 29111,
+    "earlier_portable_choice_save_round_trip": "DC4_KYO20190208C1_M0@0x222d"
+  },
+  "save_load": {
+    "desktop_original_data_save_load_pass": true,
+    "android_live_cast_save_load_checks": 17,
+    "cast_checkpoint": "DC4_SEN20181213D@0x35fc",
+    "confirmed_cast_slots": [
+      4,
+      5
+    ],
+    "captured_resource_position_pivot_scale_alpha_and_priority_match": true,
+    "slot_confirm_and_load_use_Stage_touch": true,
+    "metadata_ink_pixels_over_thumbnail": 0,
+    "filled_save_metadata_ink_pixels_in_text_column": 442,
+    "filled_load_metadata_ink_pixels_in_text_column": 442,
+    "portable_save_wire_changed": false
+  },
+  "original_cast_reference_audit": {
+    "scripts": 536,
+    "archive_refs": 25102,
+    "loose_refs": 9,
+    "unique_asset_refs": 2422,
+    "distinct_cast_archives": 57,
+    "unresolved_named_refs": 0,
+    "explicit_restore_refs": 30,
+    "scope": "Catalog admission plus runtime samples of the original prologue and save/load. No all-route pixel comparison against the Windows renderer."
+  }
+}

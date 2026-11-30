@@ -35,10 +35,18 @@ public final class Dc4SceneCommands {
             // data-owned codecs. PCK33..36 are prepared for the separate95
             // animation consumer, rather than guessed as a loose CRX file.
             if(s>=33&&s<=36){h.scene.pending[s]=name;return true;}
+            if(name.equals("--")&&h.scene.layout.cast(s)){
+                require(h.systemScene!=null,"cast preparation without caller");
+                h.scene.pending[s]=h.systemScene.layers[s].resource;
+                return true;
+            }
             if(s==1){
                 // PH40F40 controls background-object retention, not the
                 // dialogue template. Reuse the loader's retention branch only
                 // while binding the image, then restore PH's regular message.
+                if(!name.equals("--")&&(!retainBackground||name.equalsIgnoreCase("BG\\BLACK")||name.equalsIgnoreCase("BG\\WHITE"))){
+                    h.scene.camera.resetView();
+                }
                 h.scene.novelMode=retainBackground;
                 try{return h.baseCommand("image.load",a,raw(name));}
                 finally{retainBackground=h.scene.novelMode;h.scene.novelMode=false;}
@@ -64,6 +72,14 @@ public final class Dc4SceneCommands {
         case "ph.scene.fit_background":fitPending=true;return true;
         case "ph.scene.background":{
             String name=text(bytes);
+            if(name.equals("--")){
+                h.baseCommand("scene.background",a,bytes);
+                restoreLayer(h,1);
+                h.scene.camera.holdView(h.systemScene.camera);
+                centerPending=fitPending=false;
+                clearEffect(h);
+                return true;
+            }
             if(name.equals(":n")||name.equals(":r")){
                 // 42B13F/42B15F writes40F40 and5D64. Neither flag selects
                 // message templates3/4; PH keeps its regular templates0/1.
@@ -72,8 +88,18 @@ public final class Dc4SceneCommands {
             if(!name.startsWith(":")){fitPending=false;h.scene.slots[1].centered=false;clearEffect(h);sway.reset(h);}
             return h.baseCommand("scene.background",a,bytes);
         }
-        case "ph.scene.character":return h.baseCommand("scene.character",a,bytes);
-        case "ph.scene.character_overlay":return h.baseCommand("scene.character_overlay",a,bytes);
+        case "ph.scene.character":{
+            if(!text(bytes).equals("--"))return h.baseCommand("scene.character",a,bytes);
+            int s=actor(a[0]);
+            sway.stop(h,a[0]);
+            restoreLayer(h,s);
+            return true;
+        }
+        case "ph.scene.character_overlay":{
+            if(!text(bytes).equals("--"))return h.baseCommand("scene.character_overlay",a,bytes);
+            restoreLayer(h,h.scene.layout.companion(actor(a[0])));
+            return true;
+        }
         case "ph.scene.overlay":{
             String name=text(bytes);int s=25;
             if(name.equals("--")){require(h.systemScene!=null,"overlay restore without caller");h.scene.slots[s]=h.systemScene.layers[s].copy();return true;}
@@ -130,6 +156,13 @@ public final class Dc4SceneCommands {
         case "ph.scene.motion":throw new IOException("Unimplemented PH native PCK animation95");
         default:return false;
         }
+    }
+    private static void restoreLayer(Dc4Host h,int slot)throws IOException{
+        require(h.systemScene!=null,"layer restore without caller");
+        h.scene.stop(slot);
+        h.scene.slots[slot]=h.systemScene.layers[slot].copy();
+        h.scene.pending[slot]=null;
+        h.scene.revision++;
     }
     private void transform(Dc4Host h,int s,int[] a,boolean overlay)throws IOException{
         int flags=a[3];if(flags==255)return;Dc3Scene.Layer l=h.scene.slots[s];

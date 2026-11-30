@@ -93,6 +93,7 @@ public class Dc3Host implements MesVm.ContextHost,MesVm.ChoiceHost,MesVm.TitleHo
     private void syncDialogue()throws IOException {boolean current=dialogue.waiting();if(current&&!wasDialogue){nextTicket();if(originalSystem&&!dialogue.shownText.isEmpty())history.append(dialogue.shownSpeaker,dialogue.shownText,historyVoice,scriptName,scriptOffset);historyVoice="";}wasDialogue=current;}
     private void nextTicket()throws IOException {if(ticket==Long.MAX_VALUE)throw new IOException("Host event counter exhausted");ticket++;}
     protected void delay(long millis,boolean canInterrupt)throws IOException {publish();remaining=millis;interruptible=canInterrupt;if(millis!=0)nextTicket();}
+    protected final void finishDelay(){remaining=0;interruptible=false;}
     public void elapse(long milliseconds){if(isDd()){ddInputIdle=Math.min(60001,ddInputIdle+Math.max(0,Math.min(60001,milliseconds)));if(ddInputIdle>5000&&ddAutoCursor())ddCursorShown=false;}if(isPp()&&ppMusic!=null)applyPpMusicAudio(ppMusic.elapse(milliseconds,ppMusicVolume()));musicPollElapsed=Math.min(1000,musicPollElapsed+Math.max(0,milliseconds));if(ppScrollCredits.elapse(milliseconds)==PpScrollCredits.Step.COMPLETE){try{finishPpScrollCredits();}catch(IOException failure){ui.nativeFailure(failure);}}boolean roll=credits.active();credits.elapse(milliseconds);if(roll&&!credits.active())finishCredits();if(remaining>0)remaining=Math.max(0,remaining-Math.max(0,milliseconds));scene.elapse(milliseconds);if(musicFadeRemaining>0){musicFadeRemaining=Math.max(0,musicFadeRemaining-Math.max(0,milliseconds));musicGain=musicFadeRemaining/(float)musicFadeDuration;if(musicFadeRemaining==0){audio[0]="";audioActive[0]=false;audioGeneration[0]++;musicId=-1;}}performance.elapse(milliseconds,scene,this::perform);pollAudioWait();if(isDd()){try{if(ui.waiting&&ui.activeConfirmation>=0)ui.confirmChecked=state.read(93,ui.activeConfirmation)!=0;}catch(IOException failure){ui.nativeFailure(failure);}ui.updateBoundSprites();}}
     private void finishCredits(){for(Dc3Scene.Layer l:scene.slots)l.resource="";scene.slots[1].resource="BG/BLACK";scene.quads.clear();scene.published=scene.capture();}
     private void finishPpScrollCredits()throws IOException {variables.write(100,29,1);}
@@ -129,7 +130,15 @@ public class Dc3Host implements MesVm.ContextHost,MesVm.ChoiceHost,MesVm.TitleHo
     public String audioResource(int channel){return isPp()&&channel==5?PpVoice.request(audio[5]).resource:audio[channel];}
     public int audioPan(int channel){return isPp()&&channel==5?PpVoice.request(audio[5]).pan:0;}
     private void playPpVoice(String source)throws IOException{PpVoice.Request request=PpVoice.request(source);if(!request.allowed(state))return;audio[5]=source;audioActive[5]=!request.resource.isEmpty();audioLoop[5]=false;audioGeneration[5]++;ppPlaybackGain=PpVoice.gain(0,state.read(99,9));}
-    private void publishAudio(){for(int i=0;i<audio.length;i++)if(pendingAudio[i]!=null&&!(isPp()&&i==5&&ppPendingVoice)){audio[i]=pendingAudio[i];audioActive[i]=!audio[i].isEmpty()&&(i!=5||isPp()||voiceEnabled(audio[i]));pendingAudio[i]=null;audioGeneration[i]++;}
+    protected boolean suppressStoryVoice(){return false;}
+    private void publishAudio(){
+        for(int ch=0;ch<audio.length;ch++){
+            if(pendingAudio[ch]==null||ch==5&&isPp()&&ppPendingVoice)continue;
+            audio[ch]=pendingAudio[ch];
+            audioActive[ch]=!audio[ch].isEmpty()&&(ch!=5||isPp()||!suppressStoryVoice()&&voiceEnabled(audio[ch]));
+            pendingAudio[ch]=null;
+            audioGeneration[ch]++;
+        }
     }
     public int read(int bank,int index)throws IOException{if(bank==99&&index==3){if(isPp())return ppDisplayCapable?1:0;if(state.profileId.equals("dc3wy-a09f"))return 1;}if(isPp()&&bank==99&&index==244)return musicId;if(isPp()&&bank==99&&index==249)return state.read(99,5)==0||!audioActive[5]?1:0;if(isPp()&&bank==99&&index==250)return state.read(99,14)==0||!audioActive[0]?1:0;if(originalSystem&&bank==99){if(index==21)return availableSaves.contains(2)?1:0;if(index==4)return fullscreen?1:0;}return state.read(bank,index);}
     public void write(int bank,int index,int value)throws IOException{

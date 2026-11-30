@@ -60,6 +60,19 @@ public final class Dc3Scene {
     public void shake(int slot,int axis){shake(slot,axis,axis==1);}
     public void shake(int slot,int axis,boolean bipolar){Motion m=new Motion();m.slot=slot;m.axis=axis;m.bipolar=bipolar;if(recording){recorded.removeIf(r->r.slot==slot);recorded.add(m);}else{stop(slot);motions.add(m);}}
     public long animationRemaining(){long n=Math.max(fade.duration-fade.elapsed,camera.duration-camera.elapsed);for(Move m:moves)n=Math.max(n,m.duration-m.elapsed);for(Motion m:motions)if(m.repeats!=255)n=Math.max(n,(m.repeats*40000L+59)/60-m.elapsed);return Math.max(0,n);}
+    /** Finish the motions that can block script execution. Ambient effects keep their own clock. */
+    void finishFiniteAnimations(){
+        camera.elapse(camera.duration-camera.elapsed);
+        fade.elapse(fade.duration-fade.elapsed);
+        for(Move move:moves){
+            Layer layer=slots[move.slot];
+            layer.x=move.x1;
+            layer.y=move.y1;
+            layer.alpha=move.a1;
+        }
+        moves.clear();
+        motions.removeIf(motion->motion.repeats!=255);
+    }
     public void elapse(long ms){ms=Math.max(0,ms);environmentTime=(environmentTime+ms)%120000;camera.elapse(ms);fade.elapse(ms);petals.elapse(ms);for(Iterator<Motion> it=motions.iterator();it.hasNext();){Motion m=it.next();m.elapsed+=ms;if(m.repeats==255)m.elapsed%=2000;else if(m.elapsed*60>=m.repeats*40000L)it.remove();}
         for(Iterator<Move> it=moves.iterator();it.hasNext();){Move m=it.next();m.elapsed=Math.min(m.duration,m.elapsed+ms);float t=m.elapsed/(float)m.duration;Layer l=slots[m.slot];l.x=m.x0+Math.round((m.x1-m.x0)*t);l.y=m.y0+Math.round((m.y1-m.y0)*t);l.alpha=m.a0+Math.round((m.a1-m.a0)*t);if(m.elapsed==m.duration)it.remove();}
     }

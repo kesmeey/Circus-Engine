@@ -5,6 +5,7 @@ import java.io.*;
 /** Plus Harmony ABB6 binding. Native system services remain edition-owned. */
 public final class Dc4Host extends Dc3Host {
     private Variables ordinary;
+    private boolean fastForward;
     public final Dc4UiCommands phUi=new Dc4UiCommands();
     public final Dc4SystemCommands phSystem=new Dc4SystemCommands();
     public final Dc4Speech phSpeech=new Dc4Speech();
@@ -37,7 +38,31 @@ public final class Dc4Host extends Dc3Host {
     @Override public int interceptInstruction(MesScript script,MesScript.Instruction instruction)throws IOException{return phMacros.intercept(script,instruction);}
     @Override protected boolean dispatchDuringDialogue(){return phMacros.replaying();}
     @Override protected void beforeScenePublish()throws IOException{phMacros.beforePublish(this);phScene.prepare(this);}
-    @Override public void elapse(long milliseconds){super.elapse(milliseconds);phUi.elapse(this,milliseconds);phScene.elapse(this,milliseconds);phBlur.elapse(milliseconds);phAnimation.elapse(milliseconds);try{phMacros.elapse(this,milliseconds);if(phCredits.elapse(milliseconds)==Dc4Credits.Step.COMPLETE)state.write(100,phCredits.completionFlag(),1);}catch(IOException failure){ui.nativeFailure(failure);}}
+    /** Current input only. A saved wait can resume under either playback mode. */
+    public void fastForward(boolean enabled){fastForward=enabled;}
+    private boolean skipping(){return fastForward&&skipAllowed;}
+    @Override protected boolean suppressStoryVoice(){return skipping();}
+    @Override public void elapse(long milliseconds){
+        if(skipping()&&audioIsActive(5))replaceVoice("",false,false);
+        super.elapse(milliseconds);
+        phUi.elapse(this,milliseconds);
+        phScene.elapse(this,milliseconds);
+        phBlur.elapse(milliseconds);
+        phAnimation.elapse(milliseconds);
+        try{
+            phMacros.elapse(this,milliseconds);
+            if(phCredits.elapse(milliseconds)==Dc4Credits.Step.COMPLETE)state.write(100,phCredits.completionFlag(),1);
+            if(skipping()&&remainingMillis()!=0&&!ui.waiting&&!choosing()&&movie.isEmpty()&&!phCredits.active()){
+                scene.finishFiniteAnimations();
+                phUi.elapse(this,phUi.remainingMillis(0));
+                phScene.elapse(this,phScene.animationRemaining());
+                phAnimation.elapse(phAnimation.remainingMillis());
+                // Subsequent transitions must start from the finished scene.
+                scene.published=scene.capture();
+                finishDelay();
+            }
+        }catch(IOException failure){ui.nativeFailure(failure);}
+    }
     @Override public boolean beforeTransfer(int mode,String name)throws IOException{boolean result=super.beforeTransfer(mode,name);if(mode==0){phScene.reset(this);phBlur.reset();phAnimation.reset();}return result;}
     @Override public boolean signal(long expected,MesVm.HostSignal signal)throws IOException{
         boolean advancingText=dialogue.waiting();boolean accepted=super.signal(expected,signal);
@@ -47,6 +72,11 @@ public final class Dc4Host extends Dc3Host {
     @Override public boolean command(String op,int[] args,byte[] bytes)throws IOException{
         if(op.equals("text.body")){bytes=phMacros.parseBody(bytes,state.read(99,26));bytes=phRuby.parse(bytes);}
         if(op.equals("ph.scene.background")&&(bytes.length==0||bytes[0]!=':')){phBlur.reset();phAnimation.reset();}
+        if(op.equals("scene.camera")&&skipping()){
+            super.command(op,args,bytes);
+            scene.camera.elapse(scene.camera.duration-scene.camera.elapsed);
+            return true;
+        }
         if(op.equals("wait.duration")&&args[0]==255){delay(phUi.remainingMillis(0),false);return true;}
         if(op.equals("wait.duration")&&args[0]==254){delay(Math.max(Math.max(scene.animationRemaining(),phAnimation.remainingMillis()),phScene.animationRemaining()),false);return true;}
         if(op.equals("scene.transition")&&(args[0]==31||args[0]==32))phScene.stopCastMotion(this);

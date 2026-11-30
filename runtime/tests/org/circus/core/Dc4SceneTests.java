@@ -57,6 +57,54 @@ public final class Dc4SceneTests {
         check(!h.phScene.cameraLatch&&h.systemScene.layers[1].x==-320&&h.systemScene.layers[1].y==-180&&h.systemScene.layers[1].centered,"System entry clears the live retention latch and preserves the captured story background transform");
         h.command("ph.scene.resource",new int[]{1},raw("OWNED"));h.command("ph.scene.background",new int[0],raw("OWNED"));h.phScene.prepare(h);h.scene.publish();
         check(h.scene.slots[1].x==0&&h.scene.slots[1].y==0&&!h.scene.slots[1].centered,"A system background replaces the centered story object at its own origin");
+        restoreCast(h);
+        fastForward(h);
         return n;
+    }
+
+    private static void restoreCast(Dc4Host h)throws Exception{
+        Dc3Scene.Layer body=h.scene.slots[4],overlay=h.scene.slots[9];
+        body.resource="BST/POSE,BST/SET";
+        body.x=126;body.y=-20;body.scaleX=body.scaleY=78;body.priority=40;body.alpha=210;
+        overlay.resource="BST/EXPRESSION,BST/SET";
+        h.enterSystem();
+        h.scene.slots[4]=new Dc3Scene.Layer();
+        h.scene.slots[9].resource="BST/OTHER";
+        h.command("ph.scene.resource",new int[]{4},raw("--"));
+        h.command("ph.scene.character",new int[]{0},raw("--"));
+        h.command("ph.scene.character_overlay",new int[]{0},raw("--"));
+        h.scene.publish();
+        Dc3Scene.Layer restored=h.scene.slots[4];
+        check(restored!=body&&restored.resource.equals(body.resource)&&restored.x==126&&restored.y==-20&&restored.scaleX==78&&restored.priority==40&&restored.alpha==210,"PH menu restores the captured actor pose, position and compositing state");
+        check(h.scene.slots[9].resource.equals("BST/EXPRESSION,BST/SET"),"PH menu restores the actor's matching companion");
+        h.scene.slots[10].resource="BST/OTHER";
+        h.command("ph.scene.character_overlay",new int[]{1},raw("--"));
+        check(h.scene.slots[10].resource.isEmpty(),"An empty captured companion clears the previous menu texture");
+    }
+
+    private static void fastForward(Dc4Host h)throws Exception{
+        h.scene.camera.speed=250;
+        h.command("scene.camera",new int[]{1,145,-250,300},new byte[0]);
+        h.command("wait.duration",new int[]{254,0},new byte[0]);
+        h.elapse(16);
+        check(h.waiting()&&h.remainingMillis()==49984&&h.scene.camera.active(),"Ordinary play still waits for the camera animation");
+        h.fastForward(true);
+        h.elapse(16);
+        check(!h.waiting()&&!h.scene.camera.active()&&h.scene.camera.zoom==145&&h.scene.camera.x==-250,"Fast forward completes an already active motion wait at its exact endpoint");
+        check(h.scene.published.camera.zoom==145,"The next transition uses the completed camera view");
+        h.skipAllowed=false;
+        h.command("wait.duration",new int[]{0,1},new byte[0]);
+        h.elapse(16);
+        check(h.waiting()&&h.remainingMillis()==-1,"A scripted skip lock still requires the player's input");
+        h.skipAllowed=true;
+        h.elapse(16);
+        check(!h.waiting(),"Fast forward clears the interruptible non-text pause");
+        h.command("audio.voice",new int[0],raw("VOICE/OWNED"));
+        h.command("wait.duration",new int[]{1,0},new byte[0]);
+        check(!h.audioIsActive(5)&&h.audioResource(5).equals("VOICE/OWNED"),"Fast forward records the voice reference without starting playback");
+        h.elapse(16);
+        h.command("media.movie",new int[0],raw("OWNED"));
+        h.elapse(16);
+        check(h.waiting()&&!h.movie.isEmpty(),"Fast forward leaves an active movie to its media owner");
     }
 }

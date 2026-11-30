@@ -17,6 +17,7 @@ public final class DesktopDd extends DesktopEngine {
     private long textTicket=-1,textClock;private int hovered=-1;
     private int historyHover=-1;private int savedAutoGeneration;private Dc3Ui.Button dragged;private int dragKind,pressedControl=-1;
     private byte[] caller;
+    private String callerSaveCaption="";
     private long savedProgressRevision;
     private final Dc3NativeData nativeData;
     private final DesktopTransitionMask transitionMask=new DesktopTransitionMask();
@@ -33,6 +34,7 @@ public final class DesktopDd extends DesktopEngine {
     public MesVm vm(){return vm;}
     public void tick(long elapsed)throws Exception{
         host.ppSkipVoice=rapid&&host.skipAllowed;
+        if(host instanceof Dc4Host)((Dc4Host)host).fastForward(rapid&&caller==null);
         host.fullscreen=fullscreenRequested;vm.elapse(elapsed);
         if(textWaiting()){if(textTicket!=ticket()){textTicket=ticket();textClock=0;}textClock+=elapsed;if(textClock>=textDuration())vm.signalHost(ticket(),MesVm.HostSignal.TEXT_COMPLETE);if(rapid&&host.skipAllowed||auto&&textClock>textDuration()+Math.max(1,host.read(99,29))*100L&&!audioActive(5))vm.signalHost(ticket(),MesVm.HostSignal.ADVANCE);}
         if(vm.run(1000)==MesVm.Status.FAULT)throw new IOException(vm.error());
@@ -90,7 +92,9 @@ public final class DesktopDd extends DesktopEngine {
         switch(a){case ":auto":auto=!auto;return;case ":rapid":rapid=!rapid;return;case ":close":case ":clear":hidden=true;return;case ":full":fullscreenRequested=!fullscreenRequested;return;case ":qsave":case ":qs":save(slot(1));scanSaves();return;case ":qload":case ":ql":if(Files.exists(slot(1)))restore(slot(1));return;
         case ":menu":case ":option":case ":backlog":case ":save":case ":load":case ":torisetu":
             if(caller!=null)throw new IOException("Nested system caller");if(!textWaiting()&&!(host instanceof Dc4Host&&host.choosing()))return;
-            vm.signalHost(ticket(),MesVm.HostSignal.TEXT_COMPLETE);vm.run(1000);caller=vm.snapshot();beginSystemAudio();host.enterSystem();if(a.equals(":backlog")){host.history.open();Dc3Backlog.build(host.ui,host.history,resources.profile.id);auto=rapid=false;return;}vm.enterSystem(a.equals(":menu")?"ADVMENU":a.equals(":option")?"CONFIG":a.equals(":backlog")?"LOG":a.equals(":torisetu")?"MANUAL":a.substring(1).toUpperCase(Locale.ROOT));auto=rapid=false;return;
+            vm.signalHost(ticket(),MesVm.HostSignal.TEXT_COMPLETE);vm.run(1000);
+            if(host instanceof Dc4Host)callerSaveCaption=saveCaption();
+            caller=vm.snapshot();beginSystemAudio();host.enterSystem();if(a.equals(":backlog")){host.history.open();Dc3Backlog.build(host.ui,host.history,resources.profile.id);auto=rapid=false;return;}vm.enterSystem(a.equals(":menu")?"ADVMENU":a.equals(":option")?"CONFIG":a.equals(":backlog")?"LOG":a.equals(":torisetu")?"MANUAL":a.substring(1).toUpperCase(Locale.ROOT));auto=rapid=false;return;
         default:throw new IOException("DD original system service pending: "+a);}}
     private int hit(int x,int y){if(host.ui.noticeActive())return host.ui.noticeHit(x,y);for(int n=host.ui.current.buttons.size()-1;n>=0;n--){Dc3Ui.Button b=host.ui.current.buttons.get(n);if(b.contains(x,y)){if(!b.action.isEmpty())return n;for(Dc3Ui.Sprite s:b.sprites)if(s.state==5)return n;}}return -1;}
     @Override public boolean modalKey(int key)throws IOException{
@@ -275,18 +279,53 @@ public final class DesktopDd extends DesktopEngine {
     }
     private void drawPhSaveGrid(Graphics2D g)throws IOException{
         Picture p=picture(host.scene.slots[19].resource);if(p==null)throw new IOException("PH save atlas missing");
+        java.text.SimpleDateFormat date=new java.text.SimpleDateFormat("MM/dd HH:mm",Locale.ROOT);
         for(int n=0;n<host.ui.grid.size();n++){
-            Dc3Ui.Button b=host.ui.grid.get(n);int slot=host.gridSlot(n),x=b.left,y=b.top;
+            Dc3Ui.Button bounds=host.ui.grid.get(n);
+            int slot=host.gridSlot(n),x=bounds.left,y=bounds.top;
             g.drawImage(p.image,x,y,x+447,y+105,2,21,449,126,null);
-            boolean hover=b.contains(host.ui.pointerX,host.ui.pointerY);int frame=hover?148:16;
+            boolean hover=bounds.contains(host.ui.pointerX,host.ui.pointerY);
+            int frame=hover?148:16;
             BufferedImage thumb=thumbnails.get(slot);if(thumb!=null)g.drawImage(thumb,x+16,y+16,125,71,null);
             g.drawImage(p.image,x+14,y+14,x+143,y+89,frame,127,frame+129,202,null);
-            text(g,String.format(Locale.ROOT,"%02d",slot-2),x+80,y+6,22,13,340);
-            Path file=slot(slot);if(Files.exists(file)){
-                DesktopSave saved=metadata(file);long time=saved==null?Files.getLastModifiedTime(file).toMillis():saved.created;
-                text(g,new java.text.SimpleDateFormat("MM/dd HH:mm").format(new Date(time)),x+80,y+25,22,13,340);
-                if(saved!=null&&!saved.caption.isEmpty()){Shape clip=g.getClip();try{g.clipRect(x+150,y+51,280,49);text(g,saved.caption,x+150,y+51,20,13,280);}finally{g.setClip(clip);}}
+            int left=x+156,right=bounds.right-16;
+            if(right<=left)continue;
+            DesktopSave saved=host.availableSaves.contains(slot)?metadata(slot(slot)):null;
+            String number=slot>=3?String.format(Locale.ROOT,"%02d",slot-2):"存档";
+            String heading=saved==null?number:number+"    "+date.format(new Date(saved.created));
+            Shape clip=g.getClip();
+            try{
+                g.clipRect(left,y+6,right-left,bounds.bottom-y-12);
+                g.setFont(new Font("Microsoft YaHei",Font.PLAIN,21));
+                g.setColor(new Color(0xff302340,true));
+                g.drawString(heading,left,y+32);
+                if(saved!=null&&!saved.caption.isEmpty()&&!saved.caption.equalsIgnoreCase("autoloadmes")){
+                    g.setFont(new Font("Microsoft YaHei",Font.PLAIN,20));
+                    String caption=saved.caption.replace('\r',' ').replace('\n',' ').trim();
+                    drawSaveCaption(g,caption,left,y+70,right-left);
+                }
+            }finally{
+                g.setClip(clip);
             }
+        }
+    }
+    private static void drawSaveCaption(Graphics2D g,String caption,int x,int baseline,int width){
+        FontMetrics metrics=g.getFontMetrics();
+        for(int row=0,start=0;row<2&&start<caption.length();row++){
+            int end=start;
+            while(end<caption.length()){
+                int next=caption.offsetByCodePoints(end,1);
+                if(metrics.stringWidth(caption.substring(start,next))>width)break;
+                end=next;
+            }
+            if(row==1&&end<caption.length()){
+                while(end>start&&metrics.stringWidth(caption.substring(start,end)+"…")>width)end=caption.offsetByCodePoints(end,-1);
+                g.drawString(caption.substring(start,end)+"…",x,baseline+22);
+                return;
+            }
+            if(end==start)return;
+            g.drawString(caption.substring(start,end),x,baseline+row*22);
+            start=end;
         }
     }
     private void drawGrid(Graphics2D g)throws IOException{
@@ -329,7 +368,15 @@ public final class DesktopDd extends DesktopEngine {
     public void restore(byte[] bytes)throws IOException{cancelPointer();Dc3Host h=Dc3Host.create(resources,codec,true);h.displayCapabilities(displayWidth,displayHeight,displayBits);MesVm m=new MesVm(resources.scripts(),h,"START");m.restore(bytes);h.gallery.recover(h);Dc3State globals=new Dc3State(resources.profile.id,true);globals.restoreSettings(host.state.settingsSnapshot());globals.mergeGallery(h.state);h.state.restoreSettings(globals.settingsSnapshot());clearTransitionBuffers();host=h;host.settingsLoader=this::reloadSettings;host.captureRenderer=captures;vm=m;host.ui.pressed=-1;savedAutoGeneration=h.autosaveGeneration;textTicket=-1;historyHover=-1;hidden=false;caller=null;scanSaves();persist();}
     private void reloadSettings(Dc3State state)throws IOException{Path p=saveDirectory.resolve("progress.dat");if(!audit&&Files.exists(p))loadProgress(state,Files.readAllBytes(p));else state.restoreSettings(new Dc3State(resources.profile.id,true).settingsSnapshot());}
     private void loadProgress(Dc3State state,byte[] bytes)throws IOException{state.loadPersistent(bytes);}
-    public String saveCaption(){return host.checkpointLabel().isEmpty()?body():codec.apply(host.checkpointLabel());}
+    public String saveCaption(){
+        String label=host.checkpointLabel();
+        if(host instanceof Dc4Host){
+            if(caller!=null)return callerSaveCaption;
+            if(!body().isEmpty())return body();
+            if(label.equalsIgnoreCase("autoloadmes"))return "";
+        }
+        return label.isEmpty()?body():codec.apply(label);
+    }
     public void persist()throws IOException{if(!audit)atomic(saveDirectory.resolve("progress.dat"),host.state.savePersistent());savedProgressRevision=host.state.progressRevision;}
     private void recoverGallerySaves()throws IOException{
         Path marker=saveDirectory.resolve("gallery-recovery-v1.txt");if(Files.exists(marker))return;

@@ -16,6 +16,12 @@ public final class Dc3Camera {
     public boolean isPh(){return ph;}
     /** A system-screen viewport is independent from its captured story camera. */
     public void resetView(){zoom=z0=z1=100;x=y=x0=y0=x1=y1=0;elapsed=duration=0;}
+    public void holdView(Dc3Camera captured){
+        zoom=z0=z1=captured.zoom;
+        x=x0=x1=captured.x;
+        y=y0=y1=captured.y;
+        elapsed=duration=0;
+    }
     public void start(int mode,int percent,int dx,int dy)throws IOException {
         if(mode<0||mode>1||percent<1||percent>10000)throw new IOException("Unsupported camera mode/range");
         int limitX=ph?639:512,limitY=ph?359:288;

@@ -28,25 +28,31 @@ public final class RuntimeActivity extends Activity {
     private final long[] requestedResume=new long[6];private final File[] audioFiles=new File[6];
     private int movieGeneration=-1;private volatile int movieToken;private volatile NativeMovie movie;private android.widget.VideoView platformMovie;private Dialog movieDialog;private volatile File movieFile;
     private String tree;private boolean resume;private boolean audit,rangeReplay;
+    boolean bundled;volatile boolean toolsPaused;private BundledGameTools bundledTools;
     NativeMovie activeMovie(){return movie;}
     // Sample animation time at vsync. Keep one worker frame in flight so a slow
     // draw never builds an input-delaying queue; a busy frame waits for the next vsync.
-    private final Choreographer.FrameCallback frame=new Choreographer.FrameCallback(){public void doFrame(long frameTimeNanos){if(!active||closed||failed)return;if(!busy&&engine!=null){busy=true;worker.execute(()->{try{
+    private final Choreographer.FrameCallback frame=new Choreographer.FrameCallback(){public void doFrame(long frameTimeNanos){if(!active||closed||failed)return;if(!busy&&engine!=null&&!toolsPaused){busy=true;worker.execute(()->{try{
         updatePositions();long now=frameTimeNanos/1000000;engine.tick(Math.min(100,Math.max(0,now-lastTick)));lastTick=now;syncMedia();
         if(engine.exitRequested()){engine.persist();main.post(()->finish());return;}
         if(movieFile==null){BufferedImage image=engine.render();main.post(()->{if(closed){image.flush();return;}stage.present(image);});}
     }catch(Throwable e){fail(e);}finally{main.post(()->busy=false);}});}Choreographer.getInstance().postFrameCallback(this);}};
-    @Override public void onCreate(Bundle saved){super.onCreate(saved);getWindow().addFlags(128|1024);getWindow().getDecorView().setSystemUiVisibility(5894);stage=new Stage();setContentView(stage);
+    @Override public void onCreate(Bundle saved){super.onCreate(saved);getWindow().addFlags(128|1024);getWindow().getDecorView().setSystemUiVisibility(5894);stage=new Stage();
+        try{Bundle metadata=getPackageManager().getApplicationInfo(getPackageName(),128).metaData;bundled=metadata!=null&&metadata.getBoolean("circus.bundled_game",false);}catch(Exception e){fail(e);return;}
+        if(bundled){bundledTools=new BundledGameTools(this);setContentView(bundledTools.layout(stage));getIntent().putExtra("executable","DC4PHDL.exe").putExtra("encoding","auto").putExtra("configuration","");}else setContentView(stage);
         tree=getIntent().getStringExtra("tree");resume=saved!=null&&saved.getBoolean("resume");audit=getIntent().getBooleanExtra("audit",false)&&(getApplicationInfo().flags&2)!=0;
+        if(bundled)tree="bundled:dc4ph-cn";
         String rangePack=getIntent().getStringExtra("range_pack");rangeReplay=audit&&rangePack!=null;
         if(tree==null&&!rangeReplay){fail(new IOException("请选择包含 AdvData 或 DC3_Data 的游戏目录"));return;}
         worker.execute(()->{try{
             System.setProperty("dc.saveRoot",new File(getFilesDir(),audit?"android-011-audit-saves":"shared-saves").getAbsolutePath());
-            GameResources.Storage storage;if(rangeReplay){File pack=new File(getFilesDir(),rangePack).getCanonicalFile();if(!pack.toPath().startsWith(getFilesDir().getCanonicalFile().toPath()))throw new IOException("Invalid audit pack path");storage=RangeStorage.replay(pack.toPath());}else storage=new DocumentTree(getContentResolver(),Uri.parse(tree));
+            clearAbandonedMedia();
+            GameResources.Storage storage;if(rangeReplay){File pack=new File(getFilesDir(),rangePack).getCanonicalFile();if(!pack.toPath().startsWith(getFilesDir().getCanonicalFile().toPath()))throw new IOException("Invalid audit pack path");storage=RangeStorage.replay(pack.toPath());}else storage=bundled?new BundledGameStorage(getAssets()):new DocumentTree(getContentResolver(),Uri.parse(tree));
             resources=new GameResources(storage,getIntent().getStringExtra("executable"));
             if(UnityCircusResources.candidate(resources))engine=new DesktopUnity(new UnityCircusResources(resources),audit);
             else {
             Profile profile=storage instanceof DocumentTree?GameVersionCache.detect((DocumentTree)storage,resources,getCacheDir()):GameVersion.detect(resources).profile();
+            if(bundled&&!profile.id.equals("dc4ph-abb6"))throw new IOException("Bundled game version mismatch");
             if(!Dc3Host.supports(profile)&&!profile.id.equals("dc2dm-9d72")&&!PcHost.supports(profile))throw new IOException("此版本尚未验证："+profile.id);
             CircusResources data=new CircusResources(resources,profile);TextCodec codec=GameText.select(resources,profile,getIntent().getStringExtra("encoding"),getIntent().getStringExtra("configuration"));ExecutableData.validate(data,codec);
             engine=Dc3Host.supports(profile)?new DesktopDd(data,codec,audit):new DesktopLegacy(data,codec,audit);
@@ -57,6 +63,8 @@ public final class RuntimeActivity extends Activity {
             initializedNanos=System.nanoTime();lastTick=SystemClock.uptimeMillis();main.post(()->{stage.setContentDescription("原版游戏画面，点击推进，双指点按或返回键打开菜单");wake();});
         }catch(Throwable e){fail(e);}});
     }
+    private void clearAbandonedMedia()throws IOException{File root=getCacheDir().getCanonicalFile();File[] files=root.listFiles();if(files==null)return;for(File f:files)if(f.isFile()&&f.getCanonicalFile().getParentFile().equals(root)&&(f.getName().matches("circus-[0-5]-.+\\.audio")||f.getName().matches("circus-movie-.+\\.(mpg|mp4)")))Files.deleteIfExists(f.toPath());}
+    @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);if(bundledTools!=null)bundledTools.result(request,result,data);}
     private void migratePreviousAndroid()throws IOException {
         String key=engine.resources.profileId,oldKey=key.equals("dc3dd-a5a8")?"dc3dd":key.equals("dc2dm-9d72")?"dc2dm":key;
         GameSaves old=new GameSaves(this,tree,oldKey);Path marker=engine.saveDirectory.resolve("android-cas-migrated");if(Files.exists(marker))return;
@@ -93,16 +101,16 @@ public final class RuntimeActivity extends Activity {
         try(FileOutputStream out=new FileOutputStream(file)){engine.resources.writeAudio(resource,out);}
         catch(IOException|RuntimeException e){file.delete();audioFiles[ch]=null;throw e;}
         MediaPlayer player=new MediaPlayer();players[ch]=player;player.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());player.setDataSource(file.getAbsolutePath());player.setLooping(loop);
-        player.setOnPreparedListener(p->submit(()->{if(players[ch]!=p)return;file.delete();audioFiles[ch]=null;prepared[ch]=true;try{syncMedia();if(active&&players[ch]==p){p.start();audioStarted++;}}catch(Exception e){fail(e);}}));
+        player.setOnPreparedListener(p->submit(()->{if(players[ch]!=p)return;file.delete();audioFiles[ch]=null;prepared[ch]=true;try{syncMedia();if(active&&!toolsPaused&&players[ch]==p){p.start();audioStarted++;}}catch(Exception e){fail(e);}}));
         player.setOnCompletionListener(p->submit(()->{if(players[ch]==p){engine.audioCompleted(ch,serial);stopAudio(ch);}}));
         player.setOnErrorListener((p,what,extra)->{submit(()->{if(players[ch]==p)fail(new IOException("音频播放失败："+resource+" ("+what+","+extra+")"));});return true;});player.prepareAsync();
     }
     private void startMovie(String reference,long ticket)throws IOException {
-        final int token=++movieToken;boolean platform=reference.toLowerCase(Locale.ROOT).endsWith(".mp4");File file=File.createTempFile("circus-movie-",platform?".mp4":".mpg",getCacheDir());movieFile=file;try(FileOutputStream out=new FileOutputStream(file)){engine.resources.files.copy(reference,out,1024L*1024*1024);}
+        final int token=++movieToken;boolean platform=reference.toLowerCase(Locale.ROOT).endsWith(".mp4");if(!platform&&bundled){Archive.Source source=engine.resources.files.source(reference);if(source.size()>=12){byte[] head=source.read(0,12);platform=head[4]=='f'&&head[5]=='t'&&head[6]=='y'&&head[7]=='p';}}File file=File.createTempFile("circus-movie-",platform?".mp4":".mpg",getCacheDir());movieFile=file;try(FileOutputStream out=new FileOutputStream(file)){engine.resources.files.copy(reference,out,1024L*1024*1024);}
         if(platform){main.post(()->startPlatformMovie(file,token,ticket));return;}
         main.post(()->{if(closed||token!=movieToken){file.delete();return;}NativeMovie video=new NativeMovie(this);movie=video;movieDialog=new Dialog(this,android.R.style.Theme_Black_NoTitleBar_Fullscreen);movieDialog.setContentView(video);movieDialog.setCancelable(false);movieDialog.show();movieDialog.getWindow().getDecorView().setSystemUiVisibility(5894);
             video.setOnTouchListener((v,event)->{if(event.getActionMasked()==MotionEvent.ACTION_UP)finishMovie(token,ticket);return true;});movieDialog.setOnKeyListener((d,key,event)->{if(key!=KeyEvent.KEYCODE_BACK)return false;if(event.getAction()==KeyEvent.ACTION_UP)finishMovie(token,ticket);return true;});
-            if(!active)video.pauseMovie();video.play(file,new NativeMovie.Listener(){public void finished(){finishMovie(token,ticket);}public void failed(Exception e){fail(e);}});
+            if(!active||toolsPaused)video.pauseMovie();video.play(file,new NativeMovie.Listener(){public void finished(){finishMovie(token,ticket);}public void failed(Exception e){fail(e);}});
         });
     }
     /** Unity editions ship H.264/AAC MP4; Android owns both decoders and their clock. */
@@ -112,7 +120,7 @@ public final class RuntimeActivity extends Activity {
         android.widget.FrameLayout box=new android.widget.FrameLayout(this);box.setBackgroundColor(Color.BLACK);
         box.addView(video,new android.widget.FrameLayout.LayoutParams(-1,-1,Gravity.CENTER));
         movieDialog=new Dialog(this,android.R.style.Theme_Black_NoTitleBar_Fullscreen);movieDialog.setContentView(box);movieDialog.setCancelable(false);movieDialog.show();movieDialog.getWindow().getDecorView().setSystemUiVisibility(5894);
-        video.setOnPreparedListener(p->{if(token==movieToken&&active)video.start();});
+        video.setOnPreparedListener(p->{if(token==movieToken&&active&&!toolsPaused)video.start();});
         video.setOnCompletionListener(p->finishMovie(token,ticket));
         video.setOnErrorListener((p,what,extra)->{if(token==movieToken)fail(new IOException("MP4 视频播放失败 ("+what+","+extra+")"));return true;});
         video.setOnTouchListener((v,event)->{if(event.getActionMasked()==MotionEvent.ACTION_UP)finishMovie(token,ticket);return true;});
@@ -121,8 +129,11 @@ public final class RuntimeActivity extends Activity {
     private void finishMovie(int token,long ticket){if(token!=movieToken)return;closeMovie();input(()->engine.mediaCompleted(ticket));}
     private void closeMovie(){movieToken++;if(movie!=null){movie.close();movie=null;}if(platformMovie!=null){platformMovie.stopPlayback();platformMovie=null;}if(movieDialog!=null){movieDialog.dismiss();movieDialog=null;}if(movieFile!=null){movieFile.delete();movieFile=null;}}
     @Override public void onBackPressed(){if(engine==null||failed){super.onBackPressed();return;}input(()->engine.click(0,0,true));}
-    @Override protected void onResume(){super.onResume();active=true;getWindow().getDecorView().setSystemUiVisibility(5894);submit(()->{for(int ch=0;ch<6;ch++)if(players[ch]!=null&&prepared[ch])players[ch].start();});if(movie!=null)movie.resumeMovie();if(platformMovie!=null)platformMovie.start();wake();}
-    @Override protected void onPause(){active=false;if(stage!=null)stage.cancelGesture();Choreographer.getInstance().removeFrameCallback(frame);if(movie!=null)movie.pauseMovie();if(platformMovie!=null)platformMovie.pause();submit(()->{try{if(engine!=null&&!failed){engine.cancelPointer();updatePositions();if(!audit){engine.persist();engine.save(engine.saveDirectory.resolve("mobile-resume.sav"));}}}catch(Exception e){fail(e);}finally{for(int ch=0;ch<6;ch++)if(players[ch]!=null&&prepared[ch])players[ch].pause();}});super.onPause();}
+    @Override protected void onResume(){super.onResume();active=true;getWindow().getDecorView().setSystemUiVisibility(5894);submit(()->{if(!toolsPaused)for(int ch=0;ch<6;ch++)if(players[ch]!=null&&prepared[ch])players[ch].start();});if(!toolsPaused&&movie!=null)movie.resumeMovie();if(!toolsPaused&&platformMovie!=null)platformMovie.start();wake();}
+    void pauseTools(){toolsPaused=true;main.post(()->{if(movie!=null)movie.pauseMovie();if(platformMovie!=null)platformMovie.pause();});submit(()->{if(engine!=null)engine.cancelPointer();for(int ch=0;ch<6;ch++)if(players[ch]!=null&&prepared[ch]&&players[ch].isPlaying())players[ch].pause();});}
+    void resumeTools(){toolsPaused=false;main.post(()->{if(active&&!toolsPaused){if(movie!=null)movie.resumeMovie();if(platformMovie!=null)platformMovie.start();}});submit(()->{if(active)for(int ch=0;ch<6;ch++)if(players[ch]!=null&&prepared[ch])players[ch].start();lastTick=SystemClock.uptimeMillis();});wake();}
+    void restartAfterProgress()throws IOException{DesktopEngine prior=engine;CountDownLatch done=new CountDownLatch(1);final Throwable[] mediaFailure=new Throwable[1];main.post(()->{try{closeMovie();}catch(Throwable failure){mediaFailure[0]=failure;}finally{done.countDown();}});try{if(!done.await(10,TimeUnit.SECONDS))throw new IOException("关闭旧影片超时");}catch(InterruptedException e){Thread.currentThread().interrupt();throw new IOException(e);}if(mediaFailure[0]!=null)throw new IOException("关闭旧影片失败",mediaFailure[0]);for(int ch=0;ch<6;ch++)stopAudio(ch);engine=new DesktopDd(prior.resources,prior.codec,audit);android.util.DisplayMetrics metrics=new android.util.DisplayMetrics();getWindowManager().getDefaultDisplay().getRealMetrics(metrics);((DesktopDd)engine).displayCapabilities(Math.max(metrics.widthPixels,metrics.heightPixels),Math.min(metrics.widthPixels,metrics.heightPixels),32);seenVm=null;Arrays.fill(heard,-1);Arrays.fill(seekGeneration,-1);Arrays.fill(requestedResume,0);movieGeneration=-1;lastTick=SystemClock.uptimeMillis();}
+    @Override protected void onPause(){active=false;if(stage!=null)stage.cancelGesture();Choreographer.getInstance().removeFrameCallback(frame);if(movie!=null)movie.pauseMovie();if(platformMovie!=null)platformMovie.pause();submit(()->{try{if(engine!=null&&!failed){engine.cancelPointer();updatePositions();if(!audit){engine.persist();engine.save(engine.saveDirectory.resolve("mobile-resume.sav"));}}}catch(Exception e){fail(e);}finally{for(int ch=0;ch<6;ch++)if(players[ch]!=null&&prepared[ch]&&players[ch].isPlaying())players[ch].pause();}});super.onPause();}
     @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);out.putBoolean("resume",true);}
     @Override protected void onDestroy(){closed=true;Choreographer.getInstance().removeFrameCallback(frame);closeMovie();worker.execute(()->{for(int ch=0;ch<6;ch++)stopAudio(ch);});worker.shutdown();stage.release();super.onDestroy();}
     private static int modalKeyCode(int code){

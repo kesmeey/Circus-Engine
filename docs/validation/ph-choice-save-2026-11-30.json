@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "profile": "dc4ph-abb6",
+  "problem": "PH original system menu entry was restricted to textWaiting and silently ignored WAIT_CHOICE.",
+  "change": "Only PH may suspend a real pending choice and open original ADVMENU/Save/Load. The full caller snapshot is retained before hiding the choice presentation; return/load restores its original WAIT_CHOICE.",
+  "portable_save_wire_format_changed": false,
+  "user_input": "Android back or two-finger tap opens the original system menu at a pending choice; select SAVE. No candidate must be selected before saving.",
+  "self_authored_regression": {
+    "class": "Dc4ChoiceTests",
+    "new_checks": 2,
+    "total_class_checks": 10,
+    "scope": "System presentation hides pending choices without destroying captions or committing selection index; prior two-label file restore checks remain."
+  },
+  "final_original_data_workflow": {
+    "checks": 141,
+    "story_waits_before_first_choice": 2354,
+    "site": {
+      "script": "DC4_KYO20190208C1_M0",
+      "file_pc": 8749,
+      "status": "WAIT_CHOICE",
+      "candidates": 3,
+      "selected99_245": -1
+    },
+    "cancelled_original_menu": "Original labels, mapped caption hashes, script/PC, ordinary variables and selected-index unchanged; every pixel equal.",
+    "original_Save_Load": "Original ADVMENU save -> first original user slot -> confirmation -> LOAD -> same slot -> confirmation. Complete original pending choice and exact pixels restored.",
+    "original_slot": {
+      "filename": "slot-3.sav",
+      "bytes": 629176,
+      "sha256": "7a4437e2d2305765bb785ba0e5d94d7fa5cd5a49fe3c3f7b1f7ddc7f19afc6d9"
+    },
+    "cold_restore": "New production engine instance reads the original portable slot file and restores pending choices and every pixel.",
+    "branches": [
+      {
+        "choice_index": 0,
+        "stable_story_waits_compared": 12,
+        "continuation_sha256": "90d4c4d88e08589f0620d8d1cfe617731988f4e0b543b5219908e6eed1120865",
+        "pass": true
+      },
+      {
+        "choice_index": 1,
+        "stable_story_waits_compared": 12,
+        "continuation_sha256": "c0ad561ec318df8efb2131581f0029d32f3f937ce19ce1fe2eab1e47eb63f557",
+        "pass": true
+      },
+      {
+        "choice_index": 2,
+        "stable_story_waits_compared": 12,
+        "continuation_sha256": "49eb86c211325c43b99bf8e98bb02949b54cdb7c24a5e24e0420cdd543ae8a6b",
+        "pass": true
+      }
+    ],
+    "pixel_sha256": "9e1307bba43b2dd9f640176379b2b23bfff1d242c2b294c3e2cdd579e34c09cf",
+    "codec_fingerprint": "b293c82a9b1c507f99ec11d07ff99c3f631c86f8d30ad77f1b02d405b2978b5e",
+    "missing_images": [],
+    "command": [
+      "D:\\gal\\circus-runtime\\build\\toolchain\\jdk-21.0.9+10\\bin\\java.exe",
+      "-Djava.awt.headless=true",
+      "-Dfile.encoding=UTF-8",
+      "-Xmx256m",
+      "-cp",
+      "G:\\circus-runtime-work\\ph-standalone-20261130\\core-final-v1\\desktop-tests\\classes",
+      "org.circus.core.DesktopPhChoiceSaveAudit",
+      "D:\\gal\\D.C.4 Plus Harmony\\D.C.4 Plus Harmony\\DC4PHDL",
+      "G:\\circus-runtime-work\\ph-standalone-20261130\\choice-save\\final-v1"
+    ],
+    "classes": "G:\\circus-runtime-work\\ph-standalone-20261130\\core-final-v1\\desktop-tests\\classes",
+    "overlays": [],
+    "manifest_sha256": "ffa653e47dff0931e140fbc273b2745185e449a62a919d6461adfb678a961030",
+    "report_sha256": "78bc7c18ced6dc91979b09b84641b72aa9d9e91e221c0e515d29c8f5dd4e6042",
+    "run_receipt": "G:\\circus-runtime-work\\ph-standalone-20261130\\choice-save\\final-v1\\receipt.json",
+    "run_receipt_sha256": "3335a170f4920759499dac77210373c37d7d55bfca46dc6612eb9ad474b75963",
+    "stdout_sha256": "09120447edf7dd74937b65c4c06f5c0bb132d702ff973852db89d0d32d783878"
+  },
+  "source_sha256": {
+    "runtime/core/src/org/circus/core/Dc3Host.java": "e3f5efe92fa4338553d454239aa483c9821503b8aa8ddc9e90f35a98af31d30d",
+    "runtime/desktop/src/org/circus/core/DesktopDd.java": "5b9ceca54cf8d6392c0c37cd9efdb13714388790245c96924b7eecf40d5e049d",
+    "runtime/tests/org/circus/core/Dc4ChoiceTests.java": "d831ae7ae755de69666b1822164999ff679a90c26023c575344adfb5a07a0302",
+    "runtime/desktop/src/org/circus/core/DesktopPhChoiceSaveAudit.java": "9b20da6624ed1d1296a7b340e71c1ac00e11ea214338817fade3341c15fc7a9e"
+  },
+  "source_changes_during_run": [],
+  "original_inputs": {
+    "DC4PHDL.exe": {
+      "bytes": 995328,
+      "sha256": "178ee9a5e34356b11942213e2e32a34afe4933c90d563bf5a3d6402250f54ab7"
+    },
+    "lanlan.ttf": {
+      "bytes": 9764476,
+      "sha256": "b0b9da0ea65937f801880819198ff62f6af1dffe04851416999fb37a91b8a171"
+    },
+    "Advdata/MES/dc4_kyo20190204a1.mes": {
+      "bytes": 5963,
+      "sha256": "8ec3b4694719fba16a8bf08a43e5aede24a0e041cd788db911ddad554f054e51"
+    },
+    "Advdata/SAVEDATA/system.dat": {
+      "bytes": 21368,
+      "sha256": "d2c167152a091a33de3b2b5df74482f9ec5cfeff6768d0f1533533f21d671306"
+    }
+  },
+  "original_input_hashes_unchanged": true,
+  "original_game_or_save_written": false,
+  "original_EXE_executed": false,
+  "boundaries": [
+    "Original source files are read-only; all portable saves/screenshots/cache live outside the original game directory.",
+    "One real three-candidate first choice is tested across all candidates and twelve subsequent stable story waits each; not every later choice.",
+    "Desktop production rendering and shared input/serialization are exercised; separate standalone APK validation covers Android presentation and touch.",
+    "Time and media completion callbacks are controlled; no actual hearing, native Windows execution or native Windows story-slot conversion claim.",
+    "Historical overlay diagnosis and its initial incorrect one-slot-directory assertion are retained privately; this final evidence uses complete production classes and exact selected grid-slot validation."
+  ]
+}

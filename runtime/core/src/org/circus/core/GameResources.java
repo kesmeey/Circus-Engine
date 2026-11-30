@@ -10,6 +10,11 @@ public final class GameResources {
         byte[] read(String path,int limit)throws IOException;
         Archive.Source source(String path)throws IOException;
     }
+    /** Optional platform decoder for explicitly indexed packaged image replacements.
+     * Return null when the resource retains its original CRX representation. */
+    public interface ImageStorage extends Storage {
+        Crx.Image decodedImage(String path)throws IOException;
+    }
     private final Storage storage;
     private final Map<String,String> paths=new HashMap<>();
     /** Empty: legacy automatic discovery; @none: data-only; otherwise an exact user choice. */
@@ -69,7 +74,11 @@ public final class GameResources {
     public byte[] entry(String path,byte[] name)throws IOException {
         Archive archive=archive(path);return archive.read(archive.find(name));
     }
-    public Crx.Image image(String path)throws IOException{return Crx.plain(read(path,128*1024*1024));}
+    public Crx.Image image(String path)throws IOException{
+        String actual=resolve(path);
+        if(storage instanceof ImageStorage){Crx.Image image=((ImageStorage)storage).decodedImage(actual);if(image!=null)return image;}
+        return Crx.plain(storage.read(actual,128*1024*1024));
+    }
     public Crx.Image image(String path,byte[] name)throws IOException {
         Archive archive=archive(path);
         return imageAtOffset(path,archive.find(name).offset);

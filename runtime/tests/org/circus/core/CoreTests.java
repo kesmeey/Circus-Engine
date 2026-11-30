@@ -394,6 +394,7 @@ public final class CoreTests {
         assertions+=Dc4ProgressTests.run();
         assertions+=CdcdHostTests.run()+Cdcd2Tests.run()+Cdcd2MusicTests.run()+CdcdProgressTests.run()+CdcdTextTests.run();
         assertions+=PhChineseTextTests.run();
+        assertions+=BundledStorageTests.run();
         assertions+=ResourceSelectionTest.run();
         assertions+=DdGalleryTests.run();
         assertions+=CircusScrVmTests.run();

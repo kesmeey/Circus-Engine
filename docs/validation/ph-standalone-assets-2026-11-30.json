@@ -1,0 +1,174 @@
+{
+  "schema": "circus-runtime-ph-standalone-assets-validation-1",
+  "date": "2026-11-30",
+  "scope": "Offline preparation of the provided PH Chinese game for a standalone APK. This receipt validates conversion policy, payload identities and measured sizes; it does not claim installed-APK launch, storage growth, rendering or device playback.",
+  "user_authorized_lossy_compression": true,
+  "input": {
+    "runtime_files": 2254,
+    "runtime_bytes": 5365873646,
+    "selection": "Advdata runtime files plus the selected EXE, lanlan.ttf and uif_config.json; .DAV metadata, user SAVEDATA, backups, DirectX installers and manuals excluded.",
+    "EXE_executed": false
+  },
+  "prepared": {
+    "runtime_files": 2254,
+    "runtime_asset_bytes": 3141978481,
+    "saved_bytes": 2223895165,
+    "unchanged_files_referenced_in_place": 1177,
+    "converted_backgrounds": 1071,
+    "converted_movies": 6,
+    "unchanged_game_tree_copied_to_build_output": false,
+    "bytes_are_asset_payloads_not_APK_size": true
+  },
+  "backgrounds": {
+    "directory": "Advdata/GRP/BG",
+    "inspected": 1109,
+    "original_bytes": 2403881475,
+    "prepared_bytes": 475731698,
+    "saved_bytes": 1928149777,
+    "converted": 1071,
+    "encoding": "JPEG",
+    "quality": 0.9,
+    "dimension_scaling": false,
+    "position_and_original_width_height_bpp_retained": true,
+    "admission": "Decode original CRX; admit only24/32-bit images with every alpha255 and no exact RGB FF00FF. Encode at original width/height; decode JPEG again, require unchanged dimensions, opaque pixels and no exact FF00FF. Keep original if any test fails or JPEG is not smaller.",
+    "decoded_source_errors": 0,
+    "JPEG_redecode_geometry_alpha_colorkey_checks_passed": 1071,
+    "preserved_original": {
+      "alpha_or_colorkey": 37,
+      "JPEG_no_size_saving": 1,
+      "total": 38
+    },
+    "sampled_RGB_MSE": {
+      "pixel_grid_step": 4,
+      "minimum": 0.79559670781893,
+      "median": 8.80318148148148,
+      "maximum": 69.23167407407408,
+      "scope": "Every fourth source/redecoded-JPEG pixel in both axes; not a full-image or perceptual-equality assertion."
+    }
+  },
+  "movies": {
+    "converted": 6,
+    "original_bytes": 504823832,
+    "prepared_bytes": 209078444,
+    "saved_bytes": 295745388,
+    "logical_names": "Original .mpg resource names retained by the runtime index; actual payloads are MP4.",
+    "video": "libx264, Main profile, level3.1, CRF20, fast preset, yuv420p",
+    "audio": "AAC LC target160000bit/s, original48000Hz stereo layout",
+    "width": 1280,
+    "height": 720,
+    "dimension_scaling": false,
+    "explicit_frame_rate_conversion_filter": false,
+    "frame_timestamp_mode": "passthrough",
+    "reported_duration_tolerance_seconds": 0.2,
+    "reported_fps_tolerance": 0.15,
+    "maximum_observed_duration_delta_seconds": 0.05,
+    "maximum_observed_reported_fps_delta": 0.0,
+    "standard_seekable_faststart_MP4_moov_before_mdat_checked": 6,
+    "files": [
+      {
+        "logical_path": "Advdata/MOVIE/dc4_mv001.mpg",
+        "source_bytes": 31264772,
+        "payload_bytes": 22374610,
+        "source_sha256": "470ec585bf8fc58ff7f75e17f96ef328916303d05daa82fed2cd20fc7ffad77a",
+        "payload_sha256": "5f601be7f21aa0d8c0ef593a855dfbb00918311bb653667635e2139ac0fb738b",
+        "source_duration_seconds": 27.0,
+        "payload_duration_seconds": 27.05,
+        "source_reported_fps": 29.97,
+        "payload_reported_fps": 29.97,
+        "encoded_frames": 810
+      },
+      {
+        "logical_path": "Advdata/MOVIE/DC4_OP1.mpg",
+        "source_bytes": 134238212,
+        "payload_bytes": 59645658,
+        "source_sha256": "86cfe8c8ab649c7b6ae6fb762b0b898bb6332696ad9a0820f598addbb08d82ab",
+        "payload_sha256": "9ce2a47ee8ebf4d25a27b33a0772ea2da18179a631a207d323f802758ef31b2a",
+        "source_duration_seconds": 98.01,
+        "payload_duration_seconds": 98.04,
+        "source_reported_fps": 29.97,
+        "payload_reported_fps": 29.97,
+        "encoded_frames": 2938
+      },
+      {
+        "logical_path": "Advdata/MOVIE/DC4_OP2.mpg",
+        "source_bytes": 148518916,
+        "payload_bytes": 65213002,
+        "source_sha256": "3010161fcb3af5606874419399843b942accbd951940d24d838b4a35cc1915e3",
+        "payload_sha256": "61745cfddb0ef72f6865e688b37eb22ade7c007c26a07c7723b7b03f389b7db0",
+        "source_duration_seconds": 108.02,
+        "payload_duration_seconds": 108.05,
+        "source_reported_fps": 29.97,
+        "payload_reported_fps": 29.97,
+        "encoded_frames": 3238
+      },
+      {
+        "logical_path": "Advdata/MOVIE/DC4_OP3.mpg",
+        "source_bytes": 149966852,
+        "payload_bytes": 51188130,
+        "source_sha256": "23b0ed6f033aba541f76461fcebfb28afae39550abb5dd4fa5cce549636fab3f",
+        "payload_sha256": "e9908c772bbbd467751041baab81218af68e13b1da3e0c68f54ae7f930efe03f",
+        "source_duration_seconds": 110.72,
+        "payload_duration_seconds": 110.74,
+        "source_reported_fps": 30.0,
+        "payload_reported_fps": 30.0,
+        "encoded_frames": 3322
+      },
+      {
+        "logical_path": "Advdata/MOVIE/KotoRI_uta01.mpg",
+        "source_bytes": 24442884,
+        "payload_bytes": 5102490,
+        "source_sha256": "d840b7fdfc12c713917f9a3b258b344e0dc61b0f3f5f22dae5790feb22d14207",
+        "payload_sha256": "1830f148daf4475e5e1bfa4cd88a5e1374a620a1d42365f83d16c10df61cdf24",
+        "source_duration_seconds": 22.71,
+        "payload_duration_seconds": 22.73,
+        "source_reported_fps": 29.97,
+        "payload_reported_fps": 29.97,
+        "encoded_frames": 681
+      },
+      {
+        "logical_path": "Advdata/MOVIE/KotoRI_uta02.mpg",
+        "source_bytes": 16392196,
+        "payload_bytes": 5554554,
+        "source_sha256": "bbc4c7a4bcbcce7e663aafecb031238f352dacb8359a15cd1dc6d106be8bc871",
+        "payload_sha256": "518c6afa4d69dea254713c9e4d53471641ac7aacdb2dea2b8ee2c7beb2c8a4b1",
+        "source_duration_seconds": 13.98,
+        "payload_duration_seconds": 14.02,
+        "source_reported_fps": 30.0,
+        "payload_reported_fps": 30.0,
+        "encoded_frames": 420
+      }
+    ],
+    "temporary_storage": "One seekable MP4 at a time in the selected C-drive tool temporary directory; cleaned after copying to permanent G-drive outputs.",
+    "temporary_movies_retained": false
+  },
+  "untouched_payloads": {
+    "VOICE_DAT_bytes": 1315346432,
+    "VOICE_DAT_transcoded": false,
+    "native_scripts_changed": false,
+    "character_CRM_PCK_assets_changed": false,
+    "UI_effect_mask_face_assets_changed": false,
+    "standalone_music_and_SE_changed": false,
+    "localization_font_or_full_character_table_embedded_in_receipt": false
+  },
+  "tool_source_sha256": {
+    "runtime/desktop/src/org/circus/core/PhAssetTranscodeAudit.java": "59461257dc22401f714b9f92a905a937386d266f46f8944aac5ac79e876abe26",
+    "tools/prepare_ph_assets.py": "f82fa5a831c3344c31038a6c52dcbe6ff3caa8c6cc79cb971f81a6399fdbb7aa"
+  },
+  "ffmpeg_sha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+  "private_evidence_sha256": {
+    "assets-v1/bg-transcodes.json": "7df090b082b6b6b6b04b2db33b278055feea869748756c3ea6134ff3d1de1afe",
+    "movies-v1/movie-transcodes.json": "955252b8aa140c6b263e3090da70b5d5bb01fe1ee2a6688e09064712e3c025b7",
+    "movies-v1/build-manifest.json": "305c6da47ffe10496f0b81f3a9c27dae243ff915ca30a781adada4296e793ad9",
+    "movies-v1/index.json": "388a327ef354a6032b51a988130b7959925d1ef8fb77e6fc85dac40030314c17"
+  },
+  "preparation_manifest_sha256": "305c6da47ffe10496f0b81f3a9c27dae243ff915ca30a781adada4296e793ad9",
+  "preparation_index_scope": "This is the pre-packager index; the APK packager may assign different physical asset names. Final APK entry hashes/index and device behavior belong to separate packaging/platform receipts.",
+  "original_game_or_save_written": false,
+  "Android_device_operated_by_preparation": false,
+  "boundaries": [
+    "JPEG and H264/AAC are lossy. Unchanged geometry does not imply original pixels, chroma or original compressed audio.",
+    "Movie duration and reported mean-fps checks do not independently prove every original frame timestamp or audible A/V synchronization.",
+    "All validation here is offline; runtime JPEG conversion, actual Android video decoding, game launch and application-data size must be checked separately.",
+    "No original game resources, JPEG, MP4, font, full character mapping or complete per-resource build manifest are included in this public receipt."
+  ]
+}

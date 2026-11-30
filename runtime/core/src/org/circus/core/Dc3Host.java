@@ -16,7 +16,7 @@ public class Dc3Host implements MesVm.ContextHost,MesVm.ChoiceHost,MesVm.TitleHo
     public void displayCapabilities(int width,int height,int bits){ppDisplayCapable=width>=1024&&height>=576&&bits>=9;}
     public UiCapture uiCapture;public UiCapture.Renderer captureRenderer;
     public Dc3Scene.Frame systemScene;
-    public void enterSystem(){if(isPp()){ppPendingVoice=false;pendingAudio[5]=null;if(ppMusic!=null)ppMusic.setRestoreTrack(musicId);}systemScene=scene.capture();dialogue.suspend();wasDialogue=false;remaining=0;audioWaitMask=0;ui.clear();movie="";audio[5]="";audioActive[5]=false;audioGeneration[5]++;}
+    public void enterSystem(){if(isPp()){ppPendingVoice=false;pendingAudio[5]=null;if(ppMusic!=null)ppMusic.setRestoreTrack(musicId);}systemScene=scene.capture();dialogue.suspend();choiceVisible=false;wasDialogue=false;remaining=0;audioWaitMask=0;ui.clear();movie="";audio[5]="";audioActive[5]=false;audioGeneration[5]++;}
     public final Dc3Ui ui=new Dc3Ui();public final boolean originalSystem;
     private byte[] settingsBackup;private boolean settingsEditing;
     private byte[] automaticMenuAction;public final ScriptList list=new ScriptList();public final Dc3Music musicRoom=new Dc3Music();private String musicEndAction="";private long musicPollElapsed;

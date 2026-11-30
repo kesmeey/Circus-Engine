@@ -16,6 +16,18 @@ public final class Crx {
         public int[] argb(boolean colorKey){int[] out=new int[width*height];for(int y=0;y<height;y++)for(int x=0;x<width;x++){int p=y*stride+x*(bpp/8);int c=bpp==8?palette[pixels[p]&255]:((bpp==32?pixels[p+3]&255:255)<<24)|((pixels[p+2]&255)<<16)|((pixels[p+1]&255)<<8)|(pixels[p]&255);out[y*width+x]=colorKey&&bpp!=32&&(c&0xffffff)==0xff00ff?0:c;}return out;}
     }
     private Crx(){}
+    /** Rebuild the original pixel layout after a platform decodes a packaged image.
+     * Geometry and depth are explicit; opaque 24-bit input may not lose alpha. */
+    public static Image fromArgb(int x,int y,int width,int height,int bpp,int[] argb)throws IOException{
+        if(x<Short.MIN_VALUE||x>Short.MAX_VALUE||y<Short.MIN_VALUE||y>Short.MAX_VALUE||width<=0||width>65535||height<=0||height>65535||(long)width*height>16777216L||bpp!=24&&bpp!=32||argb==null||argb.length!=(long)width*height)throw new IOException("Invalid packaged image geometry/pixel layout");
+        int bytes=bpp/8,stride=(width*bytes+3)&~3;byte[] pixels=new byte[stride*height];
+        for(int row=0;row<height;row++)for(int col=0;col<width;col++){
+            int c=argb[row*width+col],at=row*stride+col*bytes;
+            if(bpp==24&&(c>>>24)!=255)throw new IOException("Packaged 24-bit image must remain opaque");
+            pixels[at]=(byte)c;pixels[at+1]=(byte)(c>>>8);pixels[at+2]=(byte)(c>>>16);if(bpp==32)pixels[at+3]=(byte)(c>>>24);
+        }
+        return new Image(x,y,width,height,bpp,pixels,null);
+    }
     public static Image decode(byte[] data,Resolver resolver)throws IOException {
         long magic=Binary.u32(data,0);if(magic==0x47585243L)return plain(data);
         if(magic!=0x44585243L||resolver==null)throw new IOException("CRXD requires archive context");

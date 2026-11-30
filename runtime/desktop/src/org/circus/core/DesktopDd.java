@@ -83,7 +83,7 @@ public final class DesktopDd extends DesktopEngine {
         }
         switch(a){case ":auto":auto=!auto;return;case ":rapid":rapid=!rapid;return;case ":close":case ":clear":hidden=true;return;case ":full":fullscreenRequested=!fullscreenRequested;return;case ":qsave":case ":qs":save(slot(1));scanSaves();return;case ":qload":case ":ql":if(Files.exists(slot(1)))restore(slot(1));return;
         case ":menu":case ":option":case ":backlog":case ":save":case ":load":case ":torisetu":
-            if(caller!=null)throw new IOException("Nested system caller");if(!textWaiting())return;
+            if(caller!=null)throw new IOException("Nested system caller");if(!textWaiting()&&!(host instanceof Dc4Host&&host.choosing()))return;
             vm.signalHost(ticket(),MesVm.HostSignal.TEXT_COMPLETE);vm.run(1000);caller=vm.snapshot();beginSystemAudio();host.enterSystem();if(a.equals(":backlog")){host.history.open();Dc3Backlog.build(host.ui,host.history,resources.profile.id);auto=rapid=false;return;}vm.enterSystem(a.equals(":menu")?"ADVMENU":a.equals(":option")?"CONFIG":a.equals(":backlog")?"LOG":a.equals(":torisetu")?"MANUAL":a.substring(1).toUpperCase(Locale.ROOT));auto=rapid=false;return;
         default:throw new IOException("DD original system service pending: "+a);}}
     private int hit(int x,int y){if(host.ui.noticeActive())return host.ui.noticeHit(x,y);for(int n=host.ui.current.buttons.size()-1;n>=0;n--){Dc3Ui.Button b=host.ui.current.buttons.get(n);if(b.contains(x,y)){if(!b.action.isEmpty())return n;for(Dc3Ui.Sprite s:b.sprites)if(s.state==5)return n;}}return -1;}

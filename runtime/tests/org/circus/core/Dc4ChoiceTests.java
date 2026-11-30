@@ -35,6 +35,9 @@ public final class Dc4ChoiceTests {
         check(h.choices().get(0).caption.equals("Left Choice")&&h.choices().get(1).caption.equals("夢"),"Caption payload always receives byte+32 and dollar-to-space decoding");
         check(Profiles.get("dc4ph-abb6").operation(0x6c).equals("native.no_effect"),"Standalone6C stays a native default rather than a fabricated caption handler");
         byte[] save=vm.snapshot();
+        int priorSelection=h.state.read(99,245);h.enterSystem();
+        check(!h.choosing()&&h.choices().size()==2,"System menu suspends the visible choices without selecting or destroying their captions");
+        check(h.state.read(99,245)==priorSelection,"Opening a system menu never commits a choice index");
         for(int index=0;index<2;index++){Dc4Host copy=host();MesVm selected=new MesVm(n->script,copy,"choice-fixture");selected.restore(save);byte[] label=copy.choices().get(index).label();selected.choose(label,index);check(selected.run(100)==MesVm.Status.HALTED&&selected.variables.read(0,0)==index+1,"Restored PH choice resolves its original label and preserves caption ownership");}
         MesScript arbitrary=fixture(0x30);Dc4Host raw=host();MesVm rawVm=new MesVm(n->arbitrary,raw,"choice-fixture");check(rawVm.run(100)==MesVm.Status.WAIT_CHOICE&&raw.choices().get(1).caption.equals("夢"),"PH handler consumes a raw marker even when standalone framing would differ");
         check(Profiles.get("dc4ph-abb6").ownsStringPayload(0x5f)&&Profiles.get("dc4ph-abb6").ownsStringPayload(0x5c),"Both native5C and5F own following raw strings");

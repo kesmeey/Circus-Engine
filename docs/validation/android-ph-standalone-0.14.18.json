@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "package": "org.circus.dc4ph.cn",
+  "version": "0.14.18-ph-standalone-dev",
+  "version_code": 48,
+  "APK": {
+    "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\standalone-final-v2\\DC4PH-cn-standalone-0.14.18.apk",
+    "bytes": 3155645456,
+    "sha256": "24b029a8ef77b262b6af1a5ee03fcad5bf326853487d840bc3202196896e8d88",
+    "certificate_SHA256": "eac9f2b2ac9d83250e1427a580a02d8d3d4f270d51b96ecf3865f86656c7097f",
+    "ABIs": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ]
+  },
+  "installed_device": "emulator-5586",
+  "phone_touched": false,
+  "AVD_reset": false,
+  "scope": "Real normally launched dedicated RuntimeActivity from its installed APK, without external game-tree grant, range pack or audit shortcut; actual Stage ACTION_DOWN/UP and Android back handler. Media/time completion is controlled after the initial normal presentation.",
+  "core": {
+    "whole_source_JVM_assertions": 1150667,
+    "same_installed_APK_ART_assertions": 1150667,
+    "ART_log": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v4\\core-art.log",
+      "sha256": "6765bae87aae0359bf2d8c058f1abb3a7e0da5f2b8aa82a8087b05232b9eb1d0"
+    }
+  },
+  "original_data_activity": {
+    "checks": 106,
+    "natural_original_story_waits": 20,
+    "original_title_actions": [
+      "prologue",
+      "sce_start",
+      "load",
+      "extra",
+      "config",
+      "end"
+    ],
+    "pending_choice": {
+      "script": "DC4_KYO20190208C1_M0",
+      "pc": 8749,
+      "status": "WAIT_CHOICE",
+      "choices": [
+        {
+          "label_hex": "6c6162656c3031",
+          "caption_sha256": "10bdab2b80293e9d1c31b27c9fa61aac92a187c0308a8226046bf07c2c599614"
+        },
+        {
+          "label_hex": "6c6162656c3033",
+          "caption_sha256": "b5a18d43cada029f41ef8c38ef02a0795d57620382c10b44cf031fc641454220"
+        },
+        {
+          "label_hex": "6c6162656c3032",
+          "caption_sha256": "cb5fc440218d87e7a580a3e0afe7739efba1c702af24f2feadba0948a11481a5"
+        }
+      ],
+      "ordinary_sha256": "b346d20275c4a298dd11ec3ab4abcb6d0ebd074748c779322dbba01354e9e682",
+      "selected99_245": -1
+    },
+    "choice_save_load": {
+      "pass": true,
+      "slot": 3,
+      "slot_bytes": 628564,
+      "slot_sha256": "1a5ad2931294b49b09834bbfbb98978918fc01bb3ce7ef0d0ddd9d0c2256732d",
+      "pixel_sha256": "544f450f38fea7f79a8343c9e69ad394e8a07a96e9c1c1f5373f92cf17b13c6a",
+      "native_windows_slot_import": false,
+      "candidate_committed": false
+    },
+    "actual_stage_inputs": [
+      {
+        "action": "sce_start",
+        "game_pointer": [
+          1142,
+          284
+        ],
+        "Stage_pointer": [
+          1142.0,
+          284.0
+        ],
+        "input": "Real Stage.dispatchTouchEvent ACTION_DOWN/UP"
+      },
+      {
+        "action": "return",
+        "game_pointer": [
+          1203,
+          453
+        ],
+        "Stage_pointer": [
+          1203.0,
+          453.0
+        ],
+        "input": "Real Stage.dispatchTouchEvent ACTION_DOWN/UP"
+      },
+      {
+        "action": "save",
+        "game_pointer": [
+          1203,
+          84
+        ],
+        "Stage_pointer": [
+          1203.0,
+          84.0
+        ],
+        "input": "Real Stage.dispatchTouchEvent ACTION_DOWN/UP"
+      },
+      {
+        "action": "@slot:0",
+        "game_pointer": [
+          377,
+          148
+        ],
+        "Stage_pointer": [
+          377.0,
+          148.0
+        ],
+        "input": "Real Stage.dispatchTouchEvent ACTION_DOWN/UP"
+      },
+      {
+        "action": ":y",
+        "game_pointer": [
+          550,
+          382
+        ],
+        "Stage_pointer": [
+          550.0,
+          382.0
+        ],
+        "input": "Real Stage.dispatchTouchEvent ACTION_DOWN/UP"
+      },
+      {
+        "action": "gomenu02",
+        "game_pointer": [
+          886,
+          702
+        ],
+        "Stage_pointer": [
+          886.0,
+          702.0
+        ],
+        "input": "Real Stage.dispatchTouchEvent ACTION_DOWN/UP"
+      },
+      {
+        "action": "@slot:0",
+        "game_pointer": [
+          377,
+          148
+        ],
+        "Stage_pointer": [
+          377.0,
+          148.0
+        ],
+        "input": "Real Stage.dispatchTouchEvent ACTION_DOWN/UP"
+      },
+      {
+        "action": ":y",
+        "game_pointer": [
+          550,
+          382
+        ],
+        "Stage_pointer": [
+          550.0,
+          382.0
+        ],
+        "input": "Real Stage.dispatchTouchEvent ACTION_DOWN/UP"
+      }
+    ],
+    "failures": []
+  },
+  "large_direct_asset_read": {
+    "files": 2254,
+    "indexed_bytes": 3141978481,
+    "late_voice_path": "Advdata/VOICE.DAT",
+    "late_voice_asset": "bundled/data/002250.bin",
+    "relative_tail_offset": 1315342336,
+    "physical_tail_offset": 3144699832,
+    "sample_bytes": 4096,
+    "sample_sha256": "20c39be8639bbb2ad06b4f31f96e1d2a2f107140163d79213a8593af7b616e86",
+    "independent_reference": "AssetFileDescriptor.createInputStream, not custom pread",
+    "extracted": false
+  },
+  "no_full_game_extraction": {
+    "indexed_game_bytes": 3141978481,
+    "stored_asset_files": 2254,
+    "disk_before_launch": {
+      "files_bytes": 629176,
+      "cache_bytes": 0
+    },
+    "disk_after_cold_start_and_story": {
+      "files_bytes": 4773292,
+      "cache_bytes": 0
+    },
+    "disk_after_activity_exit": {
+      "files_bytes": 15155105,
+      "cache_bytes": 0,
+      "limit_bytes": 104857600
+    },
+    "check_scope": "Application files/cache, excluding the installed package itself and the user-retained APK installer. Current media/cache and save/report bytes are included."
+  },
+  "frozen_source": {
+    "inputs": 871,
+    "input_manifest": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-base-final-v2\\input-manifest.json",
+      "sha256": "f1631bd46d7d308ef5cc20232cc51569e4d5fc69ded7564160a0aa12b4ada780"
+    },
+    "build_result": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-base-final-v2\\result.json",
+      "sha256": "8f381c9ccd61e23b70431eb12a4e131c74b8ddbfc8e5a9126d1c2468483ae650"
+    },
+    "live_differences": [],
+    "mirror_differences": [],
+    "during_build_differences": [],
+    "delivery_check": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v4\\delivery-source-check.json",
+      "sha256": "dae72bd2de447a68da7d4ace2aea6ba0b55215d745b527c93958a57fbf12062f"
+    }
+  },
+  "retained_v1_failure": {
+    "report": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v1\\result.json",
+      "sha256": "0196aa02c44bfe3cd5eb6f7cda902d818a6e7e251859231531124cb9d6d36f88"
+    },
+    "checks": 17,
+    "failure": [
+      "standalone launch: java.util.concurrent.ExecutionException: java.io.IOException: RuntimeActivity failure: java.io.IOException: 音频播放失败：se\\0000silent24.pcm (-38,0)"
+    ],
+    "native_log": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v1\\media-logcat.log",
+      "sha256": "feab3d6cdfca28ac114416d7f4627f2d9bb37adcba7c556300dffcaa4550ac2b"
+    },
+    "cause": "pauseTools/onPause called MediaPlayer.pause while prepared but not started (native state8), resulting in error(-38,0).",
+    "production_fix": "Pause only prepared players whose isPlaying() is true; no audio-format or asset replacement.",
+    "only_changed_source_since_v1": [
+      "runtime/android/src/org/circus/runtime/RuntimeActivity.java"
+    ],
+    "asset_index_unchanged": true
+  },
+  "retained_install_space_failures": {
+    "v2_update_report": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v2\\result.json",
+      "sha256": "7d0a915a6cfe6f5094ca5cf284b2528fedd3cc51ec3ba5e210ce158cdb25fe17"
+    },
+    "v2_update_log": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v2\\install.log",
+      "sha256": "39e5ea3503e4a732a35203c7ca7140b9ff3191634b6008cd140f00b734880b95"
+    },
+    "v3_fresh_report": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v3\\result.json",
+      "sha256": "f1fde20bca0e4ac3630bb8af994649c84d36157de28b8c759dece40b9abc7873"
+    },
+    "v3_fresh_log": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v3\\install.log",
+      "sha256": "39e5ea3503e4a732a35203c7ca7140b9ff3191634b6008cd140f00b734880b95"
+    },
+    "cause": "Insufficient emulator temporary installation space. Both failed sessions were already historical/destroyed but their stageDir reclamation was delayed; available space fell by about one APK per failed attempt. No source failure.",
+    "recovery": "Verified tar backup of the newly created unshipped independent test package private data, uninstalled only that package, then diagnosed only the two owned failed sessions. install-abandon returned no access because the sessions were already destroyed. Android asynchronous cleanup restored9,557,828KiB free; v4 then freshly installed exactly the unchanged v2APK successfully. No direct filesystem deletion, generic-package removal or AVD reset.",
+    "private_test_backup": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\standalone-v1-test-backup\\receipt.json",
+      "sha256": "d5d4ca0c460ff57f6cf5fc9fac1b58fe640ec4931ecb1829b0c2b53ce770cb51"
+    },
+    "session_diagnostic": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\install-sessions-diagnostic-v1.log",
+      "sha256": "3bf34c266470475618f18e62770942f94a0faef66289eea2fd57e104b401f2a7"
+    },
+    "final_APK_changed_for_storage_recovery": false
+  },
+  "exact_evidence": {
+    "full_platform_result": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v4\\result.json",
+      "sha256": "10cd40c16ad30f7457122be2789109cecaf303feaa349c637c5bb10741a3545f"
+    },
+    "package_report": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\standalone-final-v2\\package-report.json",
+      "sha256": "fe5b91a9de6f142315065a642467d943780b19ec21b94ef8827d19e3a4cac780"
+    },
+    "checkpoint": {
+      "bytes": 629176,
+      "sha256": "eabe0bdeca6314ae68a80c4bf288a7fca3883d9c90de195f70c1ebe8b65c6064",
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\choice-save\\final-v1\\choice-before.sav"
+    },
+    "captures": {
+      "report.json": {
+        "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v4\\captures\\report.json",
+        "bytes": 3167,
+        "sha256": "753a08de0af970a86c086280abf387440c4249aa4cf458926eb42bee0879c992"
+      },
+      "title.png": {
+        "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v4\\captures\\title.png",
+        "bytes": 1346179,
+        "sha256": "5cd66dce8454be747efaa9fe8a5fd2db8c81f46d891d41eaab7ff9c4817fe55c"
+      },
+      "body-1.png": {
+        "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v4\\captures\\body-1.png",
+        "bytes": 1326220,
+        "sha256": "a3c768d143dc7de444d281d44295fb0a0e69bfa8b76b20cd43a7e4185aa6b617"
+      },
+      "body-20.png": {
+        "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v4\\captures\\body-20.png",
+        "bytes": 1326495,
+        "sha256": "52d8bf4adcfdd5769c903a89e15271e3c902bb586b37245196f52db18e47b079"
+      },
+      "choice-before.png": {
+        "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v4\\captures\\choice-before.png",
+        "bytes": 1594380,
+        "sha256": "05c9b552ca36b17e710abe562ca95b99783dbdf251f81b47c974728fb0934c76"
+      },
+      "choice-system-menu.png": {
+        "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v4\\captures\\choice-system-menu.png",
+        "bytes": 1642308,
+        "sha256": "75ad894ac182946fac7ca9edc9d3ac05bfe50ba975ae91385b072276e059c299"
+      },
+      "choice-after-cancel.png": {
+        "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v4\\captures\\choice-after-cancel.png",
+        "bytes": 1594380,
+        "sha256": "05c9b552ca36b17e710abe562ca95b99783dbdf251f81b47c974728fb0934c76"
+      },
+      "choice-save-menu.png": {
+        "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v4\\captures\\choice-save-menu.png",
+        "bytes": 476134,
+        "sha256": "bb0cefca7b752fa5f5a6ba5cdc8922a243f0e0cc7e6bbc4e4fe184d962ad7d7d"
+      },
+      "choice-after-original-load.png": {
+        "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v4\\captures\\choice-after-original-load.png",
+        "bytes": 1594380,
+        "sha256": "05c9b552ca36b17e710abe562ca95b99783dbdf251f81b47c974728fb0934c76"
+      },
+      "choice-after-cold.png": {
+        "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v4\\captures\\choice-after-cold.png",
+        "bytes": 1594380,
+        "sha256": "05c9b552ca36b17e710abe562ca95b99783dbdf251f81b47c974728fb0934c76"
+      }
+    }
+  },
+  "original_EXE_executed": false,
+  "original_game_or_save_written": false,
+  "game_font_and_full_assets_added_to_Git": false,
+  "boundaries": [
+    "The first real three-candidate choice is loaded from the independently verified native-flow portable checkpoint after2354 observed story waits; the Android probe does not repeat all2354 waits.",
+    "Desktop workflow independently checks every candidate and twelve following waits each; Android verifies pending labels/captions/variables/selection index and exact same-platform cold pixels.",
+    "Opaque BGs use user-approved same-resolution JPEG; UI/transparent images and source voice bytes remain original. Pixel comparisons are same-platform restore comparisons, not original GPU equivalence.",
+    "This receipt does not claim audible output was heard or a physical Xiaomi14 playthrough; actual movie decoder/VideoView validation is recorded separately.",
+    "The installed package stores game resources once. Android installation staging and a retained downloaded installer are outside the no-first-launch-extraction claim."
+  ]
+}

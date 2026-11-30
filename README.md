@@ -7,11 +7,11 @@
 仓库：[kesmeey/Circus-Engine](https://github.com/kesmeey/Circus-Engine)。
 项目目录与命令行工具仍沿用 `circus-runtime`／`dc_runtime` 命名。
 
-Android 当前版本为 **0.14.17-ph-cn-dev**：补充已核验 D.C.4 PH 汉化版的自动字体字位映射，正文保持 CP932，默认即可还原补丁附带字体中的汉字对应关系，见 [PH 说明](docs/DC4PH.md)。保留 0.14.16 新增的 C.D.C.D. 两作及各自的 `system.dat` CG/场景进度导入，见 [兼容说明](docs/CDCD.md)。安装包不含游戏素材。
+Android 当前源码版本为 **0.14.18-ph-standalone-dev**：新增汉化PH单游戏打包入口和APK资源直读，修复选项处原菜单保存/读取，见[PH直装版](docs/PH_STANDALONE.md)。此前自动字体映射、CDCD两作和各版 `system.dat` 进度导入继续保留。通用运行时构建不含游戏素材；用户指定的完整游戏直装包只在本地生成，不提交素材或APK到仓库。
 
 当前目标已调整为约80%的主要功能与大多数常见游戏流程，允许延期少量难处理的版本和边缘行为；这是工程范围，尚不是完成率声明。见[当前交付目标](docs/ENGINE_SCOPE.md)。
 
-本批 Android 安装包为 `circus-runtime-0.14.17-ph-cn-dev-android.apk`，沿用开发签名，可覆盖安装。当前本机构建输出位于 G 盘（原 F 盘工作卷当前的盘符），见 [外置构建目录](docs/BUILD_STORAGE.md)。D.C.4 PH 两份已核验数据均使用自动或日文编码，字符替换保持自动；汉化 PH 不改成 GBK。已验证的 TY／SC 汉化副本继续使用自动识别或 GBK。
+本次单游戏安装包为 `DC4PH-cn-standalone-0.14.18.apk`，安装后直接进入PH，资源和字体已内置。此前通用包 `circus-runtime-0.14.17-ph-cn-dev-android.apk` 保留；两种应用可共存。当前本机构建输出位于 G 盘，见[外置构建目录](docs/BUILD_STORAGE.md)。通用包的PH卡片继续使用自动或日文编码、自动字符替换；已验证的TY／SC汉化副本继续使用自动识别或GBK。
 
 此前分发的 Android 开发包 **0.13.15** 修复 W.Y. 夏露露剧情中的重复目录分隔符报错，同时覆盖 P.P. 的同类图片引用。旧安装包：`build/distribution/circus-runtime-0.13.15-android-dev.apk`，见 [修复说明](docs/ANDROID_01315.md)。保留 [0.13.14 的 W.Y.／P.P. 原版系统进度导入](docs/ANDROID_01314.md)和 [0.13.13 的手机启动与中文补丁兼容](docs/ANDROID_01313.md)。
 

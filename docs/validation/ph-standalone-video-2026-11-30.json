@@ -1,0 +1,167 @@
+{
+  "schema": "circus-runtime-ph-standalone-video-validation-1",
+  "date": "2026-11-30",
+  "created_utc": "2026-11-30T06:54:45.474843+00:00",
+  "final_APK": {
+    "package": "org.circus.dc4ph.cn",
+    "version": "0.14.18-ph-standalone-dev",
+    "version_code": 48,
+    "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\standalone-final-v2\\DC4PH-cn-standalone-0.14.18.apk",
+    "bytes": 3155645456,
+    "sha256": "24b029a8ef77b262b6af1a5ee03fcad5bf326853487d840bc3202196896e8d88",
+    "packaging_receipt": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\standalone-final-v2\\package-report.json",
+      "sha256": "fe5b91a9de6f142315065a642467d943780b19ec21b94ef8827d19e3a4cac780"
+    }
+  },
+  "device": {
+    "serial": "emulator-5586",
+    "SDK_INT": 35,
+    "phone_touched": false
+  },
+  "movie_asset": {
+    "logical_path": "Advdata/MOVIE/KotoRI_uta01.mpg",
+    "packaged_asset": "bundled/data/002048.bin",
+    "bytes": 5102490,
+    "sha256": "1830f148daf4475e5e1bfa4cd88a5e1374a620a1d42365f83d16c10df61cdf24",
+    "content_container": "MP4 ftyp",
+    "logical_extension_retained": ".mpg",
+    "video": "H264 Main level3.1, 1280x720",
+    "audio": "AAC LC, 48kHz stereo",
+    "all_six_movie_preparation_ffprobe_receipt": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\movies-v1\\movie-transcodes.json",
+      "sha256": "955252b8aa140c6b263e3090da70b5d5bb01fe1ee2a6688e09064712e3c025b7"
+    }
+  },
+  "actual_RuntimeActivity_VideoView": {
+    "pass": true,
+    "checks": 17,
+    "normal_Activity": true,
+    "audit_range_pack_used": false,
+    "entry": "Reflection invokes the installed production RuntimeActivity.startMovie(logical path,ticket) on its worker; original filename .mpg is sniffed as MP4 and dispatched to the actual fullscreen VideoView.",
+    "movie_prepared_while_toolsPaused": true,
+    "playback_started_through_production_resumeTools": true,
+    "MEDIA_INFO_VIDEO_RENDERING_START": 3,
+    "rendering_start_events": 1,
+    "width": 1280,
+    "height": 720,
+    "isPlaying": true,
+    "first_position_ms": 163,
+    "second_position_ms": 1331,
+    "duration_ms": 22749,
+    "RuntimeActivity_failed": false,
+    "temporary_movie_bytes": 5102490,
+    "temporary_movie_removed_on_Activity_close": true,
+    "worker_terminated_on_Activity_close": true,
+    "evidence": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\videoview-instrumentation\\run-final-v2-native-pointer\\result.json",
+      "sha256": "4e40413cb757f7d8ea695f2f3f888e4f0e7dab6704661d7e82a66d5f9bccb4fc"
+    },
+    "test_only_instrumentation_APK": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\videoview-instrumentation\\build-v5\\ph-video-probe.apk",
+      "bytes": 20823,
+      "sha256": "e38112b1a3b755829a1ec23a678379c28f5d1c47a587daea5c62660c18dd25fb",
+      "private_source_sha256_at_compile": "c836a622db4269c3cd3e1c7ecddbae17416c869a4ba2eaa2c157e5700126d337",
+      "same_development_signature_as_game": true
+    }
+  },
+  "normal_vsync_Chinese_confirmation": {
+    "pass": true,
+    "story_only_checks": 9,
+    "video_and_core_replayed_in_clean_confirmation": false,
+    "original_START_input": "Original engine pointer owner chosen on its worker, without explicit engine ticks or text-complete injection.",
+    "script": "DC4_KYO20190204A1",
+    "pc": 2740,
+    "textWaiting": true,
+    "active": true,
+    "toolsPaused": false,
+    "playbackMillis": 2200,
+    "normal_vsync_wait_ms": 2200,
+    "visible_body_codepoints": 73,
+    "visible_body_CJK": 44,
+    "clean_screenshot": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\clean-story-v1\\run\\normal-story.png",
+      "sha256": "df19144b8ca468bbfc5935a8dca9c880ae5ec8a974a173b534cee18482ea09a5",
+      "bytes": 1207115,
+      "included_in_Git": false
+    },
+    "evidence": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\clean-story-v1\\run\\result.json",
+      "sha256": "779a5d80654207130a8efc5b71a0a2cb1db9e0a3cf678d9fa2c48d64dd6aa1c1"
+    },
+    "emulator_ANR_action": "Observed System UI not responding dialog; selected Wait only. No emulator restart, app/data clear or close-other-app action."
+  },
+  "earlier_software_format_decode": {
+    "pass": true,
+    "source_phase": "Installed standalone-v1; v2 has the exact same converted movie asset SHA.",
+    "H264_decoder": "c2.android.avc.decoder",
+    "decoded_YUV_buffers": 4,
+    "decoded_YUV_bytes": 5529600,
+    "video_PTS_us": [
+      0,
+      33366,
+      66733,
+      100100
+    ],
+    "AAC_decoder": "c2.android.aac.decoder",
+    "decoded_PCM_buffers": 4,
+    "decoded_PCM_bytes": 16384,
+    "evidence": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\media-codec-v3\\result.json",
+      "sha256": "62b84116cea1982d52d0da603dd835fa97dd840605451a8459281040c1671eb4"
+    },
+    "scope": "MediaCodec ByteBuffer output; separate from later actual VideoView playback verification."
+  },
+  "retained_private_harness_diagnostics": {
+    "headless_ImageReader_MediaPlayer": [
+      {
+        "evidence": {
+          "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\media-probe\\probe.log",
+          "sha256": "f418ef191807125b888ef934e4d4b508f3f57cb655d16f6603a297d554348d11"
+        },
+        "pass": false
+      },
+      {
+        "evidence": {
+          "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\media-probe-yuv-v2\\result.json",
+          "sha256": "c570498115c8c4be1085f048a7a82104f767bb89a4e529bd1860670c5718d4d3"
+        },
+        "pass": false
+      }
+    ],
+    "headless_result": "Both private headless ImageReader Surface variants returned MediaPlayer(1,-1010); no runtime or movie bytes were changed to obtain later real VideoView pass.",
+    "early_injected_START_runs": [
+      {
+        "evidence": {
+          "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\videoview-instrumentation\\run-final-v2\\result.json",
+          "sha256": "4fa14329139d95621ad673fed0e16b03b2d0b95ff01bc11ce347fe3525782913"
+        },
+        "pass": false
+      },
+      {
+        "evidence": {
+          "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\videoview-instrumentation\\run-final-v2-diagnostics\\result.json",
+          "sha256": "20193d26c11f800ae3548a298ef85b9aa44bcecbfe9f3ea537103101dfffc345"
+        },
+        "pass": false
+      }
+    ],
+    "overlay_diagnosis": "A System UI ANR dialog was observed in the screenshot; the diagnostic run remained at MAIN@6144 with no body. Original native-pointer input and then normal vsync showed the same APK Chinese prose. Early injected-pointer failures were not reported as production text failures.",
+    "obscured_screenshot": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\videoview-instrumentation\\run-final-v2-native-pointer\\normal-story.png",
+      "sha256": "86cec00b9dc48bc974430283f79ff22e37401d558bbad8eeb514354b7dfbc86e"
+    }
+  },
+  "scope_limits": [
+    "One representative converted movie was played briefly through real VideoView, not all six full movies.",
+    "The movie was explicitly dispatched by the private harness; a natural MES story movie trigger or full movie completion was not asserted.",
+    "MEDIA_INFO_VIDEO_RENDERING_START and advancing clock were observed; audible listening was not verified.",
+    "The separate instrumentation APK and captured images remain private G-drive artifacts, not part of the delivered game APK or Git.",
+    "Only emulator-5586 was operated; the user phone and original Windows game files were untouched."
+  ],
+  "original_game_or_movie_written": false,
+  "target_game_APK_modified": false,
+  "game_assets_or_captured_images_added_to_Git": false,
+  "whole_game_extracted": false,
+  "private_media_and_Activity_closed": true
+}

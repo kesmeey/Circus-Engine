@@ -1,0 +1,220 @@
+{
+  "schema": "circus-runtime-ph-standalone-source-1",
+  "date": "2026-11-30",
+  "base_commit": "46d6b3f",
+  "version": "0.14.18-ph-standalone-dev",
+  "scope": "One self-contained PH Chinese game APK, compressed opaque backgrounds and movies, direct installed-APK resources, pending-choice native Save/Load and dedicated progress-import entry. Original engine execution and original files remain read-only.",
+  "original_game_directory": "D:/gal/D.C.4 Plus Harmony/D.C.4 Plus Harmony/DC4PHDL",
+  "build_storage": "G:\\circus-runtime-work\\ph-standalone-20261130",
+  "original_game_executed_or_written": false,
+  "physical_phone_touched": false,
+  "frozen_source": {
+    "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-base-final-v2\\input-manifest.json",
+    "sha256": "f1631bd46d7d308ef5cc20232cc51569e4d5fc69ded7564160a0aa12b4ada780",
+    "inputs": 871,
+    "live_differences": [],
+    "mirror_differences": [],
+    "changes_during_build": [],
+    "all_APK_dex_and_native_library_bytes_equal_frozen_runtime": true
+  },
+  "JVM_core_assertions": 1150667,
+  "ART_core_assertions": 1150667,
+  "normal_vsync_Chinese_and_actual_video": {
+    "proof": "ph-standalone-video-2026-11-30.json",
+    "actual_VideoView": {
+      "pass": true,
+      "checks": 17,
+      "normal_Activity": true,
+      "audit_range_pack_used": false,
+      "entry": "Reflection invokes the installed production RuntimeActivity.startMovie(logical path,ticket) on its worker; original filename .mpg is sniffed as MP4 and dispatched to the actual fullscreen VideoView.",
+      "movie_prepared_while_toolsPaused": true,
+      "playback_started_through_production_resumeTools": true,
+      "MEDIA_INFO_VIDEO_RENDERING_START": 3,
+      "rendering_start_events": 1,
+      "width": 1280,
+      "height": 720,
+      "isPlaying": true,
+      "first_position_ms": 163,
+      "second_position_ms": 1331,
+      "duration_ms": 22749,
+      "RuntimeActivity_failed": false,
+      "temporary_movie_bytes": 5102490,
+      "temporary_movie_removed_on_Activity_close": true,
+      "worker_terminated_on_Activity_close": true,
+      "evidence": {
+        "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\videoview-instrumentation\\run-final-v2-native-pointer\\result.json",
+        "sha256": "4e40413cb757f7d8ea695f2f3f888e4f0e7dab6704661d7e82a66d5f9bccb4fc"
+      },
+      "test_only_instrumentation_APK": {
+        "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\videoview-instrumentation\\build-v5\\ph-video-probe.apk",
+        "bytes": 20823,
+        "sha256": "e38112b1a3b755829a1ec23a678379c28f5d1c47a587daea5c62660c18dd25fb",
+        "private_source_sha256_at_compile": "c836a622db4269c3cd3e1c7ecddbae17416c869a4ba2eaa2c157e5700126d337",
+        "same_development_signature_as_game": true
+      }
+    },
+    "normal_vsync_Chinese": {
+      "pass": true,
+      "story_only_checks": 9,
+      "video_and_core_replayed_in_clean_confirmation": false,
+      "original_START_input": "Original engine pointer owner chosen on its worker, without explicit engine ticks or text-complete injection.",
+      "script": "DC4_KYO20190204A1",
+      "pc": 2740,
+      "textWaiting": true,
+      "active": true,
+      "toolsPaused": false,
+      "playbackMillis": 2200,
+      "normal_vsync_wait_ms": 2200,
+      "visible_body_codepoints": 73,
+      "visible_body_CJK": 44,
+      "clean_screenshot": {
+        "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\clean-story-v1\\run\\normal-story.png",
+        "sha256": "df19144b8ca468bbfc5935a8dca9c880ae5ec8a974a173b534cee18482ea09a5",
+        "bytes": 1207115,
+        "included_in_Git": false
+      },
+      "evidence": {
+        "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\clean-story-v1\\run\\result.json",
+        "sha256": "779a5d80654207130a8efc5b71a0a2cb1db9e0a3cf678d9fa2c48d64dd6aa1c1"
+      },
+      "emulator_ANR_action": "Observed System UI not responding dialog; selected Wait only. No emulator restart, app/data clear or close-other-app action."
+    },
+    "scope": "Production Activity, normal text unfolding and real VideoView Surface; explicit movie dispatch by a separate test-only instrumentation APK, not a natural full story movie route."
+  },
+  "choice_save": {
+    "checks": 141,
+    "real_natural_waits_to_first_choice": 2354,
+    "pending_candidates": 3,
+    "following_waits_compared_per_candidate": 12,
+    "original_Save_Load_and_cancel_and_new_instance_pixels": true,
+    "proof": "ph-choice-save-2026-11-30.json"
+  },
+  "assets": {
+    "files": 2254,
+    "source_bytes": 5365873646,
+    "packaged_bytes": 3141978481,
+    "converted_JPEGs": 1071,
+    "JPEG_quality": 0.9,
+    "same_image_coordinates_and_dimensions": true,
+    "original_alpha_UI_characters_scripts_font_and_VOICE_preserved": true,
+    "converted_MP4s": 6,
+    "video": "faststart H264 Main3.1/AAC LC,1280x720,original FPS,at most0.05s duration difference",
+    "proof": "ph-standalone-assets-2026-11-30.json",
+    "asset_preparation": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\movies-v1\\build-manifest.json",
+      "sha256": "305c6da47ffe10496f0b81f3a9c27dae243ff915ca30a781adada4296e793ad9"
+    },
+    "index": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\standalone-final-v2\\index.json",
+      "sha256": "9d92fc4ef941dda5441cbc323738c8f865094c5e55b41ef81c7088af005ea71f"
+    },
+    "all_game_assets_ZIP32_STORED": true
+  },
+  "APK": {
+    "schema": 1,
+    "package": "org.circus.dc4ph.cn",
+    "version": "0.14.18-ph-standalone-dev",
+    "version_code": 48,
+    "created_utc": "2026-11-30T06:11:42.226139+00:00",
+    "apk": "G:\\circus-runtime-work\\ph-standalone-20261130\\standalone-final-v2\\DC4PH-cn-standalone-0.14.18.apk",
+    "bytes": 3155645456,
+    "sha256": "24b029a8ef77b262b6af1a5ee03fcad5bf326853487d840bc3202196896e8d88",
+    "base_runtime_apk": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-base-final-v2\\workspace\\build\\android\\circus-core-debug.apk",
+    "base_runtime_sha256": "944864ae7601a06ec633688eab6ada34d94e29fba19848074fdf8cd2f7a65ad5",
+    "asset_preparation": "G:\\circus-runtime-work\\ph-standalone-20261130\\movies-v1\\build-manifest.json",
+    "asset_preparation_sha256": "305c6da47ffe10496f0b81f3a9c27dae243ff915ca30a781adada4296e793ad9",
+    "index_sha256": "9d92fc4ef941dda5441cbc323738c8f865094c5e55b41ef81c7088af005ea71f",
+    "files": 2254,
+    "asset_bytes": 3141978481,
+    "converted_images": 1071,
+    "game_assets_included": true,
+    "game_or_font_added_to_Git": false,
+    "assets_stored_without_first_launch_extraction": true,
+    "original_game_executed_or_written": false,
+    "runtime_source_root": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-base-final-v2\\workspace"
+  },
+  "Android_validation": {
+    "proof": "android-ph-standalone-0.14.18.json",
+    "private_result": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v4\\result.json",
+      "sha256": "10cd40c16ad30f7457122be2789109cecaf303feaa349c637c5bb10741a3545f"
+    },
+    "normal_RuntimeActivity_no_external_game_grant": true,
+    "flow_checks": 106,
+    "natural_body_waits": 20,
+    "pending_choice": {
+      "pass": true,
+      "slot": 3,
+      "slot_bytes": 628564,
+      "slot_sha256": "1a5ad2931294b49b09834bbfbb98978918fc01bb3ce7ef0d0ddd9d0c2256732d",
+      "pixel_sha256": "544f450f38fea7f79a8343c9e69ad394e8a07a96e9c1c1f5373f92cf17b13c6a",
+      "native_windows_slot_import": false,
+      "candidate_committed": false
+    },
+    "large_APK_offset": {
+      "files": 2254,
+      "indexed_bytes": 3141978481,
+      "late_voice_path": "Advdata/VOICE.DAT",
+      "late_voice_asset": "bundled/data/002250.bin",
+      "relative_tail_offset": 1315342336,
+      "physical_tail_offset": 3144699832,
+      "sample_bytes": 4096,
+      "sample_sha256": "20c39be8639bbb2ad06b4f31f96e1d2a2f107140163d79213a8593af7b616e86",
+      "independent_reference": "AssetFileDescriptor.createInputStream, not custom pread",
+      "extracted": false
+    },
+    "private_storage_after_exit": {
+      "files_bytes": 15155105,
+      "cache_bytes": 0,
+      "limit_bytes": 104857600
+    },
+    "full_game_extracted": false,
+    "ART_scope": "Actual independent emulator package, not a physical-phone playthrough; controlled time/media completion during pointer workflows."
+  },
+  "superseded_v1_failure": {
+    "evidence": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v1\\result.json",
+      "sha256": "0196aa02c44bfe3cd5eb6f7cda902d818a6e7e251859231531124cb9d6d36f88"
+    },
+    "installed_and_large_random_access_passed": true,
+    "flow_pass": false,
+    "reason": "MediaPlayer.pause was called after PREPARED but before STARTED. Production pauseTools/onPause now require isPlaying before pausing. New frozen code and a new APK were installed and retested; original failure retained."
+  },
+  "superseded_install_environment_failures": {
+    "runs": [
+      {
+        "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v2\\result.json",
+        "sha256": "7d0a915a6cfe6f5094ca5cf284b2528fedd3cc51ec3ba5e210ce158cdb25fe17"
+      },
+      {
+        "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\android-standalone-validation-v3\\result.json",
+        "sha256": "f1fde20bca0e4ac3630bb8af994649c84d36157de28b8c759dece40b9abc7873"
+      }
+    ],
+    "reason": "The 16GiB emulator retained failed installation staging directories; temporary free space was insufficient. Dedicated test-app private data was backed up before uninstall. Android asynchronously reclaimed the destroyed historical sessions, restoring9.1GiB free; the same final APK was then freshly installed. Generic runtime package and AVD were not reset.",
+    "private_backup": {
+      "path": "G:\\circus-runtime-work\\ph-standalone-20261130\\standalone-v1-test-backup\\receipt.json",
+      "sha256": "d5d4ca0c460ff57f6cf5fc9fac1b58fe640ec4931ecb1829b0c2b53ce770cb51"
+    }
+  },
+  "distribution": {
+    "contains_user_supplied_game_data": true,
+    "game_images_movies_font_and_APK_committed_to_Git": false,
+    "code_and_metadata_only_committed": true,
+    "application_id": "org.circus.dc4ph.cn",
+    "coexists_with_generic_runtime": true,
+    "private_saves_separate": true
+  },
+  "limitations": [
+    "JPEG backgrounds and H264/AAC movies are explicitly lossy; original resolution and resource references are retained.",
+    "Pending choice and early normal Activity flow were retested; this is not every Chinese route or all演出.",
+    "Previously documented PH renderer and original Windows story-slot import limits remain.",
+    "A downloaded installer APK retained by the user is separate from installation; runtime does not make another full resource copy."
+  ],
+  "public_receipts": {
+    "ph-choice-save-2026-11-30.json": "a1b379ecf59c5e8233dea951d7faafaf0d88cc5a0bd24c4541c0d1ddd1b85e55",
+    "ph-standalone-assets-2026-11-30.json": "dd01f8a856e986dc322d4de2a57c4d586e7aa5e6f689ea7681f866673610e141",
+    "android-ph-standalone-0.14.18.json": "93eb1f3eb8e76c0c929b24c6797fafa7b718b268b808e0c7cf08be83772a6da1",
+    "ph-standalone-video-2026-11-30.json": "b637c4ea97db250eb1101b6cc9214bbc73d4ba99aab481d364dfbaa681b4ba9e"
+  }
+}

@@ -6,6 +6,7 @@ import java.io.*;
 public final class Dc4Host extends Dc3Host {
     private Variables ordinary;
     private boolean fastForward;
+    private boolean restoringScene;
     public final Dc4UiCommands phUi=new Dc4UiCommands();
     public final Dc4SystemCommands phSystem=new Dc4SystemCommands();
     public final Dc4Speech phSpeech=new Dc4Speech();
@@ -64,6 +65,15 @@ public final class Dc4Host extends Dc3Host {
         }catch(IOException failure){ui.nativeFailure(failure);}
     }
     @Override public boolean beforeTransfer(int mode,String name)throws IOException{boolean result=super.beforeTransfer(mode,name);if(mode==0){phScene.reset(this);phBlur.reset();phAnimation.reset();}return result;}
+    @Override public void restored(MesScript script,int pc)throws IOException{
+        super.restored(script,pc);
+        if(restoringScene){
+            restoringScene=false;
+            if(dialogue.waiting()&&remainingMillis()==0&&!scene.fade.active()&&!ui.waiting&&!choosing()){
+                phScene.restoreDialogueScene(this,script,pc);
+            }
+        }
+    }
     @Override public boolean signal(long expected,MesVm.HostSignal signal)throws IOException{
         boolean advancingText=dialogue.waiting();boolean accepted=super.signal(expected,signal);
         if(accepted&&advancingText&&signal==MesVm.HostSignal.ADVANCE)phMacros.finish(this);
@@ -97,5 +107,5 @@ public final class Dc4Host extends Dc3Host {
         return super.command(op,args,bytes);
     }
     @Override public void save(DataOutput out)throws IOException{super.save(out);out.writeInt(0x50484831);phUi.save(out);phSystem.save(out);phSpeech.save(out);phMacros.save(out);phScene.save(out);phCredits.save(out);phBlur.save(out);phAnimation.save(out);phRuby.save(out);}
-    @Override public void load(DataInput in)throws IOException{super.load(in);if(in.readInt()!=0x50484831)throw new IOException("PH host snapshot version");phUi.load(in);phSystem.load(in,state);phSpeech.load(in);phMacros.load(in);phScene.load(in);phScene.restoreScreenEffect(scene);phCredits.load(in);phBlur.load(in);phAnimation.load(in);phRuby.load(in);}
+    @Override public void load(DataInput in)throws IOException{super.load(in);if(in.readInt()!=0x50484831)throw new IOException("PH host snapshot version");phUi.load(in);phSystem.load(in,state);phSpeech.load(in);phMacros.load(in);phScene.load(in);phScene.restoreScreenEffect(scene);phCredits.load(in);phBlur.load(in);phAnimation.load(in);phRuby.load(in);restoringScene=true;}
 }

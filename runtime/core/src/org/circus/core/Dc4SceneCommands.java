@@ -192,16 +192,19 @@ public final class Dc4SceneCommands {
         for(int slot=4;slot<9;slot++){
             String pending=scene.pending[slot];
             if(pending==null||pending.isEmpty()||pending.equals("-"))continue;
-            Dc3Scene.Move motion=null;
-            for(Dc3Scene.Move move:scene.moves)if(move.slot==slot){motion=move;break;}
             // Binding a visible pose must release the previous occupant's alpha.
             // A live scripted fade still determines how this actor appears.
-            if(motion!=null){
-                if(motion.a0!=motion.a1)continue;
-                motion.a0=motion.a1=255;
-            }
-            scene.slots[slot].alpha=255;
+            showActor(scene,slot);
         }
+    }
+    private static boolean showActor(Dc3Scene scene,int slot){
+        for(Dc3Scene.Move move:scene.moves)if(move.slot==slot){
+            if(move.a0!=move.a1)return false;
+            move.a0=move.a1=255;
+            break;
+        }
+        scene.slots[slot].alpha=255;
+        return true;
     }
     public void prepare(Dc4Host h)throws IOException{
         showPreparedActors(h.scene);
@@ -232,6 +235,77 @@ public final class Dc4SceneCommands {
         if(effectMillis==0)scene.quads.removeIf(quad->quad.screenEffect);
         scene.published.quads.removeIf(this::isScreenEffect);
         scene.fade.from.quads.removeIf(this::isScreenEffect);
+    }
+    void restoreDialogueScene(Dc4Host h,MesScript script,int pc){
+        // Opcode 38 waits for the transition before dialogue. Old saves could
+        // still serialize its live quad after the dialogue wait had begun.
+        clearEffect(h);
+        Dc3Scene scene=h.scene;
+        int first=scene.layout.spriteFirst,count=scene.layout.spriteCount;
+        boolean needsRepair=false;
+        for(int slot=first;slot<first+count;slot++){
+            Dc3Scene.Layer layer=scene.slots[slot];
+            if(layer.alpha<255&&!layer.resource.isEmpty()&&scene.pending[slot]==null){needsRepair=true;break;}
+        }
+        if(!needsRepair)return;
+
+        // A matching prepare/show pair on the current straight-line path
+        // establishes that the saved pose belongs to the current appearance.
+        boolean[] prepared=new boolean[count],shown=new boolean[count];
+        for(MesScript.Record record:script.records()){
+            if(record.offset>=pc)break;
+            if(record.payloadOwner>=0)continue;
+            switch(script.profile.operation(record.opcode)){
+            case "ph.scene.resource": {
+                int actor=record.args[0]-first;
+                if(actor>=0&&actor<count){
+                    String name=new String(record.bytes,Binary.SJIS).replace('\\','/');
+                    String saved=scene.slots[record.args[0]].resource.replace('\\','/');
+                    prepared[actor]=sameActor(name,saved);
+                    shown[actor]=false;
+                }
+                break;
+            }
+            case "ph.scene.character": {
+                int actor=record.args[0];
+                if(actor>=0&&actor<count){
+                    prepared[actor]&=record.bytes.length>0&&record.bytes[0]=='.';
+                    shown[actor]=prepared[actor];
+                }
+                break;
+            }
+            case "scene.character_transform": {
+                int flags=record.args[3],actor=flags&15;
+                if((flags&128)!=0&&flags!=255&&actor<count)prepared[actor]=shown[actor]=false;
+                break;
+            }
+            case "control.marker":case "block.marker":case "label.named":case "branch.compare":
+            case "jump.named":case "script.transfer":case "script.transfer_alt":case "script.entry_label":
+            case "choice.show":case "ph.macro.record":case "ph.scene.background":
+                Arrays.fill(prepared,false);
+                Arrays.fill(shown,false);
+                break;
+            default:break;
+            }
+        }
+        for(int actor=0;actor<count;actor++){
+            int slot=actor+first;
+            Dc3Scene.Layer layer=scene.slots[slot],published=scene.published.layers[slot];
+            int alpha=layer.alpha;
+            if(shown[actor]&&alpha<255&&scene.pending[slot]==null&&showActor(scene,slot)){
+                if(published.alpha==alpha&&published.resource.equals(layer.resource))published.alpha=255;
+                scene.revision++;
+            }
+        }
+    }
+    private static boolean sameActor(String prepared,String saved){
+        if(prepared.isEmpty())return false;
+        if(prepared.equalsIgnoreCase(saved))return true;
+        // Inline expression changes can replace the pose while using the
+        // same CRM collection for that actor.
+        int oldCollection=prepared.indexOf(','),newCollection=saved.indexOf(',');
+        return oldCollection>=0&&oldCollection+1<prepared.length()&&newCollection>=0
+            &&prepared.substring(oldCollection+1).equalsIgnoreCase(saved.substring(newCollection+1));
     }
     private boolean isScreenEffect(Dc3Scene.Quad quad){
         return quad.width==732&&quad.height==720&&(quad.x==274||quad.x==280)&&quad.y==0&&quad.sx==0&&quad.sy==0

@@ -60,6 +60,7 @@ public final class Dc4SceneTests {
         fastForward(h);
         castOpacity();
         screenEffect();
+        restoreDialogueScene();
         return n;
     }
 
@@ -116,6 +117,57 @@ public final class Dc4SceneTests {
         h.fastForward(true);
         h.elapse(16);
         check(!h.waiting()&&h.phScene.animationRemaining()==0&&h.scene.quads.isEmpty()&&h.scene.published.quads.isEmpty(),"Skipping a PH screen effect clears it before the following scene publishes");
+    }
+
+    private static void restoreDialogueScene()throws Exception{
+        Dc4Host h=host();
+        for(int slot=4;slot<8;slot++){
+            h.scene.slots[slot].resource="OWNED";
+            h.scene.slots[slot].alpha=0;
+        }
+        h.scene.slots[4].resource="BST/EXPRESSION,BST/ACTOR";
+        h.scene.move(6,0,0,255,400);
+        h.elapse(100);
+        int entranceAlpha=h.scene.slots[6].alpha;
+        h.command("ph.scene.resource",new int[]{22},raw("SYSTEM/EFFECT"));
+        h.command("ph.scene.effect",new int[]{1,2},new byte[0]);
+        h.command("text.body",new int[0],raw("owned line"));
+        h.beforeInstruction(Profiles.get("dc4ph-abb6"),6);
+        h.command("wait.message",new int[]{0,0},new byte[0]);
+        check(h.dialogue.waiting()&&h.scene.quads.size()==1,"Legacy fixture saves a transition over settled dialogue");
+
+        ByteArrayOutputStream scriptBytes=new ByteArrayOutputStream();
+        scriptBytes.write(new byte[]{0,0,0,0,(byte)0xb6,(byte)0xab});
+        writeActorBinding(scriptBytes,3);
+        scriptBytes.write(new byte[]{0x4b,'a',0}); // Other paths can enter here.
+        writeActorBinding(scriptBytes,0,"BST/POSE,BST/ACTOR");
+        writeActorBinding(scriptBytes,1);
+        scriptBytes.write(new byte[]{(byte)0x8b,0,0,5,0,0,0,(byte)0x81,0});
+        writeActorBinding(scriptBytes,2);
+        scriptBytes.write(new byte[]{6,0,0});
+        int next=scriptBytes.size();
+        scriptBytes.write(new byte[]{0,0,0});
+        MesScript script=new MesScript("OWNED",scriptBytes.toByteArray(),Profiles.get("dc4ph-abb6"));
+
+        ByteArrayOutputStream saved=new ByteArrayOutputStream();
+        h.save(new DataOutputStream(saved));
+        Dc4Host loaded=host();
+        loaded.load(new DataInputStream(new ByteArrayInputStream(saved.toByteArray())));
+        loaded.restored(script,next);
+        check(loaded.scene.slots[4].alpha==255&&loaded.scene.published.layers[4].alpha==255,"Reload repairs alpha for a shown actor with an inline expression change");
+        check(loaded.scene.slots[5].alpha==0,"Reload preserves the explicit fade-out after the actor was bound");
+        check(loaded.scene.slots[6].alpha==entranceAlpha&&loaded.scene.moves.size()==1,"Reload preserves an in-progress actor fade");
+        check(loaded.scene.slots[7].alpha==0,"A bind on the other side of a jump target cannot establish visibility");
+        check(loaded.scene.quads.isEmpty()&&loaded.phScene.animationRemaining()==0,"Reloading settled dialogue clears the old transition immediately");
+    }
+
+    private static void writeActorBinding(ByteArrayOutputStream script,int actor)throws IOException{
+        writeActorBinding(script,actor,"OWNED");
+    }
+    private static void writeActorBinding(ByteArrayOutputStream script,int actor,String resource)throws IOException{
+        script.write(new byte[]{0x3c,(byte)(actor+4)});
+        script.write(raw(resource));
+        script.write(new byte[]{0,0x3f,(byte)actor,'.',0});
     }
 
     private static void restoreCast(Dc4Host h)throws Exception{

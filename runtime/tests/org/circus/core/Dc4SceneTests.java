@@ -40,7 +40,6 @@ public final class Dc4SceneTests {
         s.command(h,"ph.scene.comments",new int[]{1,0,0,0},new byte[0]);check(s.commentsVisible&&h.phSpeech.commentCount()==1,"PH AB1 type2 view reset retains source messages");
         ByteArrayOutputStream saved=new ByteArrayOutputStream();s.save(new DataOutputStream(saved));Dc4SceneCommands restored=new Dc4SceneCommands();restored.load(new DataInputStream(new ByteArrayInputStream(saved.toByteArray())));check(restored.commentsVisible&&restored.commentType==2,"PH scene snapshot retains independent communication state");
         s.command(h,"ph.scene.comments",new int[]{-1,0,0,0},new byte[0]);check(!s.commentsVisible&&h.phSpeech.commentCount()==0,"PH AB-1 clears the native communication queue");
-        s.command(h,"ph.scene.resource",new int[]{22},raw("SYSTEM/EFFECT"));s.command(h,"ph.scene.effect",new int[]{1,2},new byte[0]);s.prepare(h);check(h.scene.quads.size()==1&&h.scene.quads.get(0).width==732,"Portable PH screen effect uses the actual prepared atlas rectangle");s.elapse(h,400);check(h.scene.quads.isEmpty(),"Approximate PH screen effect has finite native-derived lifetime");
         try{s.command(h,"ph.scene.gamma",new int[]{30,0,0,0},new byte[0]);throw new AssertionError("Unreviewed gamma silently succeeded");}catch(IOException expected){n++;}
         h.scene.slots[1].x=91;h.scene.slots[1].y=32;s.command(h,"ph.scene.background",new int[0],raw(":n"));
         check(s.cameraLatch&&!h.scene.novelMode,"PH49:n retains the native camera latch without selecting an empty novel message template");
@@ -59,7 +58,64 @@ public final class Dc4SceneTests {
         check(h.scene.slots[1].x==0&&h.scene.slots[1].y==0&&!h.scene.slots[1].centered,"A system background replaces the centered story object at its own origin");
         restoreCast(h);
         fastForward(h);
+        castOpacity();
+        screenEffect();
         return n;
+    }
+
+    private static void castOpacity()throws Exception{
+        Dc4Host h=host();
+        Dc3Scene.Layer actor=h.scene.slots[4];
+        actor.resource="OWNED";
+        h.command("scene.character_transform",new int[]{0,1,0,128},new byte[0]);
+        h.elapse(50);
+        check(actor.alpha>0&&actor.alpha<255,"Authored PH actor fade still interpolates");
+        h.command("ph.scene.stop",new int[2],new byte[0]);
+        check(actor.alpha==0&&h.scene.moves.isEmpty(),"PH stop drains the queued fade to its authored endpoint");
+
+        h.command("ph.scene.resource",new int[]{4},raw("OWNED"));
+        h.command("ph.scene.character",new int[]{0},raw("."));
+        h.command("ph.scene.character_move",new int[]{0,-10,64,1},new byte[0]);
+        h.command("wait.duration",new int[]{0,0},new byte[0]);
+        check(actor.alpha==255&&h.scene.published.layers[4].alpha==255,"A new actor pose does not carry the previous actor's opacity");
+        h.elapse(50);
+        check(actor.alpha==255&&actor.y<0,"Position-only motion keeps the new pose opaque");
+
+        h.command("ph.scene.resource",new int[]{4},raw("OWNED"));
+        h.command("scene.character_transform",new int[]{3,2,0,64},new byte[0]);
+        h.command("wait.duration",new int[]{0,0},new byte[0]);
+        h.elapse(160);
+        check(actor.alpha>0&&actor.alpha<255,"Preparing the next pose preserves a live entrance animation");
+        h.command("scene.camera",new int[]{0,130,0,-100},new byte[0]);
+        check(actor.alpha==255&&h.scene.moves.isEmpty(),"Changing the PH camera completes the actor's entrance");
+    }
+
+    private static void screenEffect()throws Exception{
+        Dc4Host h=host();
+        h.command("ph.scene.resource",new int[]{22},raw("SYSTEM/EFFECT"));
+        h.command("ph.scene.effect",new int[]{1,2},new byte[0]);
+        h.command("wait.duration",new int[]{254,0},new byte[0]);
+        check(h.remainingMillis()==400&&h.scene.quads.size()==1,"PH wait-motion tracks the prepared screen effect");
+        Dc3Scene.Quad effect=h.scene.quads.get(0);
+        check(effect.width==732&&h.scene.capture().quads.isEmpty()&&h.scene.published.quads.isEmpty(),"Live atlas rectangle stays out of retained scene frames");
+
+        // Simulate a previous build that saved the active overlay in both frames.
+        h.scene.published.quads.add(effect.copy());
+        h.scene.fade.from.quads.add(effect.copy());
+        ByteArrayOutputStream saved=new ByteArrayOutputStream();
+        h.save(new DataOutputStream(saved));
+        Dc4Host restored=host();
+        restored.load(new DataInputStream(new ByteArrayInputStream(saved.toByteArray())));
+        check(restored.scene.quads.size()==1&&restored.scene.capture().quads.isEmpty(),"Restoring a live effect keeps its lifetime and presentation ownership");
+        check(restored.scene.published.quads.isEmpty()&&restored.scene.fade.from.quads.isEmpty(),"Old save cannot reintroduce the overlay through a retained frame");
+        restored.elapse(399);
+        check(restored.waiting()&&restored.scene.quads.size()==1,"Ordinary play retains the effect until the end of its clock");
+        restored.elapse(1);
+        check(!restored.waiting()&&restored.scene.quads.isEmpty(),"Finishing the clock releases the wait and clears the overlay");
+
+        h.fastForward(true);
+        h.elapse(16);
+        check(!h.waiting()&&h.phScene.animationRemaining()==0&&h.scene.quads.isEmpty()&&h.scene.published.quads.isEmpty(),"Skipping a PH screen effect clears it before the following scene publishes");
     }
 
     private static void restoreCast(Dc4Host h)throws Exception{

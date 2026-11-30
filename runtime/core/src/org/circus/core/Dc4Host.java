@@ -72,9 +72,10 @@ public final class Dc4Host extends Dc3Host {
     @Override public boolean command(String op,int[] args,byte[] bytes)throws IOException{
         if(op.equals("text.body")){bytes=phMacros.parseBody(bytes,state.read(99,26));bytes=phRuby.parse(bytes);}
         if(op.equals("ph.scene.background")&&(bytes.length==0||bytes[0]!=':')){phBlur.reset();phAnimation.reset();}
-        if(op.equals("scene.camera")&&skipping()){
+        if(op.equals("scene.camera")){
+            phScene.stopSceneMotion(this);
             super.command(op,args,bytes);
-            scene.camera.elapse(scene.camera.duration-scene.camera.elapsed);
+            if(skipping())scene.camera.elapse(scene.camera.duration-scene.camera.elapsed);
             return true;
         }
         if(op.equals("wait.duration")&&args[0]==255){delay(phUi.remainingMillis(0),false);return true;}
@@ -96,5 +97,5 @@ public final class Dc4Host extends Dc3Host {
         return super.command(op,args,bytes);
     }
     @Override public void save(DataOutput out)throws IOException{super.save(out);out.writeInt(0x50484831);phUi.save(out);phSystem.save(out);phSpeech.save(out);phMacros.save(out);phScene.save(out);phCredits.save(out);phBlur.save(out);phAnimation.save(out);phRuby.save(out);}
-    @Override public void load(DataInput in)throws IOException{super.load(in);if(in.readInt()!=0x50484831)throw new IOException("PH host snapshot version");phUi.load(in);phSystem.load(in,state);phSpeech.load(in);phMacros.load(in);phScene.load(in);phCredits.load(in);phBlur.load(in);phAnimation.load(in);phRuby.load(in);}
+    @Override public void load(DataInput in)throws IOException{super.load(in);if(in.readInt()!=0x50484831)throw new IOException("PH host snapshot version");phUi.load(in);phSystem.load(in,state);phSpeech.load(in);phMacros.load(in);phScene.load(in);phScene.restoreScreenEffect(scene);phCredits.load(in);phBlur.load(in);phAnimation.load(in);phRuby.load(in);}
 }

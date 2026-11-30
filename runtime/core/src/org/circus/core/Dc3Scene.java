@@ -35,6 +35,7 @@ public final class Dc3Scene {
     public int uiX,uiY;
     public static final class Quad {
         public String resource;public int x,y,sx,sy,width,height;public boolean opaque;
+        boolean screenEffect;
         public Quad copy(){Quad q=new Quad();q.resource=resource;q.x=x;q.y=y;q.sx=sx;q.sy=sy;q.width=width;q.height=height;q.opaque=opaque;return q;}
         void save(DataOutput out)throws IOException {out.writeUTF(resource);for(int n:new int[]{x,y,sx,sy,width,height})out.writeInt(n);out.writeBoolean(opaque);}
         void load(DataInput in)throws IOException {resource=in.readUTF();x=in.readInt();y=in.readInt();sx=in.readInt();sy=in.readInt();width=in.readInt();height=in.readInt();opaque=in.readBoolean();}
@@ -60,17 +61,22 @@ public final class Dc3Scene {
     public void shake(int slot,int axis){shake(slot,axis,axis==1);}
     public void shake(int slot,int axis,boolean bipolar){Motion m=new Motion();m.slot=slot;m.axis=axis;m.bipolar=bipolar;if(recording){recorded.removeIf(r->r.slot==slot);recorded.add(m);}else{stop(slot);motions.add(m);}}
     public long animationRemaining(){long n=Math.max(fade.duration-fade.elapsed,camera.duration-camera.elapsed);for(Move m:moves)n=Math.max(n,m.duration-m.elapsed);for(Motion m:motions)if(m.repeats!=255)n=Math.max(n,(m.repeats*40000L+59)/60-m.elapsed);return Math.max(0,n);}
-    /** Finish the motions that can block script execution. Ambient effects keep their own clock. */
-    void finishFiniteAnimations(){
-        camera.elapse(camera.duration-camera.elapsed);
-        fade.elapse(fade.duration-fade.elapsed);
-        for(Move move:moves){
+    void finishMoves(int firstSlot,int endSlot){
+        for(Iterator<Move> it=moves.iterator();it.hasNext();){
+            Move move=it.next();
+            if(move.slot<firstSlot||move.slot>=endSlot)continue;
             Layer layer=slots[move.slot];
             layer.x=move.x1;
             layer.y=move.y1;
             layer.alpha=move.a1;
+            it.remove();
         }
-        moves.clear();
+    }
+    /** Finish the motions that can block script execution. Ambient effects keep their own clock. */
+    void finishFiniteAnimations(){
+        camera.elapse(camera.duration-camera.elapsed);
+        fade.elapse(fade.duration-fade.elapsed);
+        finishMoves(0,slots.length);
         motions.removeIf(motion->motion.repeats!=255);
     }
     public void elapse(long ms){ms=Math.max(0,ms);environmentTime=(environmentTime+ms)%120000;camera.elapse(ms);fade.elapse(ms);petals.elapse(ms);for(Iterator<Motion> it=motions.iterator();it.hasNext();){Motion m=it.next();m.elapsed+=ms;if(m.repeats==255)m.elapsed%=2000;else if(m.elapsed*60>=m.repeats*40000L)it.remove();}
@@ -80,13 +86,13 @@ public final class Dc3Scene {
     public Dc3Scene(){for(int i=0;i<slots.length;i++)slots[i]=new Layer();slots[1].priority=0;}
     /** 427620 / 4240C0 releases scenario images; the native UI slots above uiSlotBase survive. */
     public void resetForTransfer(){
-        for(Move m:moves){Layer l=slots[m.slot];l.x=m.x1;l.y=m.y1;l.alpha=m.a1;}
+        finishMoves(0,slots.length);
         stop();recorded.clear();recording=false;quads.clear();petals.start(0);fog=false;clouds=false;
         fade.elapsed=fade.duration;for(int i=0;i<slots.length;i++){if(i<layout.uiBase)slots[i].resource="";pending[i]=null;slots[i].priority=i==1?0:50;}
         centerNextBackground=false;published=capture();revision++;
     }
     public void publish(){boolean changed=false;for(int i=0;i<slots.length;i++)if(pending[i]!=null){slots[i].resource=pending[i].equals("-")?"":pending[i];if(i==1)slots[i].centered=centerNextBackground;pending[i]=null;changed=true;}centerNextBackground=false;if(changed)revision++;published=capture();}
-    public Frame capture(){Frame f=new Frame();f.petals=petals.copy();f.camera=camera.copy();f.fog=fog;f.clouds=clouds;f.environmentTime=environmentTime;for(int i=0;i<slots.length;i++){f.layers[i]=slots[i].copy();f.layers[i].x+=(int)displacement(i,0);f.layers[i].y+=(int)displacement(i,1);}for(Quad q:quads)f.quads.add(q.copy());return f;}
+    public Frame capture(){Frame f=new Frame();f.petals=petals.copy();f.camera=camera.copy();f.fog=fog;f.clouds=clouds;f.environmentTime=environmentTime;for(int i=0;i<slots.length;i++){f.layers[i]=slots[i].copy();f.layers[i].x+=(int)displacement(i,0);f.layers[i].y+=(int)displacement(i,1);}for(Quad q:quads)if(!q.screenEffect)f.quads.add(q.copy());return f;}
     public void save(DataOutput out)throws IOException {
         petals.save(out);camera.save(out);out.writeBoolean(clouds);out.writeLong(environmentTime);published.save(out);fade.save(out);
         out.writeInt(revision);out.writeInt(transition);out.writeInt(transitionParameter);out.writeBoolean(novelMode);out.writeBoolean(fog);out.writeBoolean(centerNextBackground);

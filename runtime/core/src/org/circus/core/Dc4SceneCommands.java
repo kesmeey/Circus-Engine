@@ -17,8 +17,19 @@ public final class Dc4SceneCommands {
     private final int[] relativeX=new int[5],relativeY=new int[5];
     private final boolean[] relativeBase=new boolean[5];
     private final Dc4Sway sway=new Dc4Sway();
-    public long animationRemaining(){return sway.remainingMillis();}
-    public void stopCastMotion(Dc4Host h){for(int s=4;s<14;s++)h.scene.stop(s);sway.reset(h);}
+    public long animationRemaining(){return Math.max(effectMillis,sway.remainingMillis());}
+    public void stopCastMotion(Dc4Host h){
+        h.scene.finishMoves(4,14);
+        for(int s=4;s<14;s++)h.scene.stop(s);
+        sway.reset(h);
+    }
+    void stopSceneMotion(Dc4Host h){
+        // 422650 drains render-object queues, including their alpha endpoints.
+        h.scene.finishMoves(0,h.scene.slots.length);
+        h.scene.stop();
+        sway.reset(h);
+        clearEffect(h);
+    }
     private static void require(boolean ok,String what)throws IOException{if(!ok)throw new IOException("Unimplemented PH scene "+what);}
     private static byte[] raw(String text){return text.getBytes(Binary.SJIS);}
     private static String text(byte[] bytes)throws IOException{return TextCodec.cp932(bytes);}
@@ -53,7 +64,7 @@ public final class Dc4SceneCommands {
             }
             return h.baseCommand("image.load",a,raw(name));
         }
-        case "ph.scene.stop":h.scene.stop();sway.reset(h);return true;
+        case "ph.scene.stop":stopSceneMotion(h);return true;
         case "ph.scene.atmosphere":
             // 425B90(0) stops all five particle planes plus26 fog and27
             // moving fog. 4219A0/425130 are the same3072x600 two-row crop
@@ -85,7 +96,7 @@ public final class Dc4SceneCommands {
                 // message templates3/4; PH keeps its regular templates0/1.
                 retainBackground=cameraLatch=name.equals(":n");h.scene.novelMode=false;return true;
             }
-            if(!name.startsWith(":")){fitPending=false;h.scene.slots[1].centered=false;clearEffect(h);sway.reset(h);}
+            if(!name.startsWith(":")){fitPending=false;h.scene.slots[1].centered=false;clearEffect(h);stopCastMotion(h);}
             return h.baseCommand("scene.background",a,bytes);
         }
         case "ph.scene.character":{
@@ -127,9 +138,7 @@ public final class Dc4SceneCommands {
         case "ph.scene.image_tone":require(a[0]>=0&&a[0]<=2,"image tint "+a[0]);return h.baseCommand("scene.image_tone",a,bytes);
         case "ph.scene.effect":
             require((a[0]==1||a[0]==2)&&(a[1]==2||a[1]==5),"screen effect "+Arrays.toString(a));
-            // 42F31A consumes the EFFECTCHANGESCREEN atlas with a732x720
-            // rectangle and12 ticks per unit. The portable presentation uses
-            // one finite atlas rectangle, not the native multi-object curve.
+            // Opcode 38 consumes a 732x720 atlas rectangle at 12 ticks per unit.
             clearEffect(h);effectKind=a[0];effectMillis=a[1]*200;return true;
         case "ph.scene.comments":
             if(a[0]==99){
@@ -179,7 +188,23 @@ public final class Dc4SceneCommands {
         }else throw new IOException("Unimplemented PH transform flags "+flags);
         h.scene.revision++;
     }
+    private static void showPreparedActors(Dc3Scene scene){
+        for(int slot=4;slot<9;slot++){
+            String pending=scene.pending[slot];
+            if(pending==null||pending.isEmpty()||pending.equals("-"))continue;
+            Dc3Scene.Move motion=null;
+            for(Dc3Scene.Move move:scene.moves)if(move.slot==slot){motion=move;break;}
+            // Binding a visible pose must release the previous occupant's alpha.
+            // A live scripted fade still determines how this actor appears.
+            if(motion!=null){
+                if(motion.a0!=motion.a1)continue;
+                motion.a0=motion.a1=255;
+            }
+            scene.slots[slot].alpha=255;
+        }
+    }
     public void prepare(Dc4Host h)throws IOException{
+        showPreparedActors(h.scene);
         String pending=h.scene.pending[1];
         if(pending!=null&&!pending.isEmpty()&&!pending.equals("-")){
             Dc3Scene.Layer l=h.scene.slots[1];
@@ -193,12 +218,24 @@ public final class Dc4SceneCommands {
         if(effectKind!=0&&effectResource.isEmpty()){
             String name=h.scene.pending[22]!=null?h.scene.pending[22]:h.scene.slots[22].resource;
             require(name!=null&&!name.isEmpty()&&!name.equals("-"),"screen effect without prepared22 atlas");
-            effectResource=name;Dc3Scene.Quad q=new Dc3Scene.Quad();q.resource=name;q.x=effectKind==2?280:274;q.y=0;q.sx=q.sy=0;q.width=732;q.height=720;h.scene.quads.add(q);
+            effectResource=name;Dc3Scene.Quad q=new Dc3Scene.Quad();q.resource=name;q.x=effectKind==2?280:274;q.width=732;q.height=720;q.screenEffect=true;h.scene.quads.add(q);
         }
     }
     private void clearEffect(Dc4Host h){
-        if(!effectResource.isEmpty())for(Iterator<Dc3Scene.Quad> it=h.scene.quads.iterator();it.hasNext();){Dc3Scene.Quad q=it.next();if(q.resource.equals(effectResource)&&q.width==732&&q.height==720&&(q.x==274||q.x==280)&&q.y==0)it.remove();}
+        if(!effectResource.isEmpty())h.scene.quads.removeIf(q->q.screenEffect);
         effectKind=effectMillis=0;effectResource="";
+    }
+    void restoreScreenEffect(Dc3Scene scene){
+        // Active effects are saved with the live scene. Older builds also
+        // copied them into retained frames, where the timer cannot reach them.
+        for(Dc3Scene.Quad quad:scene.quads)quad.screenEffect=isScreenEffect(quad);
+        if(effectMillis==0)scene.quads.removeIf(quad->quad.screenEffect);
+        scene.published.quads.removeIf(this::isScreenEffect);
+        scene.fade.from.quads.removeIf(this::isScreenEffect);
+    }
+    private boolean isScreenEffect(Dc3Scene.Quad quad){
+        return quad.width==732&&quad.height==720&&(quad.x==274||quad.x==280)&&quad.y==0&&quad.sx==0&&quad.sy==0
+            &&(quad.resource.equals(effectResource)||quad.resource.replace('\\','/').toLowerCase(Locale.ROOT).startsWith("system/effchangescreen"));
     }
     public void elapse(Dc4Host h,long millis){sway.elapse(h,millis);if(effectMillis>0){effectMillis=(int)Math.max(0,effectMillis-Math.max(0,millis));if(effectMillis==0)clearEffect(h);}}
     public void reset(Dc4Host h){centerPending=fitPending=false;clearEffect(h);sway.reset(h);Arrays.fill(relativeBase,false);}

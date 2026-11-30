@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "version": "0.14.19-ph-settings-dev",
+  "version_code": 49,
+  "package": "org.circus.dc4ph.cn",
+  "APK": {
+    "path": "G:\\circus-runtime-work\\ph-settings-20261130\\standalone-final-v1\\DC4PH-cn-standalone-0.14.19.apk",
+    "bytes": 3155743844,
+    "sha256": "f2491d5da775314e2023f4877049b8ec600df1b519261779807a6d414d2c7509",
+    "certificate_SHA256": "eac9f2b2ac9d83250e1427a580a02d8d3d4f270d51b96ecf3865f86656c7097f",
+    "ABIs": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ]
+  },
+  "device": "emulator-5586",
+  "Android_API": 35,
+  "phone_touched": false,
+  "AVD_reset": false,
+  "scope": "Actual installed normal RuntimeActivity, bundled compressed images, ART tick/render measurements with controlled 16ms time. Original prologue and config controls use engine pointer events. Fade benchmarks are explicitly synthetic, using two original game images. No physical-phone FPS claim.",
+  "core": {
+    "whole_source_JVM_assertions": 1150672,
+    "installed_APK_ART_assertions": 1150672,
+    "ART_log": {
+      "path": "G:\\circus-runtime-work\\ph-settings-20261130\\android-validation-v1\\core-art.log",
+      "bytes": 462,
+      "sha256": "feb59a4f2f75fd96c3d22de39a8a3c819f94a76dfbc8ceb4b0f0320899a5576e"
+    },
+    "desktop_cache_checks": 22,
+    "desktop_cache_heaps_MiB": [
+      128,
+      512
+    ]
+  },
+  "settings": {
+    "checks": 20,
+    "seven_original_tabs_visited": [
+      "system",
+      "opt_set2",
+      "opt_set3",
+      "opt_set4",
+      "opt_set5",
+      "opt_set6",
+      "opt_set7"
+    ],
+    "system_tab_explicitly_selected": true,
+    "camera_is_identity": true,
+    "background_origin_is_zero": true,
+    "exact_story_camera_and_all_pixels_restored_on_return": true,
+    "missing_original_images": 0,
+    "original_UI_assets_reencoded": false,
+    "result": {
+      "path": "G:\\circus-runtime-work\\ph-settings-20261130\\android-probe\\candidate-v2\\result.json",
+      "bytes": 6225,
+      "sha256": "61d45c18da8d3fea33656db98b37fb68e1f63d5b058018d543714c08ac8b4a94"
+    }
+  },
+  "performance": {
+    "baseline_version": "0.14.18-ph-standalone-dev",
+    "candidate_version": "0.14.19-ph-settings-dev",
+    "method": "Same installed bundled assets and emulator. Each sample includes controlled 16ms tick (prologue) or 50ms fade clock plus render. Hashing is outside timing. Medians exclude the first frame. The two fades are synthetic renderer checks, not naturally encountered script transitions. This is not physical-phone FPS or a cold-loading benchmark.",
+    "comparisons": {
+      "prologue": {
+        "frames": 12,
+        "baseline_tick_or_fade_and_render_ms": [
+          71.301733,
+          96.356623,
+          101.433107,
+          97.759326,
+          171.61561,
+          101.118493,
+          99.767185,
+          97.438129,
+          102.449936,
+          98.078887,
+          131.247291,
+          97.107736
+        ],
+        "candidate_tick_or_fade_and_render_ms": [
+          65.065775,
+          2.666832,
+          3.024735,
+          2.966603,
+          3.615838,
+          3.042577,
+          4.556861,
+          3.182829,
+          3.516806,
+          4.262815,
+          3.684403,
+          4.090301
+        ],
+        "baseline_median_ms_excluding_first": 99.767185,
+        "candidate_median_ms_excluding_first": 3.516806,
+        "all_same_platform_pixels_identical": true,
+        "pixel_sha256": [
+          "d0a2bbdc59d0968cc815ed952ef98be8950be3f2c7890b0e708cbed8e876ba3a",
+          "d0a2bbdc59d0968cc815ed952ef98be8950be3f2c7890b0e708cbed8e876ba3a",
+          "eb47f9d08a5823ba11bd2fef99917c0b1e36a8c8cb810aa4e46af22575a0285a",
+          "39f230d1ff31b618f3f37d158c9d10f2a5b9fb5f231b7c78ddc387e60e418c9f",
+          "5ec41ccf9425286c78ee581b808ab17f46be72de3898c59d0af30e3f0646f8f1",
+          "048136c8c6d08c4d769d50d1962a4f4361c4b290877bce607c9db790004ce1db",
+          "e2ed87a780d247c5582b1b91b49e913343a4e9586ac901497a7ae93f3c0d1097",
+          "c9a57f73f80f88308dd539f00d92b20c7c6c314d14c8efe2c0d3e79a54252110",
+          "99c765f3ba1dd8aaa135c41d1c79cda6c8dd8332be72d1388e651f0b78e73dd3",
+          "bb637a658c4a35027758efea9ffd5b8d66854ee10fc1611c09a4f47bbbf0d71e",
+          "654c106b7fba6d74953bbbe2294569d3d178d1813e104ccbcea005b8d55fce27",
+          "d77856fd469c65bbc91888b196b6ff73208c1776b47ed09d97a47f80e2c1c0a6"
+        ],
+        "baseline_image_decode_calls": {
+          "Advdata/GRP/BG/dc4_ev_com02a.CRX": 11,
+          "Advdata/GRP/SYSTEM/MESWIN.CRX": 12
+        },
+        "candidate_image_decode_calls": {
+          "Advdata/GRP/SYSTEM/MESWIN.CRX": 1
+        },
+        "candidate_cache_retained_bytes": 11982848,
+        "candidate_cache_limit_bytes": 25165824
+      },
+      "synthetic_crossfade_two_original_images": {
+        "frames": 12,
+        "baseline_tick_or_fade_and_render_ms": [
+          139.981701,
+          132.811391,
+          133.30846,
+          133.465414,
+          134.608636,
+          135.225844,
+          133.353945,
+          137.061725,
+          133.708704,
+          131.221545,
+          137.469172,
+          132.838766
+        ],
+        "candidate_tick_or_fade_and_render_ms": [
+          38.58416,
+          4.338003,
+          4.198333,
+          4.05705,
+          4.006179,
+          4.200576,
+          4.55395,
+          4.206628,
+          4.051707,
+          4.113715,
+          4.026267,
+          4.696828
+        ],
+        "baseline_median_ms_excluding_first": 133.465414,
+        "candidate_median_ms_excluding_first": 4.198333,
+        "all_same_platform_pixels_identical": true,
+        "pixel_sha256": [
+          "1f03d0920b643c4b20922b7573a5efa63305ad08eb7d9fa3bd0d417a6e13403c",
+          "918484b1e98fae621d563c008e6f2eb3e3764d7e9a1f7690683421def5e3efd8",
+          "f37d8b92bdab428d433d7eceff997ac85c8c610ab7d982a3711a015c914a09c9",
+          "8e2e7493d3d784f892d3380804fb4c9ed4cf43a9094b4d4d3b9dd06277996f01",
+          "4c80c77ba882c2dfda325d8a82667ff0fd1aaf8fae0276504539afc616b46079",
+          "fec7a5d29c303abbe510be603bcb0aa2a7d36e51ee4ac87d7cc3a5080690c9e1",
+          "3241d668f309ee8eac57d4b5e3a049098a4a8afab91370bdf2fcc8f95dbbb091",
+          "aedbaf55f50f21127a661a0951c8d85bc8c30d6b250bfb3e27396233c58562e4",
+          "a948d4ff861823762e3b60551d4884f9e608a56535eff85d2d285538e3587d1a",
+          "e76901296f0c244b67bcb722c4baae9fcdf67026f0be49071ce6a255e0fb073a",
+          "f14af2c69c079ba8d55042adb6876a1d8b447ed2d5cfc926ab161432a6803b65",
+          "ef1caccb7b1faa8d1c47512a76123fbeef00861e03113a9a6940272427cace9d"
+        ],
+        "baseline_image_decode_calls": {
+          "Advdata/GRP/BG/bg001b.CRX": 12,
+          "Advdata/GRP/BG/dc4_ev_com02a.CRX": 12,
+          "Advdata/GRP/SYSTEM/MESWIN.CRX": 12
+        },
+        "candidate_image_decode_calls": {
+          "Advdata/GRP/BG/bg001b.CRX": 1
+        },
+        "candidate_cache_retained_bytes": 21946752,
+        "candidate_cache_limit_bytes": 25165824
+      },
+      "synthetic_mask_reused_across_frames": {
+        "frames": 12,
+        "baseline_tick_or_fade_and_render_ms": [
+          199.630542,
+          172.638454,
+          172.810491,
+          177.543583,
+          177.783476,
+          180.061013,
+          178.101777,
+          177.624286,
+          177.874819,
+          180.977649,
+          179.672203,
+          177.154815
+        ],
+        "candidate_tick_or_fade_and_render_ms": [
+          35.192022,
+          6.583812,
+          6.147604,
+          6.578094,
+          6.40746,
+          6.733277,
+          7.419855,
+          7.783628,
+          7.414,
+          6.501329,
+          6.115381,
+          6.095882
+        ],
+        "baseline_median_ms_excluding_first": 177.783476,
+        "candidate_median_ms_excluding_first": 6.578094,
+        "all_same_platform_pixels_identical": true,
+        "pixel_sha256": [
+          "55f16f99813c0e794fa6ddfafbea537f2add3a8664c84640ccae2d13c018f2d7",
+          "d25269cfa8270463968d378c7e61de58279cc404c3715b70e444ac2870c1fdb2",
+          "8632a8568b5b188d1c52be62a06e4f49b34a7475a887fccbfb1823cb512b53f0",
+          "2f482543aee45b7fe751f9c31ff2d4a4a20d35cc9da28af29b59b0560daa486f",
+          "c2e6ba0f441d95b87654b2c2f8783d074462b27529a8bfde4b1dd615bbc72df6",
+          "4de3fddddbf822c35dabfd34e218dfe891962a8c4030c0f43efafec7cd129a46",
+          "bea69d2f6a0f1b801ae430a6046722dec136958cef3e7ea4b8b0355e2e088e97",
+          "bd3265735138474c13dcd6f2fff4a0a866a11bf8533188d90a929a5fbbd24226",
+          "55f87310d1356328a045206b4ce3f8944a45aed2def93a111cea6cc751f85e0e",
+          "5426bfff6f67d950984d48aee5ae8c6528de8ece41f009b04439c49e134dbf0a",
+          "6300130310830b1eaeb78c1d3b6daf0c13a132b897c9adda1c95ea7c12324e2e",
+          "d86fe4e90fbde0fe0fa755a3d340ccfaa6a66b7085539b95db5722edea324aea"
+        ],
+        "baseline_image_decode_calls": {
+          "Advdata/GRP/BG/bg001b.CRX": 24,
+          "Advdata/GRP/BG/dc4_ev_com02a.CRX": 12,
+          "Advdata/GRP/SYSTEM/MESWIN.CRX": 12
+        },
+        "candidate_image_decode_calls": {},
+        "candidate_cache_retained_bytes": 21946752,
+        "candidate_cache_limit_bytes": 25165824
+      }
+    },
+    "old_probe_source_SHA256": "6c138e9d6da055b7320a1f4699386d71ffd45cdadf611a2e523096daee8be017",
+    "new_probe_source_SHA256": "81eed25fe7eb1643e465dc4df9746b06d2bca5a546e3b2c66d144b554107c018",
+    "probe_difference": "The final probe additionally selects the system tab explicitly when a previous session remembers another tab; timed rendering phases are unchanged.",
+    "old_probe_APK_SHA256": "cd3e66acab8f12156660abb1d79271a4ccb37fafb3b9a21145023731304ad22e",
+    "new_probe_APK_SHA256": "fa7966d50b6403b5ec18d951bd312e242436d0357029cec55383e677488a330d",
+    "transition_scratch_bitmaps_beyond_image_cache": 2,
+    "transition_scratch_bytes_at_1280x720": 7372800
+  },
+  "original_activity": {
+    "checks": 106,
+    "natural_original_story_waits_with_controlled_clock": 20,
+    "actual_Stage_inputs": 8,
+    "choice_save_load": {
+      "pass": true,
+      "slot": 3,
+      "slot_bytes": 628564,
+      "slot_sha256": "2622e2690d506715808b281e8928bd8157061c7ca9aa2499e002625a619a5790",
+      "pixel_sha256": "544f450f38fea7f79a8343c9e69ad394e8a07a96e9c1c1f5373f92cf17b13c6a",
+      "native_windows_slot_import": false,
+      "candidate_committed": false
+    },
+    "disk_after_exit": {
+      "files_bytes": 34260038,
+      "cache_bytes": 0,
+      "limit_bytes": 104857600
+    },
+    "report": {
+      "path": "G:\\circus-runtime-work\\ph-settings-20261130\\android-validation-v1\\result.json",
+      "bytes": 24629,
+      "sha256": "0abc10f84e29acd667a209643a77f8f64816d954da066fdca6faf4addaa50080"
+    }
+  },
+  "EXE_icon": {
+    "executable": "D:\\gal\\D.C.4 Plus Harmony\\D.C.4 Plus Harmony\\DC4PHDL\\DC4PHDL.exe",
+    "executable_sha256": "178ee9a5e34356b11942213e2e32a34afe4933c90d563bf5a3d6402250f54ab7",
+    "group_id": 103,
+    "language_id": 1041,
+    "icon_id": 3,
+    "width": 256,
+    "height": 256,
+    "source_bits": 24,
+    "source_RT_ICON_sha256": "7f10a3830fb41c01acb097bd9416fead77c22519bdfa8c8a6609d8b7d768c579",
+    "PNG": "G:\\circus-runtime-work\\ph-settings-20261130\\standalone-final-v1\\game-icon-res\\drawable-nodpi\\ph_game_icon.png",
+    "PNG_sha256": "e0c76c970b6cabe80d1892257aa0c7f7a2bd20dd2028341f92ca1ea412cdd003",
+    "RGBA_sha256": "afed603ae90953b09f39e18caf68486a938436a32d12fc9fac856b44173c97ef",
+    "original_executable_executed_or_written": false,
+    "packaged_RGBA_pixels_equal_source": true,
+    "installed_ARGB": {
+      "width": 256,
+      "height": 256,
+      "ARGB_sha256": "ac78481a2cf6120a48d90822d550f941b9ca7178642be2f17b792951600303fc"
+    },
+    "packaged_resource": "res/drawable-nodpi-v4/ph_game_icon.png",
+    "icon_image_added_to_Git": false
+  },
+  "retained_game_assets": {
+    "files": 2254,
+    "bytes": 3141978481,
+    "index_sha256": "9d92fc4ef941dda5441cbc323738c8f865094c5e55b41ef81c7088af005ea71f",
+    "same_as_0_14_18_index": true,
+    "prepared_assets_manifest_sha256": "305c6da47ffe10496f0b81f3a9c27dae243ff915ca30a781adada4296e793ad9",
+    "new_transcoding": false,
+    "whole_game_extracted": false
+  },
+  "source": {
+    "frozen_inputs": 872,
+    "frozen_inputs_all_match_live": true,
+    "input_manifest": {
+      "path": "G:\\circus-runtime-work\\ph-settings-20261130\\android-final-v1\\input-manifest.json",
+      "bytes": 112718,
+      "sha256": "cc85fb8a900509ed03f4b2d8433e4139a3382f7ea52c994206daa7231c908df1"
+    },
+    "build_result": {
+      "path": "G:\\circus-runtime-work\\ph-settings-20261130\\android-final-v1\\result.json",
+      "bytes": 695,
+      "sha256": "f86d60741b0d6c43a33b8309a6a9aba1142a33b16408fc20d0c0c8b7667489c8"
+    },
+    "base_runtime": {
+      "path": "G:\\circus-runtime-work\\ph-settings-20261130\\android-final-v1\\workspace\\build\\android\\circus-core-debug.apk",
+      "bytes": 12887912,
+      "sha256": "1f5bf270e4e8c4ab6154550fc488f64c6bcd3feb3ac382de45d00de70722e261"
+    },
+    "production_sources_modified_after_freeze": false
+  },
+  "update_compatibility": {
+    "same_package_as_0_14_18": true,
+    "same_signing_certificate": true,
+    "version_code_increased": true,
+    "emulator_test_app_backed_up_before_space_recovery": true,
+    "old_private_data_restored_before_checks": true,
+    "in_place_upgrade_performed_on_emulator": false,
+    "backup": {
+      "path": "G:\\circus-runtime-work\\ph-settings-20261130\\emulator-test-backup\\data.tar",
+      "bytes": 21232128,
+      "sha256": "de12d327387860e4103d665a9c6d0b7f54841affe8e8e888daeab046a72e1d44"
+    },
+    "other_generic_runtime_removed_or_changed": false
+  },
+  "original_game_EXE_executed_or_written": false,
+  "game_assets_or_font_added_to_Git": false,
+  "whole_game_or_all_phone_scenes_retested": false
+}

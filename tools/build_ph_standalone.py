@@ -13,11 +13,11 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
+from extract_pe_icon import extract_icon
 
 ROOT = Path(__file__).resolve().parent.parent
 ANDROID = '{http://schemas.android.com/apk/res/android}'
 PACKAGE = 'org.circus.dc4ph.cn'
-VERSION = '0.14.18-ph-standalone-dev'
 LIMIT = (1 << 32) - 1
 
 def sha(path):
@@ -76,10 +76,18 @@ def main():
     root = ET.parse(args.source_root/'runtime/android/AndroidManifest.xml').getroot()
     original = root.attrib['package']
     root.set('package', PACKAGE)
-    root.set(ANDROID+'versionCode', '48')
-    root.set(ANDROID+'versionName', VERSION)
+    version_code=int(root.get(ANDROID+'versionCode'))
+    version=root.get(ANDROID+'versionName')
+    if version_code<48 or not version:
+        raise RuntimeError('Standalone version must come from a reviewed runtime manifest')
     app = root.find('application')
     app.set(ANDROID+'label', 'D.C.4 Plus Harmony')
+    icon_source=next(source for entry,source in entries if entry['path'].lower()=='dc4phdl.exe')
+    icon_resources=out/'game-icon-res'
+    icon=extract_icon(icon_source,icon_resources/'drawable-nodpi/ph_game_icon.png')
+    (out/'game-icon.json').write_text(json.dumps(icon,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    app.set(ANDROID+'icon','@drawable/ph_game_icon')
+    app.set(ANDROID+'roundIcon','@drawable/ph_game_icon')
     ET.SubElement(app, 'meta-data', {ANDROID+'name': 'circus.bundled_game', ANDROID+'value': 'true'})
     for node in root.iter():
         name = node.get(ANDROID+'name')
@@ -108,7 +116,7 @@ def main():
     bt = args.sdk/'build-tools/36.0.0'
     java = args.java_home/'bin/java.exe'
     resource_apk = out/'resources.apk'
-    run([bt/'aapt.exe', 'package', '-f', '-M', manifest, '-S', args.source_root/'runtime/android/res', '-I', args.sdk/'platforms/android-36/android.jar', '-A', args.source_root/'runtime/android/assets', '-F', resource_apk], out, 'resources')
+    run([bt/'aapt.exe', 'package', '-f', '-M', manifest, '-S', icon_resources, '-S', args.source_root/'runtime/android/res', '-I', args.sdk/'platforms/android-36/android.jar', '-A', args.source_root/'runtime/android/assets', '-F', resource_apk], out, 'resources')
     unsigned = out/'unsigned.apk'
     # Python conservatively defaults to 2GiB, while ZIP32 unsigned offsets
     # cover 4GiB. No individual entry or central-directory offset exceeds u32.
@@ -141,7 +149,7 @@ def main():
                 print('Packed', number, '/', len(entries), flush=True)
     aligned = out/'aligned.apk'
     run([bt/'zipalign.exe', '-f', '4', unsigned, aligned], out, 'align')
-    apk = out/'DC4PH-cn-standalone-0.14.18.apk'
+    apk = out/('DC4PH-cn-standalone-'+version.split('-')[0]+'.apk')
     signer = [java, '-Xmx1024m', '-jar', bt/'lib/apksigner.jar']
     run([*signer, 'sign', '--ks', args.signing_key, '--ks-pass', 'pass:android', '--key-pass', 'pass:android', '--min-sdk-version', '26', '--v1-signing-enabled', 'false', '--v2-signing-enabled', 'true', '--v3-signing-enabled', 'true', '--v4-signing-enabled', 'false', '--out', apk, aligned], out, 'sign')
     run([*signer, 'verify', '--verbose', '--print-certs', apk], out, 'verify')
@@ -151,7 +159,7 @@ def main():
             info = package.getinfo('assets/'+entry['asset'])
             if info.compress_type != zipfile.ZIP_STORED or info.file_size != entry['length'] or info.extract_version >= 45:
                 raise RuntimeError('Game assets must be directly readable ZIP32 STORED entries')
-    result = {'schema': 1, 'package': PACKAGE, 'version': VERSION, 'version_code': 48, 'created_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'apk': str(apk), 'bytes': apk.stat().st_size, 'sha256': sha(apk), 'base_runtime_apk': str(args.runtime_apk), 'base_runtime_sha256': sha(args.runtime_apk), 'asset_preparation': str(args.assets), 'asset_preparation_sha256': sha(args.assets), 'index_sha256': hashlib.sha256(index_bytes).hexdigest(), 'files': len(entries), 'asset_bytes': sum(entry['length'] for entry, _ in entries), 'converted_images': sum('image' in entry for entry, _ in entries), 'game_assets_included': True, 'game_or_font_added_to_Git': False, 'assets_stored_without_first_launch_extraction': True, 'original_game_executed_or_written': False, 'runtime_source_root': str(args.source_root)}
+    result = {'schema': 1, 'package': PACKAGE, 'version': version, 'version_code': version_code, 'created_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'apk': str(apk), 'bytes': apk.stat().st_size, 'sha256': sha(apk), 'base_runtime_apk': str(args.runtime_apk), 'base_runtime_sha256': sha(args.runtime_apk), 'asset_preparation': str(args.assets), 'asset_preparation_sha256': sha(args.assets), 'index_sha256': hashlib.sha256(index_bytes).hexdigest(), 'files': len(entries), 'asset_bytes': sum(entry['length'] for entry, _ in entries), 'converted_images': sum('image' in entry for entry, _ in entries), 'game_assets_included': True, 'game_or_font_added_to_Git': False, 'assets_stored_without_first_launch_extraction': True, 'original_game_executed_or_written': False, 'runtime_source_root': str(args.source_root), 'game_EXE_icon': icon}
     (out/'package-report.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     print(json.dumps(result, ensure_ascii=False), flush=True)
 

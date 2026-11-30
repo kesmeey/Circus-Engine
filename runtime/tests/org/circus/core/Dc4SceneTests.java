@@ -47,6 +47,16 @@ public final class Dc4SceneTests {
         s.command(h,"ph.scene.resource",new int[]{1},raw("OWNED"));check(h.scene.slots[1].x==91&&h.scene.slots[1].y==32&&!h.scene.novelMode,"PH:n preserves the background object only during image binding");
         ByteArrayOutputStream latchBytes=new ByteArrayOutputStream();s.save(new DataOutputStream(latchBytes));Dc4SceneCommands latchCopy=new Dc4SceneCommands();latchCopy.load(new DataInputStream(new ByteArrayInputStream(latchBytes.toByteArray())));check(latchCopy.cameraLatch,"PH scene snapshots preserve the native camera latch separately from message mode");
         s.command(h,"ph.scene.background",new int[0],raw(":r"));s.command(h,"ph.scene.resource",new int[]{1},raw("OWNED"));check(!s.cameraLatch&&!h.scene.novelMode&&h.scene.slots[1].x==0,"PH49:r restores normal background-object reset while retaining regular dialogue");
+        h.phScene.command(h,"ph.scene.background",new int[0],raw(":n"));h.scene.slots[1].x=-320;h.scene.slots[1].y=-180;h.scene.slots[1].centered=true;
+        h.scene.camera.start(0,150,300,-200);h.scene.camera.start(1,175,100,50);h.scene.camera.elapse(123);
+        float storyZoom=h.scene.camera.zoom,storyX=h.scene.camera.x,storyY=h.scene.camera.y;long storyTime=h.scene.camera.elapsed;
+        h.enterSystem();
+        check(h.scene.camera.isPh()&&h.scene.camera.zoom==100&&h.scene.camera.x==0&&h.scene.camera.y==0&&!h.scene.camera.active(),"PH system screens use an identity camera even during a story camera animation");
+        check(h.systemScene.camera.zoom==storyZoom&&h.systemScene.camera.x==storyX&&h.systemScene.camera.y==storyY&&h.systemScene.camera.elapsed==storyTime&&h.systemScene.camera.active(),"System entry captures the original story camera before resetting its independent viewport");
+        h.scene.camera.elapse(500);check(h.systemScene.camera.elapsed==storyTime,"Menu animation cannot advance the captured story camera");
+        check(!h.phScene.cameraLatch&&h.systemScene.layers[1].x==-320&&h.systemScene.layers[1].y==-180&&h.systemScene.layers[1].centered,"System entry clears the live retention latch and preserves the captured story background transform");
+        h.command("ph.scene.resource",new int[]{1},raw("OWNED"));h.command("ph.scene.background",new int[0],raw("OWNED"));h.phScene.prepare(h);h.scene.publish();
+        check(h.scene.slots[1].x==0&&h.scene.slots[1].y==0&&!h.scene.slots[1].centered,"A system background replaces the centered story object at its own origin");
         return n;
     }
 }

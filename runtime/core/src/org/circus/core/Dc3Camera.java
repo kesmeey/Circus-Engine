@@ -14,6 +14,8 @@ public final class Dc3Camera {
     /** Opt in only for the PH ABB6 host; existing camera streams stay unchanged. */
     public void enablePh(){ph=true;}
     public boolean isPh(){return ph;}
+    /** A system-screen viewport is independent from its captured story camera. */
+    public void resetView(){zoom=z0=z1=100;x=y=x0=y0=x1=y1=0;elapsed=duration=0;}
     public void start(int mode,int percent,int dx,int dy)throws IOException {
         if(mode<0||mode>1||percent<1||percent>10000)throw new IOException("Unsupported camera mode/range");
         int limitX=ph?639:512,limitY=ph?359:288;

@@ -20,9 +20,15 @@ public final class DesktopDd extends DesktopEngine {
     private long savedProgressRevision;
     private final Dc3NativeData nativeData;
     private final DesktopTransitionMask transitionMask=new DesktopTransitionMask();
-    private BufferedImage transitionFrame;
-    private final DesktopImageCache<Picture> pictures=new DesktopImageCache<>(Picture::residentBytes);
-    private static final class Picture {final Crx.Image raw;final BufferedImage image,opaque;Picture(BufferedImage b){raw=new Crx.Image(0,0,b.getWidth(),b.getHeight(),32,new byte[0],null);image=opaque=b;}Picture(Crx.Image r){raw=r;image=new BufferedImage(r.width,r.height,BufferedImage.TYPE_INT_ARGB);image.setRGB(0,0,r.width,r.height,r.argb(true),0,r.width);opaque=new BufferedImage(r.width,r.height,BufferedImage.TYPE_INT_ARGB);opaque.setRGB(0,0,r.width,r.height,r.argb(),0,r.width);}private static long rawBytes(Crx.Image r){return 1024L+r.pixels.length+(r.palette==null?0:4L*r.palette.length);}static long constructionBytes(Crx.Image r){return rawBytes(r)+12L*r.width*r.height;}long residentBytes(){return rawBytes(raw)+4L*image.getWidth()*image.getHeight()+(opaque==image?0:4L*opaque.getWidth()*opaque.getHeight());}}
+    private BufferedImage transitionFrame,transitionBase;private Dc3Scene.Frame transitionFrom;
+    private final DesktopImageCache<Picture> pictures=DesktopImageCache.forScene(Picture::residentBytes);
+    static final class Picture {
+        final int x,y;final BufferedImage image,opaque;
+        Picture(BufferedImage b){x=y=0;image=opaque=b;}
+        Picture(Crx.Image r){x=r.x;y=r.y;int[] pixels=r.argb();opaque=new BufferedImage(r.width,r.height,BufferedImage.TYPE_INT_ARGB);opaque.setRGB(0,0,r.width,r.height,pixels,0,r.width);boolean keyed=false;if(r.bpp!=32)for(int c:pixels)if((c&0xffffff)==0xff00ff){keyed=true;break;}if(keyed){for(int n=0;n<pixels.length;n++)if((pixels[n]&0xffffff)==0xff00ff)pixels[n]=0;image=new BufferedImage(r.width,r.height,BufferedImage.TYPE_INT_ARGB);image.setRGB(0,0,r.width,r.height,pixels,0,r.width);}else image=opaque;}
+        static long constructionBytes(Crx.Image r){return 1024L+r.pixels.length+(r.palette==null?0:4L*r.palette.length)+12L*r.width*r.height;}
+        long residentBytes(){return 1024L+4L*image.getWidth()*image.getHeight()+(opaque==image?0:4L*opaque.getWidth()*opaque.getHeight());}
+    }
     public DesktopDd(CircusResources r,TextCodec c,boolean audit)throws IOException{super(r,c,audit,r.profileId.equals("dc4ph-abb6")?1280:1024,r.profileId.equals("dc4ph-abb6")?720:576);nativeData=new Dc3NativeData(r,c);host=Dc3Host.create(r,c,true);host.settingsLoader=this::reloadSettings;captures=new DesktopCaptures(width,height,this::drawCapture);host.captureRenderer=captures;vm=new MesVm(r.scripts(),host,"START");Path p=saveDirectory.resolve("progress.dat");if(!audit&&Files.exists(p))loadProgress(host.state,Files.readAllBytes(p));if(!audit)recoverGallerySaves();savedProgressRevision=host.state.progressRevision;scanSaves();}
     public MesVm vm(){return vm;}
     public void tick(long elapsed)throws Exception{
@@ -117,7 +123,7 @@ public final class DesktopDd extends DesktopEngine {
     private void dialogue(Graphics2D g)throws IOException{
         int bodyIndex=host.scene.novelMode?3:0,nameIndex=host.scene.novelMode?4:1;Dc3Ui.Panel p=host.ui.templates[bodyIndex],name=host.ui.templates[nameIndex];panel(g,p);if(!host.dialogue.shownSpeaker.isEmpty())panel(g,name);
         if(p==null)throw new IOException("Original dialogue template missing");
-        for(int slot:new int[]{host.scene.layout.face,host.scene.layout.face+1}){Picture face=picture(host.scene.slots[slot].resource);if(face!=null)g.drawImage(face.image,host.ui.messageX+face.raw.x,host.ui.messageY+face.raw.y,null);}
+        for(int slot:new int[]{host.scene.layout.face,host.scene.layout.face+1}){Picture face=picture(host.scene.slots[slot].resource);if(face!=null)g.drawImage(face.image,host.ui.messageX+face.x,host.ui.messageY+face.y,null);}
         if(name!=null&&!host.dialogue.shownSpeaker.isEmpty())for(Dc3Ui.Text t:name.texts)if(t.args[2]>0)text(g,host.dialogue.shownSpeaker,t.args[0],t.args[1],host instanceof Dc4Host&&t.args[2]>=99?32:t.args[2],t.args[3],width-t.args[0]-30);
         for(Dc3Ui.Text t:p.texts)if(t.args[2]>0)text(g,visibleBody(),t.args[0],t.args[1],host instanceof Dc4Host&&t.args[2]>=99?32:t.args[2],t.args[3],width-t.args[0]-60);
         panel(g,messageControls());
@@ -140,9 +146,9 @@ public final class DesktopDd extends DesktopEngine {
                 // In the common37->49->B4 chain this cancels37's raw center.
                 g.translate(t.x+px-fit.left+(live?host.scene.displacement(motion,0):0),t.y+py-fit.top+(live?host.scene.displacement(motion,1):0));
                 g.scale(fit.scaleX,fit.scaleY);g.translate(-px,-py);
-                g.setComposite(AlphaComposite.SrcOver.derive(t.alpha/255f));g.drawImage(p.image,p.raw.x,p.raw.y,null);
+                g.setComposite(AlphaComposite.SrcOver.derive(t.alpha/255f));g.drawImage(p.image,p.x,p.y,null);
             }else{
-                g.translate(t.x+t.pivotX+(live?host.scene.displacement(motion,0):0),t.y+t.pivotY+(live?host.scene.displacement(motion,1):0));g.scale(t.scaleX/100f,t.scaleY/100f);g.translate(-t.pivotX,-t.pivotY);g.setComposite(AlphaComposite.SrcOver.derive(t.alpha/255f));g.drawImage(p.image,l.centered?(width-p.image.getWidth())/2:p.raw.x,l.centered?(height-p.image.getHeight())/2:p.raw.y,null);
+                g.translate(t.x+t.pivotX+(live?host.scene.displacement(motion,0):0),t.y+t.pivotY+(live?host.scene.displacement(motion,1):0));g.scale(t.scaleX/100f,t.scaleY/100f);g.translate(-t.pivotX,-t.pivotY);g.setComposite(AlphaComposite.SrcOver.derive(t.alpha/255f));g.drawImage(p.image,l.centered?(width-p.image.getWidth())/2:p.x,l.centered?(height-p.image.getHeight())/2:p.y,null);
             }
             g.setTransform(old);g.setComposite(alpha);
         }
@@ -170,19 +176,20 @@ public final class DesktopDd extends DesktopEngine {
         }
         if(ps.particles.isEmpty())return;Picture p=picture(name);if(p==null)return;Composite old=g.getComposite();for(Dc3Petals.Particle a:ps.particles)if(a.group==group){g.setComposite(AlphaComposite.SrcOver.derive(Math.max(0,Math.min(1,a.alpha))));int sx=a.frame*32,sy=a.row*28,x=(int)ps.x(a),y=(int)a.y;g.drawImage(p.image,x,y,x+28,y+28,sx,sy,sx+28,sy+28,null);}g.setComposite(old);
     }
-    private void clearTransitionBuffers(){transitionMask.clear();if(transitionFrame!=null){transitionFrame.flush();transitionFrame=null;}}
+    private void clearTransitionBuffers(){transitionMask.clear();if(transitionFrame!=null){transitionFrame.flush();transitionFrame=null;}if(transitionBase!=null){transitionBase.flush();transitionBase=null;}transitionFrom=null;}
     public BufferedImage render()throws IOException{host.ui.checkBounds();BufferedImage image=new BufferedImage(width,height,BufferedImage.TYPE_INT_ARGB);Graphics2D g=image.createGraphics();try{g.setColor(Color.BLACK);g.fillRect(0,0,width,height);g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,RenderingHints.VALUE_TEXT_ANTIALIAS_ON);scene(g,host.scene.slots,host.scene.quads,host.scene.camera,host.scene.petals,host.scene.fog,host.scene.clouds,host.scene.environmentTime,true);
             Dc3Transition f=host.scene.fade;
             if(!f.active())clearTransitionBuffers();
             else if(f.mode==3){clearTransitionBuffers();g.setColor(new Color(1f,1f,1f,1-Math.abs(f.progress()*2-1)));g.fillRect(0,0,width,height);}
             else{
-                // Repaint an opaque base each frame: a prior mask must not accumulate alpha.
-                // Keep only one scratch image, including ordinary crossfades with no mask.
+                // Rasterize the frozen old scene once, then reset the mask scratch
+                // from that opaque base each frame so alpha never accumulates.
                 if(transitionFrame==null)transitionFrame=new BufferedImage(width,height,BufferedImage.TYPE_INT_ARGB);
+                if(transitionBase==null||transitionFrom!=f.from){if(transitionBase!=null)transitionBase.flush();transitionBase=new BufferedImage(width,height,BufferedImage.TYPE_INT_ARGB);Graphics2D base=transitionBase.createGraphics();try{base.setColor(Color.BLACK);base.fillRect(0,0,width,height);scene(base,f.from.layers,f.from.quads,f.from.camera,f.from.petals,f.from.fog,f.from.clouds,f.from.environmentTime,false);}finally{base.dispose();}transitionFrom=f.from;}
                 BufferedImage before=transitionFrame;
                 try{
                     Graphics2D bg=before.createGraphics();
-                    try{bg.setColor(Color.BLACK);bg.fillRect(0,0,width,height);scene(bg,f.from.layers,f.from.quads,f.from.camera,f.from.petals,f.from.fog,f.from.clouds,f.from.environmentTime,false);}finally{bg.dispose();}
+                    try{bg.drawImage(transitionBase,0,0,null);}finally{bg.dispose();}
                     Picture mask=picture(f.mask);
                     if(mask!=null&&f.mode!=16)transitionMask.apply(before,mask.image,f);
                     else{transitionMask.clear();g.setComposite(AlphaComposite.SrcOver.derive(1-f.progress()));}
@@ -195,7 +202,7 @@ public final class DesktopDd extends DesktopEngine {
             }
             if(host instanceof Dc4Host&&((Dc4Host)host).phAnimation.active()){
                 Dc4Animation animation=((Dc4Host)host).phAnimation;Picture frame=picture(animation.resource());
-                if(frame!=null)g.drawImage(frame.image,animation.x()+frame.raw.x,animation.y()+frame.raw.y,null);
+                if(frame!=null)g.drawImage(frame.image,animation.x()+frame.x,animation.y()+frame.y,null);
             }
             if(host.ppScrollCredits.active()){drawPpScrollCredits(g);return image;}
             if(host instanceof Dc4Host&&((Dc4Host)host).phCredits.active()){drawPhCredits(g,((Dc4Host)host).phCredits);return image;}
@@ -243,7 +250,7 @@ public final class DesktopDd extends DesktopEngine {
             Dc3Scene.Frame f=new Dc3Scene.Frame();f.load(new DataInputStream(new ByteArrayInputStream(bytes)));AffineTransform old=g.getTransform();Shape clip=g.getClip();g.clipRect(48,y,128,72);g.translate(48,y);g.scale(.125,.125);scene(g,f.layers,f.quads,f.camera,f.petals,f.fog,f.clouds,f.environmentTime,false);g.setTransform(old);g.setClip(clip);
         }}
     }
-    private void creditPicture(Graphics2D g,String name,float x,float y,float scale,float alpha)throws IOException{Picture p=picture(name);if(p==null)return;AffineTransform t=g.getTransform();g.translate(x,y);g.scale(scale,scale);g.setComposite(AlphaComposite.SrcOver.derive(Math.max(0,Math.min(1,alpha))));g.drawImage(p.image,p.raw.x,p.raw.y,null);g.setComposite(AlphaComposite.SrcOver);g.setTransform(t);}
+    private void creditPicture(Graphics2D g,String name,float x,float y,float scale,float alpha)throws IOException{Picture p=picture(name);if(p==null)return;AffineTransform t=g.getTransform();g.translate(x,y);g.scale(scale,scale);g.setComposite(AlphaComposite.SrcOver.derive(Math.max(0,Math.min(1,alpha))));g.drawImage(p.image,p.x,p.y,null);g.setComposite(AlphaComposite.SrcOver);g.setTransform(t);}
     private void drawPpScrollCredits(Graphics2D g)throws IOException{
         PpScrollCredits c=host.ppScrollCredits;if(c.requestedPage()<0)return;
         g.setColor(Color.BLACK);g.fillRect(0,0,width,height);int split=PpScrollCredits.HEIGHT-c.offset();

@@ -21,6 +21,7 @@ public final class Dc4Host extends Dc3Host {
         scene.camera.enablePh();scene.published=scene.capture();
     }
     @Override public void attach(Variables variables){super.attach(variables);ordinary=variables;}
+    @Override public void enterSystem(){super.enterSystem();scene.camera.resetView();phScene.enterSystem(this);}
     /** Compatibility query inferred from the eight real ED BGM-completion
      * loops. The extracted40CC50 getter has no matching250 branch, so this
      * is deliberately PH-owned portable behavior, not claimed native proof.

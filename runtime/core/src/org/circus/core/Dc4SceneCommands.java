@@ -169,6 +169,9 @@ public final class Dc4SceneCommands {
     }
     public void elapse(Dc4Host h,long millis){sway.elapse(h,millis);if(effectMillis>0){effectMillis=(int)Math.max(0,effectMillis-Math.max(0,millis));if(effectMillis==0)clearEffect(h);}}
     public void reset(Dc4Host h){centerPending=fitPending=false;clearEffect(h);sway.reset(h);Arrays.fill(relativeBase,false);}
+    /** The caller snapshot retains story transforms; new system backgrounds
+     * must not inherit a story's49:n object-retention latch. */
+    public void enterSystem(Dc4Host h){reset(h);retainBackground=cameraLatch=false;}
     public void save(DataOutput out)throws IOException{out.writeInt(0x50485333);out.writeBoolean(centerPending);out.writeBoolean(fitPending);out.writeBoolean(retainBackground);out.writeBoolean(cameraLatch);out.writeInt(effectKind);out.writeInt(effectMillis);out.writeUTF(effectResource);out.writeInt(portraitVisible);out.writeInt(commentType);out.writeInt(commentOffset);out.writeBoolean(commentsVisible);out.writeInt(particleX);out.writeInt(particleY);out.writeInt(particleAngle);out.writeInt(particleTarget);out.writeInt(particleTicks);for(int i=0;i<5;i++){out.writeBoolean(relativeBase[i]);out.writeInt(relativeX[i]);out.writeInt(relativeY[i]);}sway.save(out);}
     public void load(DataInput in)throws IOException{
         if(in.readInt()!=0x50485333)throw new IOException("PH scene state version");centerPending=in.readBoolean();fitPending=in.readBoolean();retainBackground=in.readBoolean();cameraLatch=in.readBoolean();effectKind=in.readInt();effectMillis=in.readInt();effectResource=in.readUTF();portraitVisible=in.readInt();

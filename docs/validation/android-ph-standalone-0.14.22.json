@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "runtime_source_commit": "cf37638",
+  "profile": "dc4ph-abb6",
+  "package": "org.circus.dc4ph.cn",
+  "version": "0.14.22-ph-save-scene-dev",
+  "version_code": 52,
+  "apk": {
+    "filename": "DC4PH-cn-standalone-0.14.22.apk",
+    "bytes": 3155752036,
+    "sha256": "cb4708de79b0023f86fa808ce9165ae0bed4e83bd628b257c16501fedce107fd",
+    "signing_certificate_sha256": "eac9f2b2ac9d83250e1427a580a02d8d3d4f270d51b96ecf3865f86656c7097f",
+    "same_stored_resource_index_and_crcs_as_prior": true,
+    "frozen_runtime_dex_matches": true,
+    "original_exe_icon_matches_prior_apk": true
+  },
+  "older_save_recovery": {
+    "snapshot_format_unchanged": true,
+    "input": "Original route checkpoints saved with the 0.14.20 runtime, including the active stale overlay and its expired copy.",
+    "desktop_and_installed_android_first_frame": {
+      "corridor": {
+        "script": "DC4_KYO20190204A3",
+        "pc": 9156,
+        "actor_alpha_before_elapsed": 255,
+        "first_frame_overlay_absent": true,
+        "actor_fade_remaining_ms": 0
+      },
+      "classroom": {
+        "script": "DC4_KYO20190204A3",
+        "pc": 14913,
+        "actor_alpha_before_elapsed": 255,
+        "first_frame_overlay_absent": true,
+        "actor_fade_remaining_ms": 0
+      },
+      "classroom_after_expiry": {
+        "script": "DC4_KYO20190204A3",
+        "pc": 14913,
+        "actor_alpha_before_elapsed": 255,
+        "first_frame_overlay_absent": true,
+        "actor_fade_remaining_ms": 0
+      }
+    },
+    "explicit_fade_out_retained": {
+      "running_at_restore": {
+        "script": "DC4_KYO20190204A2",
+        "pc": 39634,
+        "actor_alpha_before_elapsed": 153,
+        "first_frame_overlay_absent": true,
+        "actor_fade_remaining_ms": 600
+      },
+      "completed_at_restore": {
+        "script": "DC4_KYO20190204A2",
+        "pc": 39634,
+        "actor_alpha_before_elapsed": 0,
+        "first_frame_overlay_absent": true,
+        "actor_fade_remaining_ms": 0
+      }
+    },
+    "emulator_screenshots_sha256": {
+      "corridor": "c45b9ef281243c95354bd612679266191f5967d6a796d809dd327ef8f8d05af3",
+      "classroom-live": "b8515c0a1cae01bf1839dc9d45cdc31b62b2c02901f72338cede7d8dffab65fa",
+      "scripted-exit-mid": "577dbc54f7c5a28929870fbf4c64240a3a02952ef0863e86ff385974a912f09b",
+      "scripted-exit-hidden": "72f331aa449967c837196942eed3be6910d690613c7b7c460ae94f7c63b54f8a"
+    }
+  },
+  "regression": {
+    "desktop_and_android_core_assertions_each": 1150699,
+    "android_profile_save_load_checks": 34,
+    "android_normal_and_skip_scene_checks": 1288,
+    "android_standalone_checks": 106,
+    "android_in_place_upgrade": true,
+    "older_app_state_and_fixture_files_sha256_identical": 14,
+    "android_private_bytes_after_exit": 61292383,
+    "desktop_main_route": {
+      "dialogues": 11529,
+      "scripts": 115,
+      "returned_to_title": true
+    },
+    "physical_phone_used": false
+  },
+  "evidence_sha256": {
+    "frozen_inputs": "d665d7bc70e7d3086bd0bf60653b8b01405fae6c50381d7265fba2b52c2d34a4",
+    "android_legacy_restore": "68e28bedb1a18ecad8c0c4ebad1925285beef68b314d9c6903319ee6c890fd7c",
+    "android_upgrade": "07e8082afd7589fa89f190410a7fe1f2cc0e50c2590d1632ce0774c49c20de4d",
+    "android_standalone": "a501c5900d6396f56cc370cf5d89a89cd7ec609027235863b650af705f5f93d7"
+  }
+}

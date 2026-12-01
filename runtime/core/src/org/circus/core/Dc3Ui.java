@@ -26,8 +26,20 @@ public final class Dc3Ui {
     }
     public static final class Text {
         public int[] args;public String text;public boolean button;
-        void save(DataOutput o)throws IOException{for(int n:args)o.writeInt(n);o.writeUTF(text);o.writeBoolean(button);}
-        void load(DataInput i)throws IOException{args=new int[4];for(int n=0;n<4;n++)args[n]=i.readInt();text=i.readUTF();button=i.readBoolean();}
+        int buttonIndex=-1;
+        boolean visible(int hovered,int pressed){
+            return buttonIndex<0||args[3]==(buttonIndex==pressed?2:buttonIndex==hovered?1:99);
+        }
+        void save(DataOutput o)throws IOException{
+            for(int n=0;n<3;n++)o.writeInt(args[n]);
+            // The native state is a 16-bit word. Older panels have no owner in the upper word.
+            o.writeInt(buttonIndex<0?args[3]:((buttonIndex+1)<<16)|args[3]);
+            o.writeUTF(text);o.writeBoolean(button);
+        }
+        void load(DataInput i)throws IOException{
+            args=new int[4];for(int n=0;n<4;n++)args[n]=i.readInt();text=i.readUTF();button=i.readBoolean();
+            if(button&&args[3]>=0x10000){buttonIndex=(args[3]>>>16)-1;args[3]&=0xffff;}
+        }
     }
     public static final class Panel {
         public int x,y,flags;public boolean focus,hidden;

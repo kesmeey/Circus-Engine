@@ -66,7 +66,8 @@ public final class SceneCaptures {
         return result;
     }
     private static void append(Dc3Ui.Panel result,Dc3Ui.Panel source,int hovered,int pressed,boolean modal,boolean checked,boolean exactCheckboxFlags,Variables variables)throws IOException {
-        if(source.hidden)return;Dc3Ui.Panel p=Dc3Ui.copy(source);result.quads.addAll(p.quads);for(Dc3Ui.Text t:p.texts){t.args[3]=t.args[2];result.texts.add(t);}
+        if(source.hidden)return;Dc3Ui.Panel p=Dc3Ui.copy(source);result.quads.addAll(p.quads);
+        for(Dc3Ui.Text t:p.texts)if(t.visible(hovered,pressed)){t.buttonIndex=-1;t.args[3]=t.args[2];result.texts.add(t);}
         for(int n=0;n<p.buttons.size();n++){Dc3Ui.Button b=p.buttons.get(n);int state=n==pressed?2:n==hovered?1:99;boolean checkbox=modal&&(exactCheckboxFlags?b.checkbox:b.action.equals(":c"));if(checkbox&&state==2)state=1;
             boolean found=false;Dc3Scene.Quad config=null;for(Dc3Ui.Sprite s:b.sprites){found|=s.state==state;if(s.state==5)config=s.quad;}
             for(Dc3Ui.Sprite s:b.sprites)if(s.state==(found?state:99)||checkbox&&checked&&s.state==2)result.quads.add(s.quad);

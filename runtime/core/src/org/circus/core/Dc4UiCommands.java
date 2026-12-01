@@ -123,6 +123,13 @@ public final class Dc4UiCommands {
             if(!click[selected].isEmpty())b.clickSound=sound(h,click[selected]);
             return true;
         }
+        case "ui.button_text":{
+            if(!smallCaption(bytes))return false;
+            require(!h.ui.current.buttons.isEmpty()&&h.ui.current.texts.size()<1024,"button caption");
+            // 419760 retains the last button and 418460 retains the state word.
+            h.ui.current.texts.add(buttonCaption(a,bytes,h.ui.current.buttons.size()-1));
+            return true;
+        }
         case "ph.ui.hover_sound":hover[selected]=TextCodec.cp932(bytes);return true;
         case "ph.ui.click_sound":click[selected]=TextCodec.cp932(bytes);return true;
         case "ph.ui.cursor_resource":cursor=TextCodec.cp932(bytes);if(cursor.equals("-"))cursor="";return true;
@@ -141,6 +148,40 @@ public final class Dc4UiCommands {
         }
         default:return false;
         }
+    }
+
+    private static boolean smallCaption(byte[] text){return text.length>=2&&text[0]=='@'&&text[1]=='s';}
+    private static Dc3Ui.Text buttonCaption(int[] args,byte[] bytes,int button)throws IOException{
+        Dc3Ui.Text text=new Dc3Ui.Text();
+        text.args=args.clone();text.text=TextCodec.cp932(bytes);text.button=true;text.buttonIndex=button;
+        return text;
+    }
+    private static boolean legacyCaption(Dc3Ui.Text text){
+        return text.button&&text.buttonIndex<0&&text.text.startsWith("@s");
+    }
+    void restoreSceneCaptions(Dc3Ui.Panel panel,MesScript script)throws IOException{
+        if(!script.name.regionMatches(true,0,"SCE_",0,4)||panel.texts.stream().noneMatch(Dc4UiCommands::legacyCaption))return;
+        // Legacy menu snapshots kept the text and buttons separately. The active
+        // buttons' exact actions identify their original caption records.
+        Map<String,Integer> buttons=new HashMap<>();
+        for(int i=0;i<panel.buttons.size();i++){
+            String action=panel.buttons.get(i).action;
+            if(!action.isEmpty())buttons.put(action,i);
+        }
+        List<Dc3Ui.Text> rebuilt=new ArrayList<>();
+        Integer owner=null;
+        for(MesScript.Record record:script.records()){
+            if(record.payloadOwner>=0)continue;
+            if(record.opcode==0x72){
+                byte[] action=script.stringPayload(record.end,record.offset).bytes;
+                owner=buttons.get(TextCodec.cp932(action));
+            }else if(record.opcode==0x76&&owner!=null){
+                byte[] bytes=script.stringPayload(record.end,record.offset).bytes;
+                if(smallCaption(bytes))rebuilt.add(buttonCaption(record.args,bytes,owner));
+            }
+        }
+        panel.texts.removeIf(Dc4UiCommands::legacyCaption);
+        panel.texts.addAll(rebuilt);
     }
 
     private static int sound(Dc4Host h,String source)throws IOException {

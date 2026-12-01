@@ -48,7 +48,8 @@ public final class DesktopDd extends DesktopEngine {
         if(host.autosaveGeneration!=savedAutoGeneration&&caller==null&&textWaiting()){savedAutoGeneration=host.autosaveGeneration;if(!audit){save(slot(2));scanSaves();persist();}}
         if(host.state.progressRevision!=savedProgressRevision)persist();
     }
-    public List<Control> controls(){List<Control> r=new ArrayList<>();if(host.ui.waiting){for(Dc3Ui.Button b:host.ui.current.buttons)if(!b.action.isEmpty()&&(!host.ui.noticeActive()||DdModalNotice.actionable(b)))r.add(new Control(b.action,b.left,b.top,b.right,b.bottom));if(host.ui.gridWaiting&&!host.ui.noticeActive())for(int n=0;n<host.ui.grid.size();n++){Dc3Ui.Button b=host.ui.grid.get(n);r.add(new Control("@slot:"+n,b.left,b.top,b.right,b.bottom));}}
+    private boolean phConfirmation(){return host instanceof Dc4Host&&host.ui.activeConfirmation>=0;}
+    public List<Control> controls(){List<Control> r=new ArrayList<>();if(host.ui.waiting){for(Dc3Ui.Button b:host.ui.current.buttons)if(!b.action.isEmpty()&&(!host.ui.noticeActive()||DdModalNotice.actionable(b)))r.add(new Control(b.action,b.left,b.top,b.right,b.bottom));if(host.ui.gridWaiting&&!host.ui.noticeActive()&&!phConfirmation())for(int n=0;n<host.ui.grid.size();n++){Dc3Ui.Button b=host.ui.grid.get(n);r.add(new Control("@slot:"+n,b.left,b.top,b.right,b.bottom));}}
         else if(host.choosing()){Dc3Ui.Panel p=host.ui.templates[11];if(p!=null)for(int n=0;n<host.choices().size()&&n+1<p.buttons.size();n++){Dc3Ui.Button b=p.buttons.get(n+1);r.add(new Control("@choice:"+n,b.left,b.top,b.right,b.bottom));}}
         else if(textWaiting()&&!hidden){Dc3Ui.Panel p=messageControls();if(p!=null)for(Dc3Ui.Button b:p.buttons)if(!b.action.isEmpty())r.add(new Control(b.action,b.left,b.top,b.right,b.bottom));}return r;
     }
@@ -57,10 +58,15 @@ public final class DesktopDd extends DesktopEngine {
         if(host instanceof Dc4Host)try{index=host.read(99,227)==0?9:10;}catch(IOException invalid){host.ui.nativeFailure(invalid);return null;}
         return host.ui.templates[index];
     }
-    public void scroll(int units)throws IOException{if(host.ui.noticeActive())return;if(host.history.active){host.history.scroll(units);Dc3Backlog.build(host.ui,host.history,resources.profile.id);return;}if(host.ui.gridWaiting&&host.list.active())host.write(99,246,host.list.clamp(host.read(99,246)+units*host.list.columns,host.ui.grid.size()));if(host.ui.gridWaiting&&!host.ui.actions[15].isEmpty())vm.activateMenu(ticket(),-15);}
+    public void scroll(int units)throws IOException{if(host.ui.noticeActive()||phConfirmation())return;if(host.history.active){host.history.scroll(units);Dc3Backlog.build(host.ui,host.history,resources.profile.id);return;}if(host.ui.gridWaiting&&host.list.active())host.write(99,246,host.list.clamp(host.read(99,246)+units*host.list.columns,host.ui.grid.size()));if(host.ui.gridWaiting&&!host.ui.actions[15].isEmpty())vm.activateMenu(ticket(),-15);}
     public void click(int x,int y,boolean right)throws Exception{
         host.inputMouseButton();
         if(host.ui.noticeActive()){int button=right?-1:host.ui.noticeHit(x,y);if(!right&&button>=0&&DdModalNotice.boundFill(host.ui.current.buttons.get(button))){drag(x,y,true);endDrag();}else if(right||button>=0)vm.activateMenu(ticket(),button);else{host.noticeCommonInput(2);vm.elapse(0);}return;}
+        if(phConfirmation()&&host.ui.waiting){
+            int button=right?-1:hit(x,y);
+            if(right||button>=0)vm.activateMenu(ticket(),button);
+            return;
+        }
         if(hidden){hidden=false;return;}if(!right&&drag(x,y,true)){endDrag();return;}
         if(host instanceof Dc4Host&&!host.ui.waiting&&vm.activateMenu(ticket(),right?-1:Dc4Host.PRIMARY_CLICK))return;
         if(right&&host.hasTimedInput()&&!host.ui.actions[3].isEmpty()){vm.activateMenu(ticket(),-1);return;}
@@ -69,6 +75,7 @@ public final class DesktopDd extends DesktopEngine {
         if(right){action(":menu");return;}vm.signalHost(ticket(),MesVm.HostSignal.ADVANCE);
     }
     public boolean drag(int x,int y,boolean begin)throws Exception{
+        if(phConfirmation())return false;
         if(host.ui.noticeActive()){
             if(begin){dragged=null;dragKind=0;int index=host.ui.noticeHit(x,y);if(index<0||!DdModalNotice.boundFill(host.ui.current.buttons.get(index)))return false;host.inputMouseButton();dragged=host.ui.current.buttons.get(index);dragKind=3;host.ui.hovered=host.ui.pressed=index;}
             if(dragKind!=3||dragged==null)return false;Integer value=DdBoundControl.drag(DdBoundControl.Binding.zero(),x);if(value!=null)vm.variables.write(0,0,value);host.ui.updateBoundSprites();return true;
@@ -119,12 +126,13 @@ public final class DesktopDd extends DesktopEngine {
     }
     private void quad(Graphics2D g,Dc3Scene.Quad q)throws IOException{Picture p=picture(host.uiSurface(q.resource));if(p==null)return;g.drawImage(q.opaque?p.opaque:p.image,q.x,q.y,q.x+q.width,q.y+q.height,q.sx,q.sy,q.sx+q.width,q.sy+q.height,null);}
     private void button(Graphics2D g,Dc3Ui.Button b,int state)throws IOException{boolean found=false;for(Dc3Ui.Sprite s:b.sprites)if(s.state==state)found=true;for(Dc3Ui.Sprite s:b.sprites)if(s.state==(found?state:99)||s.state==0&&state==99)quad(g,s.quad);}
-    private void panel(Graphics2D g,Dc3Ui.Panel p)throws IOException{if(p==null||p.hidden)return;for(Dc3Scene.Quad q:p.quads)quad(g,q);for(Dc3Ui.Button b:p.buttons)for(Dc3Ui.Sprite s:b.sprites)if(s.state==99||s.state==0)quad(g,s.quad);for(Dc3Ui.Text t:p.texts)if(!t.text.isEmpty())text(g,codec.apply(t.text),t.args[0],t.args[1],32,t.args[3],width-t.args[0]);}
+    private void panel(Graphics2D g,Dc3Ui.Panel p)throws IOException{if(p==null||p.hidden)return;for(Dc3Scene.Quad q:p.quads)quad(g,q);for(Dc3Ui.Button b:p.buttons)for(Dc3Ui.Sprite s:b.sprites)if(s.state==99||s.state==0)quad(g,s.quad);for(Dc3Ui.Text t:p.texts)if(!t.text.isEmpty())drawUiText(g,t,t.args[3]);}
     private void sliders(Graphics2D g)throws IOException{sliders(g,host.ui.current);}
     private void sliders(Graphics2D g,Dc3Ui.Panel panel)throws IOException{if((!host.ui.waiting&&!host.ui.framePanelVisible())||panel==null)return;for(Dc3Ui.Button b:panel.buttons){Dc3Scene.Quad config=null;for(Dc3Ui.Sprite s:b.sprites)if(s.state==5)config=s.quad;if(config==null)continue;int value=vm.variables.read(config.sy,config.width),offset=(config.y-config.x)*Math.max(0,Math.min(config.sx-1,value))/Math.max(1,config.sx-1);
         for(Dc3Ui.Sprite s:b.sprites){Dc3Scene.Quad q=s.quad;Shape old=g.getClip();AffineTransform tr=g.getTransform();if(s.state==2){g.clipRect(config.x,0,Math.max(0,offset),height);quad(g,q);}else if(s.state==6){g.translate(offset,0);quad(g,q);}g.setClip(old);g.setTransform(tr);}}
     }
-    private void text(Graphics2D g,String s,int x,int y,int leading,int style,int w){g.setFont(new Font("Microsoft YaHei",Font.PLAIN,24));int color=(capturePalette==null?host.ui.palette:capturePalette)[style&63];g.setColor(new Color(color==0?0xffffffff:color,true));int at=x,base=y+24;for(int pos=0;pos<s.length();){int cp=s.codePointAt(pos);String c=new String(Character.toChars(cp));pos+=Character.charCount(cp);int cw=g.getFontMetrics().stringWidth(c);if(cp==10||at+cw>x+w){at=x;base+=Math.max(24,leading);if(cp==10)continue;}if((style&0x80)!=0){g.setColor(new Color(0,55,90,210));for(int dx=-1;dx<=1;dx++)for(int dy=-1;dy<=1;dy++)if(dx!=0||dy!=0)g.drawString(c,at+dx,base+dy);g.setColor(new Color(color==0?0xffffffff:color,true));}g.drawString(c,at,base);at+=cw;}}
+    private void text(Graphics2D g,String s,int x,int y,int leading,int style,int w){text(g,s,x,y,leading,style,w,24);}
+    private void text(Graphics2D g,String s,int x,int y,int leading,int style,int w,int size){g.setFont(new Font("Microsoft YaHei",Font.PLAIN,size));int color=(capturePalette==null?host.ui.palette:capturePalette)[style&63];g.setColor(new Color(color==0?0xffffffff:color,true));int at=x,base=y+size;for(int pos=0;pos<s.length();){int cp=s.codePointAt(pos);String c=new String(Character.toChars(cp));pos+=Character.charCount(cp);int cw=g.getFontMetrics().stringWidth(c);if(cp==10||at+cw>x+w){at=x;base+=Math.max(size,leading);if(cp==10)continue;}if((style&0x80)!=0){g.setColor(new Color(0,55,90,210));for(int dx=-1;dx<=1;dx++)for(int dy=-1;dy<=1;dy++)if(dx!=0||dy!=0)g.drawString(c,at+dx,base+dy);g.setColor(new Color(color==0?0xffffffff:color,true));}g.drawString(c,at,base);at+=cw;}}
     private void dialogue(Graphics2D g)throws IOException{
         int bodyIndex=host.scene.novelMode?3:0,nameIndex=host.scene.novelMode?4:1;Dc3Ui.Panel p=host.ui.templates[bodyIndex],name=host.ui.templates[nameIndex];panel(g,p);if(!host.dialogue.shownSpeaker.isEmpty())panel(g,name);
         if(p==null)throw new IOException("Original dialogue template missing");
@@ -213,7 +221,8 @@ public final class DesktopDd extends DesktopEngine {
             if(host instanceof Dc4Host&&((Dc4Host)host).phCredits.active()){drawPhCredits(g,((Dc4Host)host).phCredits);return image;}
             if(host.credits.active()){drawCredits(g);return image;}
             if(textWaiting()&&!hidden)dialogue(g);
-            if(host.ui.noticeActive()){
+            if(host.ui.noticeActive()||phConfirmation()){
+                // PH's 59 wait presents the confirmation over the visible grid.
                 for(Dc3Scene.Quad q:host.ui.visibleUnderlay())quad(g,q);uiTexts(g,host.ui.underlay);sliders(g,host.ui.underlay);
                 if(host.history.active)drawHistory(g);if(host.ui.gridWaiting)drawGrid(g);
                 for(Dc3Scene.Quad q:host.ui.visibleCurrent())quad(g,q);uiTexts(g,host.ui.current);
@@ -226,7 +235,17 @@ public final class DesktopDd extends DesktopEngine {
             drawPhComments(g);
             if(host.choosing()){Dc3Ui.Panel p=host.ui.templates[11];if(p==null||p.buttons.size()<=host.choices().size())throw new IOException("Original choice template missing");for(int n=0;n<host.choices().size();n++){Dc3Ui.Button b=p.buttons.get(n+1);button(g,b,n==pressedControl?2:n==hovered?1:99);Dc3Ui.Text style=p.texts.size()>n*3?p.texts.get(n*3):null;if(style==null)throw new IOException("Original choice text position missing");text(g,host.choices().get(n).caption,style.args[0],style.args[1],32,style.args[2],b.right-style.args[0]-20);}}
         }finally{g.dispose();}return image;}
-    private void uiTexts(Graphics2D g,Dc3Ui.Panel panel){if(panel!=null&&!panel.hidden)for(Dc3Ui.Text t:panel.texts)if(!t.text.isEmpty())text(g,codec.apply(t.text),t.args[0],t.args[1],32,t.args[2],width-t.args[0]);}
+    private void uiTexts(Graphics2D g,Dc3Ui.Panel panel){
+        if(panel==null||panel.hidden)return;
+        int hovered=panel==host.ui.current?host.ui.hovered:-1,pressed=panel==host.ui.current?host.ui.pressed:-1;
+        for(Dc3Ui.Text t:panel.texts)if(!t.text.isEmpty()&&t.visible(hovered,pressed))drawUiText(g,t,t.args[2]);
+    }
+    private void drawUiText(Graphics2D g,Dc3Ui.Text t,int style){
+        int x=t.args[0],y=t.args[1];
+        // The PH scene titles are authored CP932. Native @s selects the 20px font.
+        if(host instanceof Dc4Host&&t.button&&t.text.startsWith("@s"))text(g,t.text.substring(2),x,y,32,style,width-x,20);
+        else text(g,codec.apply(t.text),x,y,32,style,width-x);
+    }
     private void drawPhComments(Graphics2D g)throws IOException{
         if(!(host instanceof Dc4Host))return;Dc4Host ph=(Dc4Host)host;Dc4SceneCommands state=ph.phScene;
         int count=ph.phSpeech.commentCount();if(!state.commentsVisible||count==0)return;
@@ -285,7 +304,7 @@ public final class DesktopDd extends DesktopEngine {
             Dc3Ui.Button bounds=host.ui.grid.get(n);
             int slot=host.gridSlot(n),x=bounds.left,y=bounds.top;
             g.drawImage(p.image,x,y,x+447,y+105,2,21,449,126,null);
-            boolean hover=bounds.contains(host.ui.pointerX,host.ui.pointerY);
+            boolean hover=!phConfirmation()&&bounds.contains(host.ui.pointerX,host.ui.pointerY);
             int frame=hover?148:16;
             BufferedImage thumb=thumbnails.get(slot);if(thumb!=null)g.drawImage(thumb,x+16,y+16,125,71,null);
             g.drawImage(p.image,x+14,y+14,x+143,y+89,frame,127,frame+129,202,null);

@@ -67,14 +67,23 @@ public final class PhStandaloneInstrumentation extends Instrumentation {
             int[] pixels=image.getRGB(0,0,1280,720,null,0,1280);ByteBuffer b=ByteBuffer.allocate(pixels.length*4);for(int p:pixels)b.putInt(p);return Binary.sha256(b.array());
         }finally{image.flush();}});
     }
-    private void touch(String action)throws Exception{
-        phase="Stage touch "+action;int[] point=worker(()->{for(DesktopEngine.Control c:engine().controls())if(c.action.equals(action))return new int[]{(c.left+c.right)/2,(c.top+c.bottom)/2};throw new IOException("Missing original standalone control "+action+" in "+engine().scriptName());});
-        check(point[0]>=0&&point[0]<1280&&point[1]>=0&&point[1]<720,"Original control center is on canvas: "+action);present();
-        int[] size=new int[2];runOnMainSync(()->{size[0]=activity.stage.getWidth();size[1]=activity.stage.getHeight();});check(size[0]>0&&size[1]>0,"Real Stage is laid out");
-        float scale=Math.min(size[0]/1280f,size[1]/720f),x=(size[0]-1280*scale)/2+point[0]*scale,y=(size[1]-720*scale)/2+point[1]*scale;
-        runOnMainSync(()->{long now=SystemClock.uptimeMillis();MotionEvent down=MotionEvent.obtain(now,now,MotionEvent.ACTION_DOWN,x,y,0),up=MotionEvent.obtain(now,now+40,MotionEvent.ACTION_UP,x,y,0);try{activity.stage.dispatchTouchEvent(down);activity.stage.dispatchTouchEvent(up);}finally{down.recycle();up.recycle();}});
-        worker(()->null);inputs.add(Json.obj("action",action,"game_pointer",point,"Stage_pointer",new float[]{x,y},"input","Real Stage.dispatchTouchEvent ACTION_DOWN/UP"));settle();
+    private int[] controlPoint(String action)throws Exception{
+        return worker(()->{for(DesktopEngine.Control c:engine().controls())if(c.action.equals(action))return new int[]{(c.left+c.right)/2,(c.top+c.bottom)/2};throw new IOException("Missing original standalone control "+action+" in "+engine().scriptName());});
     }
+    private float[] stagePoint(int[] point)throws Exception{
+        int[] size=new int[2];runOnMainSync(()->{size[0]=activity.stage.getWidth();size[1]=activity.stage.getHeight();});
+        check(size[0]>0&&size[1]>0,"Real Stage is laid out");
+        float scale=Math.min(size[0]/1280f,size[1]/720f);
+        return new float[]{(size[0]-1280*scale)/2+point[0]*scale,(size[1]-720*scale)/2+point[1]*scale};
+    }
+    private void tap(String action,int[] point)throws Exception{
+        phase="Stage touch "+action;
+        check(point[0]>=0&&point[0]<1280&&point[1]>=0&&point[1]<720,"Pointer is on canvas: "+action);present();
+        float[] screen=stagePoint(point);float x=screen[0],y=screen[1];
+        runOnMainSync(()->{long now=SystemClock.uptimeMillis();MotionEvent down=MotionEvent.obtain(now,now,MotionEvent.ACTION_DOWN,x,y,0),up=MotionEvent.obtain(now,now+40,MotionEvent.ACTION_UP,x,y,0);try{activity.stage.dispatchTouchEvent(down);activity.stage.dispatchTouchEvent(up);}finally{down.recycle();up.recycle();}});
+        worker(()->null);inputs.add(Json.obj("action",action,"game_pointer",point,"Stage_pointer",new float[]{x,y},"input","Real Stage.dispatchTouchEvent ACTION_DOWN/UP"));
+    }
+    private void touch(String action)throws Exception{tap(action,controlPoint(action));settle();}
     private Map<String,Object> pending()throws Exception{return worker(()->{DesktopDd e=engine();List<Object> choices=new ArrayList<>();for(Dc3Host.Choice c:e.host.choices())choices.add(Json.obj("label_hex",Binary.hex(c.label()),"caption_sha256",hash(c.caption)));ByteArrayOutputStream b=new ByteArrayOutputStream();e.vm().variables.save(new DataOutputStream(b));return Json.obj("script",e.scriptName(),"pc",e.scriptOffset(),"status",e.vm().status().name(),"choices",choices,"ordinary_sha256",Binary.sha256(b.toByteArray()),"selected99_245",e.host.read(99,245));});}
     private void originalChoice()throws Exception{
         phase="real pending choice restore";String name=arguments==null?"ph-choice-before.sav":arguments.getString("choice_save","ph-choice-before.sav");Path root=getTargetContext().getFilesDir().getCanonicalFile().toPath(),file=root.resolve(Binary.safePath(name)).toRealPath();check(file.startsWith(root),"Pending-choice input is app-private");
@@ -88,6 +97,87 @@ public final class PhStandaloneInstrumentation extends Instrumentation {
         worker(()->{DesktopDd old=engine();activity.restartAfterProgress();check(activity.engine!=old,"Cold restore uses a new production engine instance");engine().restore(saved);return null;});present();check(Json.text(expected).equals(Json.text(pending())),"New Activity engine restores the untouched original pending choice");check(before.equals(frame("choice-after-cold")),"Cold same-platform image equals the pre-save image");
         report.put("choice_save_load",Json.obj("pass",true,"slot",slot,"slot_bytes",Files.size(saved),"slot_sha256",Binary.sha256(Files.readAllBytes(saved)),"pixel_sha256",before,"native_windows_slot_import",false,"candidate_committed",false));
     }
+    private void openSave()throws Exception{
+        runOnMainSync(()->activity.onBackPressed());worker(()->null);settle();touch("save");
+    }
+    private void confirmMenuIsolation(String script,String action,String capture)throws Exception{
+        int[] slot=controlPoint("@slot:0");
+        touch(action);
+        int confirmation=worker(()->engine().host.ui.activeConfirmation);
+        List<String> modalActions=actions();
+        int kind=action.equals("gomenu04")?4:0;
+        check(confirmation==kind&&modalActions.contains(":y")&&modalActions.contains(":n")
+                &&!modalActions.contains("@slot:0"),"Confirmation owns input in "+script+" / "+action);
+        frame(capture);
+        tap("underlying "+script+" slot",slot);settle();
+        check(worker(()->engine().scriptName().equalsIgnoreCase(script)&&engine().host.ui.activeConfirmation==confirmation)
+                &&modalActions.equals(actions()),"Tapping a slot outside the confirmation leaves the confirmation open");
+        touch(":n");
+        check(worker(()->engine().scriptName().equalsIgnoreCase(script)&&engine().host.ui.activeConfirmation<0)
+                &&actions().contains("@slot:0"),"Cancel restores "+script+" and its slots");
+    }
+    private String replayCaptionFrame(String capture,int[] point)throws Exception{
+        float[] screen=stagePoint(point);
+        runOnMainSync(()->{
+            long now=SystemClock.uptimeMillis();
+            MotionEvent hover=MotionEvent.obtain(now,now,MotionEvent.ACTION_HOVER_MOVE,screen[0],screen[1],0);
+            try{activity.stage.onGenericMotionEvent(hover);}finally{hover.recycle();}
+        });
+        return worker(()->{
+            DesktopDd e=engine();BufferedImage image=e.render();
+            try{
+                check(e.missingImages.isEmpty(),"Original Scene Replay images resolve");
+                try(OutputStream out=Files.newOutputStream(output.resolve(capture+".png"))){org.circus.graphics.ImageIO.write(image,"png",out);}
+                int[] pixels=image.getRGB(520,48,620,27,null,0,620);
+                ByteBuffer bytes=ByteBuffer.allocate(pixels.length*4);for(int pixel:pixels)bytes.putInt(pixel);
+                return Binary.sha256(bytes.array());
+            }finally{image.flush();}
+        });
+    }
+    private void sceneReplayCaptions()throws Exception{
+        worker(()->{engine().host.write(98,89,1);engine().host.write(98,90,1);return null;});
+        touch("extra");touch("scemode");touch("nin");
+        check(worker(()->engine().scriptName().equalsIgnoreCase("SCE_NIN")),"Original Nino Scene Replay route");
+        String idle=replayCaptionFrame("scenario-nino-idle",new int[]{500,110});
+        String first=replayCaptionFrame("scenario-nino-first",controlPoint("sce89"));
+        String second=replayCaptionFrame("scenario-nino-second",controlPoint("sce90"));
+        check(!idle.equals(first)&&!idle.equals(second)&&!first.equals(second),"Replay hover switches the title to the active thumbnail");
+        check(idle.equals(replayCaptionFrame("scenario-nino-cleared",new int[]{500,110})),"Replay title clears when the pointer leaves thumbnails");
+        report.put("nino_replay_captions",Json.obj("idle",idle,"scene_89",first,"scene_90",second));
+    }
+    private void saveLoadConfirmations()throws Exception{
+        worker(()->{engine().host.write(93,0,0);engine().host.write(93,4,0);return null;});
+        byte[] story=worker(()->engine().snapshot());
+        openSave();
+        confirmMenuIsolation("SAVE","gomenu04","save-title-confirm");
+        confirmMenuIsolation("SAVE","gomenu05","save-end-confirm");
+        touch("gomenu04");touch(":y");
+        check(worker(()->engine().scriptName().equalsIgnoreCase("MAIN"))&&actions().contains("sce_start"),
+                "Confirming return to title from SAVE reaches the original title");
+
+        worker(()->{engine().restore(story);return null;});openSave();
+        touch("gomenu02");
+        confirmMenuIsolation("LOAD","gomenu04","load-title-confirm");
+        confirmMenuIsolation("LOAD","gomenu05","load-end-confirm");
+        touch("gomenu04");touch(":y");
+        check(worker(()->engine().scriptName().equalsIgnoreCase("MAIN"))&&actions().contains("sce_start"),
+                "Confirming return to title from LOAD reaches the original title");
+        sceneReplayCaptions();
+
+        for(String script:new String[]{"SAVE","LOAD"}){
+            worker(()->{engine().restore(story);return null;});openSave();
+            if(script.equals("LOAD"))touch("gomenu02");
+            touch("gomenu05");tap(":y",controlPoint(":y"));
+            check(worker(()->{
+                DesktopDd e=engine();
+                for(int n=0;n<30&&!e.exitRequested()&&!e.halted();n++)e.tick(1000);
+                return e.exitRequested();
+            }),"Confirming END from "+script+" requests game exit");
+        }
+        worker(()->{engine().restore(story);return null;});
+        report.put("save_load_modals",Json.obj("save_title_cancel",true,"save_end_cancel",true,"load_title_cancel",true,
+                "load_end_cancel",true,"save_title_confirm",true,"load_title_confirm",true,"save_end_confirm",true,"load_end_confirm",true));
+    }
     private void activity()throws Exception{
         phase="standalone launch";check(getTargetContext().getPackageName().equals("org.circus.dc4ph.cn"),"Audit targets the dedicated PH app rather than the multi-game runtime");check(getTargetContext().getContentResolver().getPersistedUriPermissions().isEmpty(),"Standalone launch needs no external directory grant");
         report.put("disk_before_launch",disk());activity=(RuntimeActivity)startActivitySync(new Intent(getTargetContext(),RuntimeActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
@@ -97,7 +187,7 @@ public final class PhStandaloneInstrumentation extends Instrumentation {
         settle();for(int n=0;n<12&&!actions().contains("sce_start");n++){String action=null;for(String option:new String[]{"window","03","02"})if(actions().contains(option)){action=option;break;}if(action==null)throw new IOException("Unexpected standalone startup "+actions());touch(action);}
         check(actions().contains("sce_start"),"Normal standalone app reaches its original title");frame("title");report.put("title_actions",actions());touch("sce_start");
         for(int n=1;n<=20;n++){check(worker(()->engine().textWaiting()),"Original title starts readable story wait "+n);check(!worker(()->engine().body()).contains("\ufffd"),"Standalone story has no replacement characters at "+n);if(n==1||n==20)frame("body-"+n);if(n<20){worker(()->{DesktopDd e=engine();e.vm().signalHost(e.ticket(),MesVm.HostSignal.TEXT_COMPLETE);e.vm().signalHost(e.ticket(),MesVm.HostSignal.ADVANCE);return null;});settle();}}
-        report.put("natural_story_waits",20);report.put("disk_after_cold_start_and_story",disk());originalChoice();
+        report.put("natural_story_waits",20);report.put("disk_after_cold_start_and_story",disk());originalChoice();saveLoadConfirmations();
     }
     @Override public void onCreate(Bundle args){super.onCreate(args);arguments=args;start();}
     @Override public void onStart(){Bundle result=new Bundle();try{

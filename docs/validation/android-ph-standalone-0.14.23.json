@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "runtime_source_commit": "8d4cf88",
+  "profile": "dc4ph-abb6",
+  "package": "org.circus.dc4ph.cn",
+  "version": "0.14.23-ph-presentation-dev",
+  "version_code": 53,
+  "apk": {
+    "filename": "DC4PH-cn-standalone-0.14.23.apk",
+    "bytes": 3155752036,
+    "sha256": "268954c4a771ef4d3cce6b02a428d8838814f61b9fe7e63762a12f8ef68d0d3c",
+    "signing_certificate_sha256": "eac9f2b2ac9d83250e1427a580a02d8d3d4f270d51b96ecf3865f86656c7097f",
+    "same_stored_resource_index_and_crcs_as_prior": true,
+    "frozen_runtime_dex_matches": true,
+    "original_exe_icon_matches_prior_apk": true
+  },
+  "portraits": {
+    "source": "PH inline expression commands inherit the displayed portrait scale and lighting.",
+    "original_script_checkpoints_replayed": 80,
+    "prior_version_tone_losses": 79,
+    "actor_samples": {
+      "ASA": 28,
+      "HIY": 18,
+      "KAN": 1,
+      "NIN": 4,
+      "SGN": 12,
+      "SII": 7,
+      "SOR": 4,
+      "TIY": 6
+    },
+    "lighting_samples": {
+      "dusk": 59,
+      "night": 21
+    },
+    "arisu_original_expression_site": {
+      "script": "DC4_KYO20190204A2",
+      "pc": 33094,
+      "lighting_tested": [
+        "day",
+        "dusk",
+        "night"
+      ]
+    },
+    "android_checks": 41
+  },
+  "endings": {
+    "desktop_original_credits_scripts": {
+      "ED_ASA": "DC4_ASA20200406A",
+      "ED_ASU": "DC4_ASU20190506B",
+      "ED_HIY": "DC4_HIY20190430B",
+      "ED_MIU": "DC4_MIU20190331C",
+      "ED_NIN": "DC4_NIN20190503B",
+      "ED_SII": "DC4_SII20190507C",
+      "ED_SOR": "DC4_SOR20190504A",
+      "ED_TIY": "DC4_TIY20190405D"
+    },
+    "nino_final_credit_asset": "ED/ED_NIN_09",
+    "nino_final_music_poll": {
+      "script": "ED_NIN",
+      "pc": 526,
+      "wait_ms": 600
+    },
+    "nino_old_snapshot_android_stage_tap": {
+      "script": "DC4_NIN20190503B",
+      "offset": 8849,
+      "clear": 1,
+      "authored_poststory_card_clicks": 1
+    },
+    "nino_old_snapshot_android_back_handler": {
+      "script": "DC4_NIN20190503B",
+      "offset": 8849,
+      "clear": 1,
+      "authored_poststory_card_clicks": 1
+    },
+    "nino_old_snapshot_android_music_completion": {
+      "script": "DC4_NIN20190503B",
+      "offset": 8849,
+      "clear": 1,
+      "authored_poststory_card_clicks": 1
+    },
+    "nino_android_audio": {
+      "track_duration_ms": 133171,
+      "tested_tail_playback_ms": 984,
+      "platform_completion_callback": true,
+      "seeked_to_end_for_test": true
+    },
+    "android_checks_including_title": 34
+  },
+  "android_ui": {
+    "top_right_overlay_removed": true,
+    "title_back_offers_system_dat_import": true,
+    "game_stage_is_only_content_view": true
+  },
+  "regression": {
+    "desktop_and_android_core_assertions_each": 1150714,
+    "android_profile_save_recovery_checks": 34,
+    "android_standalone_checks": 106,
+    "android_in_place_upgrade": true,
+    "old_app_and_fixture_file_hashes_preserved": 17,
+    "full_game_extraction_after_launch": false,
+    "android_private_bytes_after_tests": 100435158,
+    "physical_phone_used": false
+  }
+}

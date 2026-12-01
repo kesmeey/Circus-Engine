@@ -53,9 +53,15 @@ public final class PhStandaloneInstrumentation extends Instrumentation {
         report.put("bundled_assets",Json.obj("files",storage.paths().size(),"indexed_bytes",total,"late_voice_path",entry.path,"late_voice_asset",entry.asset,"relative_tail_offset",at,"physical_tail_offset",absolute,"sample_bytes",4096,"sample_sha256",Binary.sha256(independent),"independent_reference","AssetFileDescriptor.createInputStream, not custom pread","extracted",false));
     }
     private List<String> actions()throws Exception{return worker(()->{List<String> out=new ArrayList<>();for(DesktopEngine.Control c:engine().controls())out.add(c.action);return out;});}
+    private void tick(DesktopDd e)throws Exception{
+        bounded();
+        for(int ch=0;ch<6;ch++)if(e.audioActive(ch)&&!e.audioLoop(ch))e.audioCompleted(ch,e.audioGeneration(ch));
+        if(!e.movie().isEmpty())e.mediaCompleted(e.ticket());
+        e.tick(1000);
+    }
     private void settle()throws Exception{
         worker(()->{DesktopDd e=engine();for(int n=0;n<10000;n++){
-            bounded();for(int ch=0;ch<6;ch++)if(e.audioActive(ch)&&!e.audioLoop(ch))e.audioCompleted(ch,e.audioGeneration(ch));if(!e.movie().isEmpty())e.mediaCompleted(e.ticket());e.tick(1000);
+            tick(e);
             if(e.menuWaiting()){if(e.host.ui.waiting)e.tick(400);return null;}if(e.textWaiting())return null;if(e.halted())throw new IOException("Unexpected PH halt");if(e.host.remainingMillis()<0)e.vm().signalHost(e.ticket(),MesVm.HostSignal.ADVANCE);
         }throw new IOException("PH presentation did not settle");});present();
     }
@@ -168,15 +174,68 @@ public final class PhStandaloneInstrumentation extends Instrumentation {
             worker(()->{engine().restore(story);return null;});openSave();
             if(script.equals("LOAD"))touch("gomenu02");
             touch("gomenu05");tap(":y",controlPoint(":y"));
-            check(worker(()->{
+            String blocked=worker(()->{
                 DesktopDd e=engine();
-                for(int n=0;n<30&&!e.exitRequested()&&!e.halted();n++)e.tick(1000);
-                return e.exitRequested();
-            }),"Confirming END from "+script+" requests game exit");
+                for(int n=0;n<100&&!e.exitRequested()&&!e.halted();n++)tick(e);
+                return e.exitRequested()?null:e.scriptName()+" @0x"+Integer.toHexString(e.scriptOffset());
+            });
+            check(blocked==null,"Confirming END from "+script+" stalled at "+blocked);
         }
         worker(()->{engine().restore(story);return null;});
         report.put("save_load_modals",Json.obj("save_title_cancel",true,"save_end_cancel",true,"load_title_cancel",true,
                 "load_end_cancel",true,"save_title_confirm",true,"load_title_confirm",true,"save_end_confirm",true,"load_end_confirm",true));
+    }
+    private void advanceToPortraitLine(String script,int pc)throws Exception{
+        worker(()->{
+            DesktopDd e=engine();
+            for(int n=0;n<400;n++){
+                if(!e.scriptName().equalsIgnoreCase(script))break;
+                if(e.textWaiting()){
+                    if(e.scriptOffset()==pc)return null;
+                    e.vm().signalHost(e.ticket(),MesVm.HostSignal.TEXT_COMPLETE);
+                    e.vm().signalHost(e.ticket(),MesVm.HostSignal.ADVANCE);
+                }else if(e.host.remainingMillis()<0)e.click(640,360,false);
+                tick(e);
+            }
+            throw new IOException("Original portrait checkpoint did not reach 0x"+Integer.toHexString(pc));
+        });
+    }
+    private void verifyPortraitLine(String script,int pc,String bg,String face,String capture)throws Exception{
+        check(worker(()->{
+            DesktopDd e=engine();
+            Dc3Scene scene=e.host.scene;
+            return e.textWaiting()&&e.scriptName().equalsIgnoreCase(script)&&e.scriptOffset()==pc
+                    &&scene.slots[1].resource.equals(bg)&&scene.slots[scene.layout.face].resource.equals(face)
+                    &&scene.slots[scene.layout.face+1].resource.isEmpty();
+        }),"Original CG and dialogue portrait at "+capture);
+        frame(capture);
+    }
+    private void storyPortraits()throws Exception{
+        phase="Original PH dialogue portraits";
+        Path files=getTargetContext().getFilesDir().toPath();
+        byte[] reported=Files.readAllBytes(files.resolve("ph-portrait-reported.core"));
+        byte[] earlier=Files.readAllBytes(files.resolve("ph-portrait-before.core"));
+        byte[] explicit=Files.readAllBytes(files.resolve("ph-portrait-explicit.core"));
+        byte[] sameBackground=Files.readAllBytes(files.resolve("ph-portrait-same-bg.core"));
+        String arisaki="DC4_ASA20200406A";
+        String nino="DC4_MIA20190315C";
+        worker(()->{engine().restore(reported);return null;});
+        verifyPortraitLine(arisaki,0x908c,"BG\\DC4_EV_ASA12A","","portrait-old-cg-save");
+        worker(()->{engine().restore(explicit);return null;});
+        verifyPortraitLine(arisaki,0x918d,"BG\\DC4_EV_ASA12E","FACE\\ASU_C2_A07,FACE\\ASU_C","portrait-old-explicit-save");
+        worker(()->{engine().restore(earlier);return null;});
+        verifyPortraitLine(arisaki,0x86bf,"BG\\BG003A","FACE\\IZU_B1_A06,FACE\\IZU_B","portrait-before-cg");
+        advanceToPortraitLine(arisaki,0x908c);
+        verifyPortraitLine(arisaki,0x908c,"BG\\DC4_EV_ASA12A","","portrait-cg-transition");
+        advanceToPortraitLine(arisaki,0x918d);
+        verifyPortraitLine(arisaki,0x918d,"BG\\DC4_EV_ASA12E","FACE\\ASU_C2_A07,FACE\\ASU_C","portrait-explicit-after-cg");
+        worker(()->{engine().restore(sameBackground);return null;});
+        verifyPortraitLine(nino,0x44fb,"BG\\BG045B","FACE\\NIN_A1_AB06,FACE\\NIN_A","portrait-nino-before-advance");
+        advanceToPortraitLine(nino,0x4519);
+        verifyPortraitLine(nino,0x4519,"BG\\BG045B","","portrait-nino-after-advance");
+        report.put("same_background_portrait",Json.obj("script",nino,"before_wait",0x44fb,"after_wait",0x4519,"pass",true));
+        report.put("arisaki_portrait",Json.obj("script",arisaki,"reported_wait",0x908c,"explicit_wait",0x918d,
+                "old_save_recovery",true,"true_scene_transitions",true,"explicit_face_retained",true));
     }
     private void activity()throws Exception{
         phase="standalone launch";check(getTargetContext().getPackageName().equals("org.circus.dc4ph.cn"),"Audit targets the dedicated PH app rather than the multi-game runtime");check(getTargetContext().getContentResolver().getPersistedUriPermissions().isEmpty(),"Standalone launch needs no external directory grant");
@@ -187,7 +246,7 @@ public final class PhStandaloneInstrumentation extends Instrumentation {
         settle();for(int n=0;n<12&&!actions().contains("sce_start");n++){String action=null;for(String option:new String[]{"window","03","02"})if(actions().contains(option)){action=option;break;}if(action==null)throw new IOException("Unexpected standalone startup "+actions());touch(action);}
         check(actions().contains("sce_start"),"Normal standalone app reaches its original title");frame("title");report.put("title_actions",actions());touch("sce_start");
         for(int n=1;n<=20;n++){check(worker(()->engine().textWaiting()),"Original title starts readable story wait "+n);check(!worker(()->engine().body()).contains("\ufffd"),"Standalone story has no replacement characters at "+n);if(n==1||n==20)frame("body-"+n);if(n<20){worker(()->{DesktopDd e=engine();e.vm().signalHost(e.ticket(),MesVm.HostSignal.TEXT_COMPLETE);e.vm().signalHost(e.ticket(),MesVm.HostSignal.ADVANCE);return null;});settle();}}
-        report.put("natural_story_waits",20);report.put("disk_after_cold_start_and_story",disk());originalChoice();saveLoadConfirmations();
+        report.put("natural_story_waits",20);report.put("disk_after_cold_start_and_story",disk());originalChoice();saveLoadConfirmations();storyPortraits();
     }
     @Override public void onCreate(Bundle args){super.onCreate(args);arguments=args;start();}
     @Override public void onStart(){Bundle result=new Bundle();try{

@@ -84,14 +84,20 @@ public final class Dc4Host extends Dc3Host {
         if(restoringScene){
             restoringScene=false;
             phUi.restoreSceneCaptions(ui.current,script);
-            if(dialogue.waiting()&&remainingMillis()==0&&!scene.fade.active()&&!ui.waiting&&!choosing()){
-                phScene.restoreDialogueScene(this,script,pc);
+            if(dialogue.waiting()&&!ui.waiting){
+                Dc4SceneCommands.restoreDialoguePortraits(this,script,pc);
+                if(remainingMillis()==0&&!scene.fade.active()&&!choosing())phScene.restoreDialogueScene(this,script,pc);
             }
         }
     }
     @Override public boolean signal(long expected,MesVm.HostSignal signal)throws IOException{
-        boolean advancingText=dialogue.waiting();boolean accepted=super.signal(expected,signal);
-        if(accepted&&advancingText&&signal==MesVm.HostSignal.ADVANCE)phMacros.finish(this);
+        int textWait=dialogue.waitReason();boolean accepted=super.signal(expected,signal);
+        if(accepted&&textWait!=0&&signal==MesVm.HostSignal.ADVANCE){
+            phMacros.finish(this);
+            // 433E50 releases slot31 on ordinary message advance, after
+            // finishing inline events. Choice waits retain their face.
+            if(textWait==6&&!dialogue.waiting()&&!choosing())Dc4SceneCommands.clearPortrait(scene,scene.layout.face);
+        }
         return accepted;
     }
     @Override public boolean command(String op,int[] args,byte[] bytes)throws IOException{

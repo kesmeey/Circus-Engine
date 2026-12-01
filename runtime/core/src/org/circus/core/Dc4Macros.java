@@ -97,6 +97,19 @@ public final class Dc4Macros {
     }
     public boolean recording(){return recording;}
     public boolean replaying(){return replaying;}
+    static boolean castOnly(String operation,int[] args,Dc3Layout layout){
+        switch(operation){
+        case "ph.scene.resource":return args.length!=0&&layout.cast(args[0]);
+        case "ph.scene.character":case "ph.scene.character_overlay":
+        case "ph.scene.character_move":case "scene.character_transform":return true;
+        default:return false;
+        }
+    }
+    boolean recordedCastOnly(Dc3Layout layout){
+        if(recording)return false;
+        for(Entry[] group:groups)for(Entry entry:group)if(entry!=null&&!castOnly(entry.operation,entry.args,layout))return false;
+        return true;
+    }
     public int recordedCount(int group){int n=0;for(Entry e:groups[group])if(e!=null)n++;return n;}
     public int pendingCount(){return events.size();}
     public void save(DataOutput out)throws IOException {

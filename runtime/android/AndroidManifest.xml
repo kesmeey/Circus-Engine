@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.circus.runtime" android:versionCode="54" android:versionName="0.14.24-ph-menus-dev">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.circus.runtime" android:versionCode="54" android:versionName="0.14.24-ph-ui-dev">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
   <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false" android:debuggable="true" android:supportsRtl="true">
     <provider android:name=".DocumentTreeFixtureProvider" android:authorities="org.circus.runtime.documenttree.audit" android:exported="true" android:grantUriPermissions="true" android:permission="android.permission.MANAGE_DOCUMENTS" />

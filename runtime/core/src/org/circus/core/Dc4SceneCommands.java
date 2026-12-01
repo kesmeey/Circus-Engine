@@ -55,6 +55,9 @@ public final class Dc4SceneCommands {
                 // PH40F40 controls background-object retention, not the
                 // dialogue template. Reuse the loader's retention branch only
                 // while binding the image, then restore PH's regular message.
+                // 3C1 also discards earlier portrait prepares in this batch.
+                int face=h.scene.layout.face;
+                h.scene.pending[face]=h.scene.pending[face+1]=null;
                 if(!name.equals("--")&&(!retainBackground||name.equalsIgnoreCase("BG\\BLACK")||name.equalsIgnoreCase("BG\\WHITE"))){
                     h.scene.camera.resetView();
                 }
@@ -83,6 +86,16 @@ public final class Dc4SceneCommands {
         case "ph.scene.fit_background":fitPending=true;return true;
         case "ph.scene.background":{
             String name=text(bytes);
+            if(name.equals(":n")||name.equals(":r")){
+                // 42B13F/42B15F writes40F40 and5D64. Neither flag selects
+                // message templates3/4; PH keeps its regular templates0/1.
+                retainBackground=cameraLatch=name.equals(":n");h.scene.novelMode=false;return true;
+            }
+            // Native 425C20 releases live slots 31 and 32. Image requests
+            // prepared in the current batch still bind at publication.
+            int face=h.scene.layout.face;
+            clearPortrait(h.scene,face);
+            clearPortrait(h.scene,face+1);
             if(name.equals("--")){
                 h.baseCommand("scene.background",a,bytes);
                 restoreLayer(h,1);
@@ -90,11 +103,6 @@ public final class Dc4SceneCommands {
                 centerPending=fitPending=false;
                 clearEffect(h);
                 return true;
-            }
-            if(name.equals(":n")||name.equals(":r")){
-                // 42B13F/42B15F writes40F40 and5D64. Neither flag selects
-                // message templates3/4; PH keeps its regular templates0/1.
-                retainBackground=cameraLatch=name.equals(":n");h.scene.novelMode=false;return true;
             }
             if(!name.startsWith(":")){fitPending=false;h.scene.slots[1].centered=false;clearEffect(h);stopCastMotion(h);}
             return h.baseCommand("scene.background",a,bytes);
@@ -172,6 +180,12 @@ public final class Dc4SceneCommands {
         h.scene.slots[slot]=h.systemScene.layers[slot].copy();
         h.scene.pending[slot]=null;
         h.scene.revision++;
+    }
+    static void clearPortrait(Dc3Scene scene,int slot){
+        if(scene.slots[slot].resource.isEmpty())return;
+        scene.stop(slot);
+        scene.slots[slot].resource="";
+        scene.revision++;
     }
     private void transform(Dc4Host h,int s,int[] a,boolean overlay)throws IOException{
         int flags=a[3];if(flags==255)return;Dc3Scene.Layer l=h.scene.slots[s];
@@ -297,6 +311,77 @@ public final class Dc4SceneCommands {
                 scene.revision++;
             }
         }
+    }
+    static void restoreDialoguePortraits(Dc4Host host,MesScript script,int pc){
+        Dc3Scene scene=host.scene;
+        int face=scene.layout.face;
+        String background=scene.slots[1].resource.replace('\\','/');
+        if(scene.slots[face].resource.isEmpty()&&scene.slots[face+1].resource.isEmpty())return;
+        int previous=previousMessage(host,script,pc);
+        boolean preparedBackground=false,shownBackground=false,advancedMessage=false,recording=false;
+        boolean castOnly=host.phMacros.recordedCastOnly(scene.layout);
+        boolean[] preparedFace=new boolean[2];
+        // Repair legacy saves only when the current straight-line path
+        // proves the displayed background or the previous message release.
+        for(MesScript.Record record:script.records()){
+            if(record.offset>=pc)break;
+            if(record.payloadOwner>=0)continue;
+            String operation=script.profile.operation(record.opcode);
+            if(operation.equals("ph.macro.record")){
+                if(record.args[0]!=255)recording=!recording;
+                if(!castOnly){preparedBackground=shownBackground=advancedMessage=false;Arrays.fill(preparedFace,false);}
+                continue;
+            }
+            if(recording){
+                if(!Dc4Macros.castOnly(operation,record.args,scene.layout)){
+                    preparedBackground=shownBackground=advancedMessage=false;
+                    Arrays.fill(preparedFace,false);
+                }
+                continue;
+            }
+            switch(operation){
+            case "ph.scene.resource":{
+                int slot=record.args[0];
+                if(slot==1){
+                    preparedBackground=!background.isEmpty()&&background.equalsIgnoreCase(new String(record.bytes,Binary.SJIS).replace('\\','/'));
+                    shownBackground=false;
+                    Arrays.fill(preparedFace,false);
+                }else if(slot==face||slot==face+1)preparedFace[slot-face]=true;
+                break;
+            }
+            case "ph.scene.background":{
+                String name=new String(record.bytes,Binary.SJIS).replace('\\','/');
+                if(name.equals(":n")||name.equals(":r"))break;
+                shownBackground=preparedBackground&&background.equalsIgnoreCase(name);
+                if(!shownBackground)preparedBackground=false;
+                break;
+            }
+            case "wait.message":
+                if(record.offset==previous){advancedMessage=true;preparedFace[0]=false;}
+                break;
+            case "control.marker":case "block.marker":case "label.named":case "branch.compare":
+            case "jump.named":case "script.transfer":case "script.transfer_alt":case "script.entry_label":
+            case "choice.show":
+                preparedBackground=shownBackground=advancedMessage=false;
+                Arrays.fill(preparedFace,false);
+                break;
+            default:break;
+            }
+        }
+        if(recording)return;
+        for(int n=0;n<preparedFace.length;n++){
+            if((shownBackground||n==0&&advancedMessage)&&!preparedFace[n]&&scene.pending[face+n]==null){
+                clearPortrait(scene,face+n);
+                scene.published.layers[face+n].resource="";
+            }
+        }
+    }
+    private static int previousMessage(Dc4Host host,MesScript script,int pc){
+        List<Dc2History.Entry> entries=host.history.entries;
+        if(entries.size()<2||host.choosing())return -1;
+        Dc2History.Entry current=entries.get(entries.size()-1),previous=entries.get(entries.size()-2);
+        return script.name.equalsIgnoreCase(current.script)&&script.name.equalsIgnoreCase(previous.script)
+            &&previous.pc<current.pc&&current.pc<=pc&&current.body.equals(host.dialogue.shownText)?previous.pc:-1;
     }
     private static boolean sameActor(String prepared,String saved){
         if(prepared.isEmpty())return false;

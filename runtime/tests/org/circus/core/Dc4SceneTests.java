@@ -62,6 +62,7 @@ public final class Dc4SceneTests {
         inlineActorTone();
         screenEffect();
         restoreDialogueScene();
+        speakerFaces();
         return n;
     }
 
@@ -195,6 +196,72 @@ public final class Dc4SceneTests {
         script.write(new byte[]{0x3c,(byte)(actor+4)});
         script.write(raw(resource));
         script.write(new byte[]{0,0x3f,(byte)actor,'.',0});
+    }
+
+    private static void speakerFaces()throws Exception{
+        Dc4Host h=host();
+        int face=h.scene.layout.face;
+        h.scene.slots[face].resource="FACE/OLD";
+        h.scene.slots[face+1].resource="FACE/OLD-OVERLAY";
+        h.command("ph.scene.background",new int[0],raw(":n"));
+        h.command("ph.scene.background",new int[0],raw(":r"));
+        check(!h.scene.slots[face].resource.isEmpty()&&!h.scene.slots[face+1].resource.isEmpty(),"PH retention markers leave the speaker face slots intact");
+        h.command("ph.scene.resource",new int[]{face},raw("FACE/PREVIOUS"));
+        h.command("ph.scene.resource",new int[]{1},raw("OWNED"));
+        h.command("ph.scene.resource",new int[]{face+1},raw("FACE/NEW"));
+        h.command("ph.scene.background",new int[0],raw("OWNED"));
+        check(h.scene.slots[face].resource.isEmpty()&&h.scene.slots[face+1].resource.isEmpty(),"A named PH background releases both live speaker faces");
+        h.command("wait.duration",new int[]{0,0},new byte[0]);
+        check(h.scene.slots[face].resource.isEmpty()&&h.scene.slots[face+1].resource.equals("FACE/NEW"),"A face prepared after the background preload replaces earlier face requests");
+
+        h.scene.slots[face].resource="FACE/OLD";
+        h.command("text.body",new int[0],raw("Owned line after changing the background"));
+        h.beforeInstruction(Profiles.get("dc4ph-abb6"),6);
+        h.command("wait.message",new int[]{0,0},new byte[0]);
+        ByteArrayOutputStream saved=new ByteArrayOutputStream();h.save(new DataOutputStream(saved));
+        ByteArrayOutputStream script=new ByteArrayOutputStream();
+        script.write(new byte[]{0,0,0,0,(byte)0xb6,(byte)0xab,0,0x3c,1});
+        script.write(raw("OWNED\0"));
+        script.write(new byte[]{0x3c,(byte)(face+1)});
+        script.write(raw("FACE/NEW\0"));
+        script.write(0x49);script.write(raw("OWNED\0"));
+        script.write(0x49);script.write(raw(":n\0"));
+        script.write(new byte[]{(byte)0xb0,0,0,0,0,0,0,0,0});
+        script.write(new byte[]{(byte)0x8e,0,0,0,0,0,0,0,0});
+        script.write(new byte[]{(byte)0xb0,0,0,0,0,0,0,0,0});
+        script.write(new byte[]{6,0,0});
+        int next=script.size();script.write(new byte[]{0,0,0});
+        Dc4Host loaded=host();loaded.load(new DataInputStream(new ByteArrayInputStream(saved.toByteArray())));
+        loaded.restored(new MesScript("OWNED",script.toByteArray(),Profiles.get("dc4ph-abb6")),next);
+        check(loaded.scene.slots[face].resource.isEmpty()&&loaded.scene.published.layers[face].resource.isEmpty(),"Restoring legacy dialogue removes a face left behind by a proven background change");
+        check(loaded.scene.slots[face+1].resource.equals("FACE/NEW"),"Restoring the same legacy scene keeps its own prepared face");
+
+        loaded.scene.slots[face].resource="FACE/CURRENT";
+        loaded.signal(loaded.waitTicket(),MesVm.HostSignal.ADVANCE);
+        check(loaded.dialogue.waiting()&&loaded.scene.slots[face].resource.equals("FACE/CURRENT"),"A tap that only completes text keeps the current portrait");
+        loaded.scene.pending[face]="FACE/NEXT";
+        loaded.signal(loaded.waitTicket(),MesVm.HostSignal.ADVANCE);
+        check(!loaded.dialogue.waiting()&&loaded.scene.slots[face].resource.isEmpty(),"Leaving an ordinary PH message releases its primary face");
+        check(loaded.scene.slots[face+1].resource.equals("FACE/NEW")&&loaded.scene.pending[face].equals("FACE/NEXT"),"Message advance leaves the secondary face and next prepare intact");
+
+        loaded.command("text.body",new int[0],raw("Automatic text"));
+        loaded.beforeInstruction(Profiles.get("dc4ph-abb6"),0x15);
+        check(loaded.dialogue.waitReason()==8,"Implicit text rendering uses the separate display wait");
+        loaded.signal(loaded.waitTicket(),MesVm.HostSignal.TEXT_COMPLETE);
+        check(!loaded.dialogue.waiting()&&loaded.scene.slots[face].resource.equals("FACE/NEXT"),"The implicit display wait retains its primary face");
+
+        loaded.command("text.body",new int[0],raw("Current message"));
+        loaded.beforeInstruction(Profiles.get("dc4ph-abb6"),6);
+        loaded.command("wait.message",new int[]{0,0},new byte[0]);
+        MesScript sameScene=new MesScript("SAME",new byte[]{0,0,0,0,(byte)0xb6,(byte)0xab,0,6,0,0,6,0,0,0,0,0},Profiles.get("dc4ph-abb6"));
+        loaded.history.clear();
+        loaded.history.append("","Previous message","",sameScene.name,8);
+        loaded.history.append("",loaded.dialogue.shownText,"",sameScene.name,10);
+        Dc4SceneCommands.restoreDialoguePortraits(loaded,sameScene,13);
+        check(!loaded.scene.slots[face].resource.isEmpty(),"A history offset without a physical message wait cannot prove the older face is stale");
+        loaded.history.entries.get(0).pc=7;
+        Dc4SceneCommands.restoreDialoguePortraits(loaded,sameScene,13);
+        check(loaded.scene.slots[face].resource.isEmpty()&&!loaded.scene.slots[face+1].resource.isEmpty(),"An exact prior wait in the saved history repairs the primary face even on the same background");
     }
 
     private static void restoreCast(Dc4Host h)throws Exception{

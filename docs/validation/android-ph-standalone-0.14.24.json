@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "runtime_source_commit": "e0b3cbe",
+  "menu_source_commit": "eccde81",
+  "profile": "dc4ph-abb6",
+  "package": "org.circus.dc4ph.cn",
+  "version": "0.14.24-ph-ui-dev",
+  "version_code": 54,
+  "apk": {
+    "filename": "DC4PH-cn-standalone-0.14.24.apk",
+    "bytes": 3155764324,
+    "sha256": "687dfdf3d18a84caba12bb463438c8809ae60c0aceeb5a2a6fbd829d3a911bfa",
+    "certificate_sha256": "eac9f2b2ac9d83250e1427a580a02d8d3d4f270d51b96ecf3865f86656c7097f",
+    "original_icon_matches_prior": true,
+    "resource_crcs_match_prior": true,
+    "compiled_runtime_dex_matches": true
+  },
+  "scene_replay": {
+    "original_desktop_checks": 140,
+    "categories_verified": 8,
+    "legacy_open_nino_menu_verified": true,
+    "installed_nino_caption_region_sha256": {
+      "idle": "a77f69bb08133242958848e8b22ef938721570df98d457f5d70ac21334e8bac8",
+      "scene_89": "c1aff7d2878f60474dab3a9416f61aa1efd59ddb2f551bfd37e303c29af0ebdf",
+      "scene_90": "559aa3d42f94a7d7dd152b283851517c64ef22daf417a565774cf8112489ab89"
+    }
+  },
+  "save_load_confirmation": {
+    "save_title_cancel": true,
+    "save_end_cancel": true,
+    "load_title_cancel": true,
+    "load_end_cancel": true,
+    "save_title_confirm": true,
+    "load_title_confirm": true,
+    "save_end_confirm": true,
+    "load_end_confirm": true
+  },
+  "dialogue_portraits": {
+    "original_mes_scripts_scanned": 536,
+    "named_background_comparison_chapters": 10,
+    "named_background_comparison_dialogue_waits": 1753,
+    "named_background_stale_waits_reproduced_and_fixed": 704,
+    "explicit_post_background_portraits_preserved": 32,
+    "same_background_desktop_checks": 45,
+    "same_background_original_scripts_tested": 5,
+    "legacy_stale_checkpoints_recovered": 20,
+    "legacy_intentional_checkpoints_preserved": 10,
+    "reported_arisaki_cg": {
+      "script": "DC4_ASA20200406A",
+      "reported_wait": 37004,
+      "explicit_wait": 37261,
+      "old_save_recovery": true,
+      "true_scene_transitions": true,
+      "explicit_face_retained": true
+    },
+    "same_background_nino_example": {
+      "script": "DC4_MIA20190315C",
+      "before_wait": 17659,
+      "after_wait": 17689,
+      "pass": true
+    }
+  },
+  "regression": {
+    "standalone_android_checks": 220,
+    "desktop_and_android_core_assertions_each": 1150746,
+    "desktop_complete_routes_dialogue_waits": {
+      "first": 11529,
+      "last": 11522
+    },
+    "in_place_update_preserved_original_save_file_hashes": 8,
+    "final_candidate_update_preserved_save_file_hashes": 8,
+    "physical_phone_used": false
+  }
+}

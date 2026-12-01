@@ -39,7 +39,8 @@ public final class RuntimeActivity extends Activity {
     }catch(Throwable e){fail(e);}finally{main.post(()->busy=false);}});}Choreographer.getInstance().postFrameCallback(this);}};
     @Override public void onCreate(Bundle saved){super.onCreate(saved);getWindow().addFlags(128|1024);getWindow().getDecorView().setSystemUiVisibility(5894);stage=new Stage();
         try{Bundle metadata=getPackageManager().getApplicationInfo(getPackageName(),128).metaData;bundled=metadata!=null&&metadata.getBoolean("circus.bundled_game",false);}catch(Exception e){fail(e);return;}
-        if(bundled){bundledTools=new BundledGameTools(this);setContentView(bundledTools.layout(stage));getIntent().putExtra("executable","DC4PHDL.exe").putExtra("encoding","auto").putExtra("configuration","");}else setContentView(stage);
+        setContentView(stage);
+        if(bundled){bundledTools=new BundledGameTools(this);getIntent().putExtra("executable","DC4PHDL.exe").putExtra("encoding","auto").putExtra("configuration","");}
         tree=getIntent().getStringExtra("tree");resume=saved!=null&&saved.getBoolean("resume");audit=getIntent().getBooleanExtra("audit",false)&&(getApplicationInfo().flags&2)!=0;
         if(bundled)tree="bundled:dc4ph-cn";
         String rangePack=getIntent().getStringExtra("range_pack");rangeReplay=audit&&rangePack!=null;
@@ -128,7 +129,17 @@ public final class RuntimeActivity extends Activity {
     }
     private void finishMovie(int token,long ticket){if(token!=movieToken)return;closeMovie();input(()->engine.mediaCompleted(ticket));}
     private void closeMovie(){movieToken++;if(movie!=null){movie.close();movie=null;}if(platformMovie!=null){platformMovie.stopPlayback();platformMovie=null;}if(movieDialog!=null){movieDialog.dismiss();movieDialog=null;}if(movieFile!=null){movieFile.delete();movieFile=null;}}
-    @Override public void onBackPressed(){if(engine==null||failed){super.onBackPressed();return;}input(()->engine.click(0,0,true));}
+    @Override public void onBackPressed(){
+        if(engine==null||failed){super.onBackPressed();return;}
+        input(()->{
+            if(bundledTools!=null&&engine.menuWaiting()&&engine.scriptName().equalsIgnoreCase("MAIN")){
+                for(DesktopEngine.Control control:engine.controls()){
+                    if(control.action.equals("sce_start")){main.post(bundledTools::show);return;}
+                }
+            }
+            engine.click(0,0,true);
+        });
+    }
     @Override protected void onResume(){super.onResume();active=true;getWindow().getDecorView().setSystemUiVisibility(5894);submit(()->{if(!toolsPaused)for(int ch=0;ch<6;ch++)if(players[ch]!=null&&prepared[ch])players[ch].start();});if(!toolsPaused&&movie!=null)movie.resumeMovie();if(!toolsPaused&&platformMovie!=null)platformMovie.start();wake();}
     void pauseTools(){toolsPaused=true;main.post(()->{if(movie!=null)movie.pauseMovie();if(platformMovie!=null)platformMovie.pause();});submit(()->{if(engine!=null)engine.cancelPointer();for(int ch=0;ch<6;ch++)if(players[ch]!=null&&prepared[ch]&&players[ch].isPlaying())players[ch].pause();});}
     void resumeTools(){toolsPaused=false;main.post(()->{if(active&&!toolsPaused){if(movie!=null)movie.resumeMovie();if(platformMovie!=null)platformMovie.start();}});submit(()->{if(active)for(int ch=0;ch<6;ch++)if(players[ch]!=null&&prepared[ch])players[ch].start();lastTick=SystemClock.uptimeMillis();});wake();}

@@ -59,6 +59,7 @@ public final class Dc4SceneTests {
         restoreCast(h);
         fastForward(h);
         castOpacity();
+        inlineActorTone();
         screenEffect();
         restoreDialogueScene();
         return n;
@@ -89,6 +90,32 @@ public final class Dc4SceneTests {
         check(actor.alpha>0&&actor.alpha<255,"Preparing the next pose preserves a live entrance animation");
         h.command("scene.camera",new int[]{0,130,0,-100},new byte[0]);
         check(actor.alpha==255&&h.scene.moves.isEmpty(),"Changing the PH camera completes the actor's entrance");
+    }
+
+    private static void inlineActorTone()throws Exception{
+        Dc4Host h=host();
+        Dc3Scene.Layer[] layers=h.scene.slots;
+        layers[1].resource="BG/DAY";
+        layers[4].resource="BST/POSE*,BST/CAST";
+        layers[4].alpha=215;
+        layers[4].x=59;
+        layers[5].resource="BST/POSE_B@,BST/CAST";
+        layers[6].resource="BST/POSE,BST/CAST";
+        layers[19].resource="BST/NEXT_B*,BST/CAST";
+        layers[20].resource="BST/NEXT_B*,BST/CAST";
+        layers[21].resource="BST/NEXT_B@,BST/CAST";
+        layers[22].resource="BG/DUSK";
+        h.command("text.body",new int[0],raw("@b1@t2@w1@b2@t2@w2@b3@t2@w3@t2@wb4Owned line"));
+        h.beforeInstruction(Profiles.get("dc4ph-abb6"),6);
+        h.command("wait.message",new int[]{0,0},new byte[0]);
+        h.elapse(199);
+        check(layers[4].resource.equals("BST/POSE*,BST/CAST")&&layers[1].resource.equals("BG/DAY"),"PH timed swaps wait for the original dialogue clock");
+        h.elapse(1);
+        check(layers[4].resource.equals("BST/NEXT*,BST/CAST"),"PH clears the close-up suffix while preserving the current dusk filter");
+        check(layers[5].resource.equals("BST/NEXT_B@,BST/CAST"),"PH inherits the current close-up and night filter over the chip preparation filter");
+        check(layers[6].resource.equals("BST/NEXT,BST/CAST"),"PH daytime actor stays neutral when its replacement was prepared with a filter");
+        check(layers[4].alpha==215&&layers[4].x==59,"PH expression swaps preserve actor opacity and position");
+        check(layers[19].resource.isEmpty()&&layers[1].resource.equals("BG/DUSK"),"PH consumes the actor chip and separately applies the authored background change");
     }
 
     private static void screenEffect()throws Exception{

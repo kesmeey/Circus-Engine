@@ -44,8 +44,24 @@ public final class Dc3Performance {
         if(e.kind==6||e.kind==7){for(int s=0;s<43;s++)scene.shake(s,e.kind==6?0:1,true);}
         else if(e.kind>=3){if(sink==null)throw new IllegalStateException("Audio event needs a host");sink.accept(e);}
         else if(e.kind!=0){if(e.target<8)scene.shake(e.target,e.kind==1?1:0,true);} // native bounds omit the fifth actor
-        else {String source=scene.slots[e.source].resource,target=scene.slots[e.target].resource;if(e.target!=1&&!target.contains("_B,")&&!target.contains("_B*,")&&!target.contains("_B@,"))source=source.replace("_B,",",").replace("_B*,",",").replace("_B@,",",");scene.slots[e.target].resource=source;scene.slots[e.source].resource="";scene.revision++;}
+        else swapImage(scene,e);
         it.remove();}}}
+    private static void swapImage(Dc3Scene scene,Event event){
+        Dc3Scene.Layer source=scene.slots[event.source],target=scene.slots[event.target];
+        String name=source.resource;
+        if(event.target!=1){
+            // PH 431F20 calls 41ED90 before binding @w1..@w5. The
+            // displayed actor supplies both the close-up and the color filter.
+            if(scene.layout==Dc3Layout.PH&&!target.resource.isEmpty()){
+                name=CircusResources.matchCharacterAppearance(target.resource,name);
+            }else if(!target.resource.contains("_B,")&&!target.resource.contains("_B*,")&&!target.resource.contains("_B@,")){
+                name=name.replace("_B,",",").replace("_B*,",",").replace("_B@,",",");
+            }
+        }
+        target.resource=name;
+        source.resource="";
+        scene.revision++;
+    }
     public void save(DataOutput out)throws IOException{out.writeLong(elapsed);out.writeInt(events.size());for(Event e:events){out.writeInt(e.source);out.writeInt(e.target);out.writeInt(e.kind);out.writeInt(e.value);out.writeUTF(e.resource);out.writeLong(e.at);}}
     public void load(DataInput in)throws IOException{elapsed=in.readLong();int n=in.readInt();if(n<0||n>10||elapsed<0)throw new IOException("Invalid inline event state");events.clear();for(int i=0;i<n;i++){Event e=new Event();e.source=in.readInt();e.target=in.readInt();e.kind=in.readInt();e.value=in.readInt();e.resource=in.readUTF();e.at=in.readLong();if(e.kind<0||e.kind>8||e.kind==0&&(e.source<19||e.source>23)||e.target!=1&&(e.target<4||e.target>8)||e.value<0||e.value>86400000||e.at<0||e.at>86400000)throw new IOException("Invalid inline event");events.add(e);}}
 }

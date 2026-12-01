@@ -205,6 +205,12 @@ public class Dc3Host implements MesVm.ContextHost,MesVm.ChoiceHost,MesVm.TitleHo
         if(ui.waiting&&!audioActive[0]&&!musicEndAction.isEmpty()&&musicPollElapsed>500){musicPollElapsed=0;if(isDd()&&ui.noticeActive()){queueDdFrameAction(musicEndAction);byte[] result=pendingFrameAction;pendingFrameAction=null;return result;}byte[] a=musicEndAction.getBytes(Binary.SJIS);ui.waiting=ui.gridWaiting=false;return a;}return null;
     }
     private static boolean frameAction(String value){return !value.isEmpty()&&value.charAt(0)!='-';}
+    protected final byte[] boundScriptAction(int selector){
+        String label=ui.actions[selector];
+        if(!frameAction(label)||activeScript==null)return null;
+        byte[] action=label.getBytes(Binary.SJIS);
+        return activeScript.label(action)==null?null:action;
+    }
     /** 432C60 executes the common physical-input tail after its local wait56 branch. */
     public void deviceAvailable(boolean available){ddDeviceAvailable=available;}
     private boolean ddAutoCursor(){try{return state.read(99,212)!=0;}catch(IOException impossible){throw new IllegalStateException(impossible);}}

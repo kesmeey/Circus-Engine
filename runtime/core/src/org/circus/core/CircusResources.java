@@ -30,12 +30,16 @@ public class CircusResources {
      * Resolve at presentation time so old saves/captures and a retained accessory also
      * follow a later actor change. Never rewrite the MES reference or archive name. */
     public String characterOverlay(String actor,String overlay){
-        if(!profile.id.equals("dc2dm-9d72")||actor==null||actor.isEmpty()||overlay==null||overlay.isEmpty())return overlay;
+        return profile.id.equals("dc2dm-9d72")?matchCharacterAppearance(actor,overlay):overlay;
+    }
+    static String matchCharacterAppearance(String actor,String overlay){
+        if(actor==null||actor.isEmpty()||overlay==null||overlay.isEmpty())return overlay;
         String base=actor.split(",",-1)[0];
         int comma=overlay.indexOf(',');String name=comma<0?overlay:overlay.substring(0,comma),archive=comma<0?"":overlay.substring(comma);
         String ext=name.toLowerCase(Locale.ROOT).endsWith(".crx")?name.substring(name.length()-4):"";
         if(!ext.isEmpty())name=name.substring(0,name.length()-4);
         if(base.toLowerCase(Locale.ROOT).endsWith(".crx"))base=base.substring(0,base.length()-4);
+        if(base.isEmpty())return overlay;
         char filter=base.charAt(base.length()-1);
         if(filter=='@'||filter=='*')base=base.substring(0,base.length()-1);else filter=0;
         if(name.endsWith("@")||name.endsWith("*"))name=name.substring(0,name.length()-1);

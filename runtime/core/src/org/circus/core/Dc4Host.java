@@ -4,6 +4,7 @@ import java.io.*;
 
 /** Plus Harmony ABB6 binding. Native system services remain edition-owned. */
 public final class Dc4Host extends Dc3Host {
+    public static final int PRIMARY_CLICK=-2;
     private Variables ordinary;
     private boolean fastForward;
     private boolean restoringScene;
@@ -29,6 +30,15 @@ public final class Dc4Host extends Dc3Host {
      * is deliberately PH-owned portable behavior, not claimed native proof.
      * Only actual playback/completion generations determine the result. */
     @Override public int read(int bank,int index)throws IOException{if(bank==99&&index==250)return audioIsActive(0)?0:1;return super.read(bank,index);}
+    @Override public byte[] menuAction(long expected,int button)throws IOException{
+        // 433E50 dispatches the 43 bindings after handling the delay itself.
+        // The ED music poll relies on this even with ordinary advance disabled.
+        if(originalSystem&&expected==waitTicket()&&!ui.waiting&&!dialogue.waiting()
+                &&remainingMillis()>0&&movie.isEmpty()&&(button==PRIMARY_CLICK||button==-1)){
+            return boundScriptAction(button==PRIMARY_CLICK?2:3);
+        }
+        return super.menuAction(expected,button);
+    }
     public int variable(int bank,int index)throws IOException{return ordinary.read(bank,index);}
     public void variable(int bank,int index,int value)throws IOException{ordinary.write(bank,index,value);}
     public void musicTrack(int catalogue,int mode)throws IOException{super.command("audio.music",new int[]{catalogue,mode},new byte[0]);}
